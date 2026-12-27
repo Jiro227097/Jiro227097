@@ -143,6 +143,19 @@ html:lang(ja) #heroTitle{font-size:clamp(2rem,4.38vw,4.1rem)}
 @media(max-width:570px){.slips{gap:5px}.slips li{padding:8px 3px;gap:5px;text-align:center}.slips li b{font-size:1.05rem}.slips li small,.slips li span{font-size:.87rem}.qtable{font-size:.87rem}#out .viz:has(.qtable){padding:8px}.qtable th,.qtable td{padding:8px 1px}.decision button{font-size:.94rem}.nav{gap:9px}#buildLink{font-size:.92rem}html:lang(en) .slips{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:390px){#buildLink{display:block;margin-left:0}.slips{grid-template-columns:repeat(2,1fr)}.qtable{font-size:.85rem}.qtable td{overflow-wrap:normal}}
 
+.contacts{flex-wrap:wrap;row-gap:10px}
+#evidence .replicate{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;width:100%;margin:6px 0}
+#evidence .replicate a:first-child{background:var(--aqua);border-radius:8px;padding:10px 15px;color:#071a28;text-decoration:none;font-weight:650}
+#evidence .replicate a:first-child:hover{background:#a4f4ee}
+#evidence .rolling{width:100%;min-width:0;margin:12px 0 2px}
+.rolling table{width:100%;margin-top:16px;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;font-size:.92rem;line-height:1.3}
+.rolling th,.rolling td{border-bottom:1px solid var(--line);padding:9px 4px}
+.rolling th{color:#c1d4ec;font-weight:500}
+.rolling th:first-child{text-align:left}
+.rolling caption{text-align:left;color:var(--dim);font-size:.9rem;padding-bottom:8px}
+.rolling p{margin-top:12px;color:#c4d5eb;font-size:.94rem}
+@media(max-width:520px){.rolling table{font-size:.81rem}.rolling th,.rolling td{padding:8px 2px}}
+
 </style>
 </head>
 <body>
@@ -170,7 +183,7 @@ html:lang(ja) #heroTitle{font-size:clamp(2rem,4.38vw,4.1rem)}
 <div id="out" aria-live="polite" aria-atomic="true"></div>
 <div id="evidence"></div><details id="methods"><summary id="more"></summary><div id="copy"></div></details>
 </article></div></div></section>
-<section id="about" class="wrap bio"><div><div class="eyebrow" id="author"></div><h2>Jiro Fujisawa</h2></div><div><p id="bio"></p><p id="disclosure"></p><p id="call"></p><div class="contacts"><a href="https://www.linkedin.com/in/jiro-fujisawa-09b748232/">LinkedIn</a><a href="https://github.com/Jiro227097" id="github">GitHub profile</a></div></div></section>
+<section id="about" class="wrap bio"><div><div class="eyebrow" id="author"></div><h2>Jiro Fujisawa</h2></div><div><p id="bio"></p><p id="disclosure"></p><p id="call"></p><div class="contacts"><a href="https://www.linkedin.com/in/jiro-fujisawa-09b748232/">LinkedIn</a><a href="https://github.com/Jiro227097" id="github">GitHub profile</a><a id="modelSource" href="https://github.com/Jiro227097/pymc-marketing-mix" target="_blank" rel="noopener">PyMC · GitHub ↗</a></div></div></section>
 </main>
 <footer class="wrap"><span>© 2026 Jiro Fujisawa</span><a href="#top" id="back"></a></footer>
 <noscript>Enable JavaScript to try the interactive demos. JavaScriptを有効にすると、デモを操作できます。</noscript>
@@ -352,7 +365,7 @@ function fieldDraw(){
  el('controls').innerHTML=mac?choose('section',[l('待ち時間','Wait time'),l('本文0文字','Empty reply'),l('1時間の耐久試験','One-hour run')])+'<div id="threshold">'+range('wait',5,120,l('何秒まで待てる？','How long would you wait?'))+'</div>':
  range('video',15,65,l('週予算100のうち動画に使う額','Weekly video spend out of 100'))+choose('prior',[l('効果の事前分布 σ = 50','Effect prior σ = 50'),l('小さめに設定 σ = 25','Smaller prior σ = 25')]);
  el('evidence').innerHTML=mac?csvLink('mac.csv',l('計測メモの抜粋 CSV','Selected observations CSV')):
- csvLink('allocation.csv',l('予算配分51通り CSV','51 allocations CSV'))+csvLink('weeks.csv',l('週別データと推定値 CSV','Weekly data and estimates CSV'))+csvLink('mix.json',l('推定結果 JSON','Model results JSON'));
+ mixLinks()+csvLink('allocation.csv',l('予算配分51通り CSV','51 allocations CSV'))+csvLink('weeks.csv',l('週別データと推定値 CSV','Weekly data and estimates CSV'))+csvLink('mix.json',l('推定結果 JSON','Model results JSON'))+mixBacktest();
  const details=mac?l([
  '自宅のMacBook Pro（M5 Max、128GB）でPAIを開発しています。DwarfStar / ds4でDeepSeek V4 Flash Q2とQwen4-35B-A3Bを一つずつロードしました。このページは当時の開発メモからの転記です。現在の稼働状況や最新ビルドの成績は表示していません。',
  '長文課題は架空の図書館の手順書。01〜30の番号を付け、各項目60〜80字、末尾は「手順ここまで」。推論設定はHIGH、文脈長32K、推論分を含む生成上限は8,192トークンです。',
@@ -389,13 +402,13 @@ function macOut(){
 function mixDetails(){
  const diag=mix.fits.map(f=>'σ = '+f.prior+' · max R̂ '+f.rhat.toFixed(4)+' · min ESS (bulk / tail) '+Math.floor(f.ess)+' / '+Math.floor(f.tail)+' · '+f.divergences+' divergences').join('<br>');
  return l([
- '156週の合成データを作りました。最初の130週で推定し、最後の26週はその週までの出稿額を与えて注文数を推定しました。比較相手はトレンドと年周期の正弦・余弦だけを使った回帰です。MAEは週ごとの絶対誤差の平均です。',
+ '156週の合成データを作りました。最初の130週で推定し、最後の26週はその週までの出稿額を与えて注文数を推定しました。トレンドと年周期だけの回帰ではMAE 5.12。当週の出稿額を足すと4.01。減衰率を全媒体で0.4、半飽和点を検索・動画・SNSの順に20・40・40と決めて回帰すると3.32でした。MAEは週ごとの絶対誤差の平均です。',
  '検索・動画・SNSごとに、今週を含む10週間に重みの和が1になる幾何減衰をかけます。出稿の残存量を x とすると、寄与は A × x / (h + x)。減衰率、半飽和点 h、上限 A を同時に推定。ボタンで A の半正規事前分布の尺度を変え、結果を比べられます。',
  '直近9週の出稿履歴を引き継ぎ、同じ配分を8週間続ける設定です。各サンプルで基準配分を引き、期待注文数の差の5、50、95パーセンタイルを表示します。将来の観測ノイズは含みません。極端な配分は過去の出稿パターンから離れます。合成データの生成式による差を検算用に併記しました。',
  'PyMC / NUTS · 4チェーン、各1,000回の調整後に1,000回を採用。画面は事前に推定した51通りを切り替えます。σ = 25の実行中に内積のオーバーフロー警告が1回出ました。保存した標本は全て有限で、別の計算方法でも全配分の結果が一致しました。',
  diag
  ],[
- 'I fitted 130 synthetic weeks and held out the final 26. Each test estimate uses the observed spend up to that week. The baseline regression uses a trend and an annual sine and cosine. MAE is mean absolute error in weekly orders.',
+ 'I fitted 130 synthetic weeks and held out the final 26. Each test estimate uses the observed spend up to that week. Trend and annual seasonality alone give an MAE of 5.12. Adding current spend brings it to 4.01. Regression on transformed spend with decay fixed at 0.4 and half-saturation at 20, 40 and 40 gives 3.32. MAE is mean absolute error in weekly orders.',
  'For each channel I used a normalized ten-week geometric adstock including the current week. Contribution is A × x / (h + x), with x equal to adstock. I estimated decay, half-saturation h and ceiling A jointly. The buttons change the scale of the half-normal prior on A.',
  'Both plans start with the same nine weeks of spend history and run for eight weeks. I subtract the reference plan within each draw. The 5th, 50th and 95th percentiles describe differences in expected orders and exclude observation noise. Extreme mixes extrapolate beyond typical history. The simulation gives us a known effect to check against.',
  'PyMC / NUTS · Four chains with 1,000 tuning steps and 1,000 retained draws each. The controls select among 51 precomputed scenarios. The σ = 25 run logged a dot-product overflow warning. All retained draws were finite. A separate implementation reproduced the allocation table.',
@@ -409,14 +422,30 @@ function mixOut(){
  txt('amount',v+' / 100');
  const graphic='<div class="spread"><i style="left:'+pos(lo)+'%;width:'+(pos(hi)-pos(lo))+'%"></i><b></b><em style="left:'+pos(mid)+'%"></em></div><div class="axis"><span>−'+bound+'</span><span>0</span><span>+'+bound+'</span></div>';
  const change=v===40?l('基準配分です。動画の額を動かすと、SNSの額が逆方向に動きます。','This is the reference mix. Move video spend to shift the same amount out of social.'):
- lo<0&&hi>0?l('この配分で注文が増えるか、減るか。90%区間はゼロをまたいでいます。私なら今の予算を維持して、まず一部の地域で片方の出稿だけを変えてみます。','The 90% interval includes both gains and losses. I’d keep the current budget and test a change in one channel in selected regions first.'):
+ lo<0&&hi>0?l('この配分で注文が増えるか、減るか。90%区間はゼロをまたいでいます。私なら今の予算を維持して、まず無作為に選んだ地域でこの振り替えを試します。','The 90% interval includes both gains and losses. I’d keep the current budget and test the proposed shift in randomly selected regions first.'):
  l('この配分では区間がゼロの片側にあります。過去に少なかった組み合わせなので、全地域の予算を変える前に小さく試します。','The interval sits on one side of zero. This mix is unusual in the history, so I’d run a small regional test first.');
  show(row(l('検索 / 動画 / SNS','Search / Video / Social'),'20 / '+v+' / '+(80-v))+
  row(l('8週間の注文差・中央値','8-week change in orders · median'),signed(mid))+
  row(l('90%信用区間','90% credible interval'),signed(lo)+' … '+signed(hi),'warn')+graphic+
  row(l('合成データの真値','Known simulated change'),signed(mix.trueDelta[k]))+
- row(l('検証26週のMAE・季節＋傾向 → MMM','26-week MAE · baseline → MMM'),mix.baselineMAE.toFixed(2)+' → '+f.mae.toFixed(2)),
+ row(l('最後の26週のMAE · 減衰率と半飽和点を固定した回帰','Final 26 weeks · fixed-response OLS MAE'),'3.32')+
+ row(l('同じ26週のMAE · PyMC','Same 26 weeks · PyMC MAE'),f.mae.toFixed(2)),
  change,l('基準は検索20・動画40・SNS40。学習期間の動画とSNSの出稿額の相関は '+mix.corr.toFixed(3)+'。両方を同時に増やした週が多く、注文の総数をうまく予測できても、どちらが何件取ったかは分けにくいんです。','The reference mix is 20 / 40 / 40. Video and social spend moved together during training (r = '+mix.corr.toFixed(3)+'). I can get total orders about right and still be unsure which channel earned them.'));
+}
+
+function mixLinks(){
+ const url='https://github.com/Jiro227097/pymc-marketing-mix';
+ const open=(target,label)=>'<a href="'+target+'" target="_blank" rel="noopener">'+label+' ↗</a>';
+ return '<div class="replicate">'+open(url,l('GitHubで学習から再現する','Reproduce in PyMC on GitHub'))+open(url+'/actions/workflows/reproduce.yml',l('再学習の実行記録','Training runs'))+'</div>';
+}
+function mixBacktest(){
+ const data=[[78, "4.58", "4.11", "4.02", 26], [104, "6.18", "5.00", "4.80", 23], [130, "4.01", "3.32", "3.36", 23]];
+ const cells=data.map(([train,ols,fixed,mmm,hits])=>'<tr><th scope="row">'+train+'</th><td>'+ols+'</td><td>'+fixed+'</td><td>'+mmm+'</td><td>'+hits+'/26</td></tr>').join('');
+ const labels=l(['学習週数','当週回帰','固定変換','PyMC','区間内'],['Train','Spend','Fixed','PyMC','Inside']);
+ return '<details class="rolling"><summary>'+l('学習期間を変えると、どのモデルが勝つ？','Which model wins if I change the training window?')+'</summary>'+
+ '<table><caption>'+l('別途再学習 · 各期間の直後26週のMAE（小さいほど良い）','Separate refits · MAE on the next 26 weeks, lower is better')+'</caption><thead><tr>'+labels.map(v=>'<th scope="col">'+v+'</th>').join('')+'</tr></thead><tbody>'+cells+'</tbody></table>'+
+ '<p>'+l('当週の広告費を使う回帰、広告効果の減衰と頭打ちを固定した回帰、両方を推定するPyMCを比べました。ここでは事前分布の尺度は50に固定。右端は実際の合成注文数がPyMCの90%予測区間に入った週数です。','Spend uses current spend. Fixed adds carryover and saturation with preset parameters. PyMC estimates both using prior scale 50 for every row. Inside counts weeks covered by its 90% predictive interval.')+'</p>'+
+ '<p>'+l('SNSから動画に10移すとどうなるか。同じ出稿履歴で固定変換の回帰に聞くと、8週間の注文差は学習期間の短い順に＋50.3、＋42.7、−2.2件。最後の26週で一番よく当たったモデルでも、予算を動かす判断は割れます。','Hold the spending history fixed and move 10 from social to video. The fixed model gives three different eight-week changes as training expands, +50.3, +42.7 and −2.2 orders. The model with the lowest error in the last window changes its mind about the budget.')+'</p></details>';
 }
 
 </script>
@@ -542,7 +571,7 @@ function shell(){
  txt('bio',l('製薬・ヘルスケアで20年以上、営業責任者やデジタルマーケティングを経験してきました。今はCommercial Operationsで、営業会議で出てくる問いを分析や業務ツールの形にしています。','I’ve spent more than 20 years in pharma and healthcare, including roles leading sales teams and working in digital marketing. Today I work in Commercial Operations. Most of my project ideas start with a question I’d want answered in a sales meeting.'));
  txt('disclosure',l('自宅のMacで、ローカルAIアシスタントのPAIを開発しています。個人開発で何を作るか、何を確かめたいかは私が決めています。AIには設計案の比較から、コードの実装、テストの作成と実行、反例探し、このサイトの制作まで任せています。','I’m building PAI, a local assistant on my Mac. I choose the questions and decide what to build and test. I used AI agents to compare designs, write the code, run tests, look for counterexamples and build this site.'));
  txt('call',l('たとえば、訪問後に反応しそうな顧客を選べても、訪問しなくても反応したかどうかは別の話です。営業会議で「訪問のおかげで何件増えた？」と聞かれたら、この表からは「分かりません」と答えます。','If someone asked me how many extra responses those visits caused, I’d have to say I don’t know. The planner predicts responses after a visit. Some of those customers would have responded anyway.'));
- txt('github',l('GitHub（検算コードを公開）','GitHub · Python example'));txt('back',l('ページ上部へ','Back to top'));
+ txt('github',l('GitHub プロフィール','GitHub profile'));txt('modelSource',l('PyMCの実装と検証 ↗','PyMC code & tests ↗'));txt('back',l('ページ上部へ','Back to top'));
  el('menu').innerHTML=names.map((n,i)=>'<button class="project" aria-controls="study" data-project="'+i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+icons[i]+'"/></svg><span><strong>'+n+'</strong><small>'+tags[i]+'</small></span></button>').join('');
  const items=Array.from(el("menu").children);
  const sets=[['AI Systems',[7,5,3,4]],['Commercial Analytics',[0,1,6]],['Data Engineering',[2]]];
