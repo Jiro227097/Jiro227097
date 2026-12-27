@@ -421,15 +421,98 @@ function mixDetails(){
  '156週の合成データを作りました。最初の130週で推定し、最後の26週はその週までの出稿額を与えて注文数を推定しました。トレンドと年周期だけの回帰ではMAE 5.12。当週の出稿額を足すと4.01。減衰率を全媒体で0.4、半飽和点を検索・動画・SNSの順に20・40・40と決めて回帰すると3.32でした。MAEは週ごとの絶対誤差の平均です。',
  '検索・動画・SNSごとに、今週を含む10週間に重みの和が1になる幾何減衰をかけます。出稿の残存量を x とすると、寄与は A × x / (h + x)。減衰率、半飽和点 h、上限 A を同時に推定。ボタンで A の半正規事前分布の尺度を変え、結果を比べられます。',
  '直近9週の出稿履歴を引き継ぎ、同じ配分を8週間続ける設定です。各サンプルで基準配分を引き、期待注文数の差の5、50、95パーセンタイルを表示します。将来の観測ノイズは含みません。極端な配分は過去の出稿パターンから離れます。合成データの生成式による差を検算用に併記しました。',
+ '動画とSNSの出稿額を点で打ち、学習期間の130点を囲む最小の凸多角形を描きました。動画とSNSの差だけで見ると動画38〜44の7案が過去の範囲内。2軸で見ると動画44・SNS36は外れます。検索費、直近9週の履歴、点の密度は図の判定に使っていません。内側にあるだけで因果効果は判断できません。',
  'PyMC / NUTS · 4チェーン、各1,000回の調整後に1,000回を採用。画面は事前に推定した51通りを切り替えます。σ = 25の実行中に内積のオーバーフロー警告が1回出ました。保存した標本は全て有限で、別の計算方法でも全配分の結果が一致しました。',
+ 'この画面の初回推定には発散の合計しか残っていません。104週での追試で発散が1件出たため、サンプラーの設定を変えて全期間で推定し直しました。下の診断値は初回、学習週数別の表は再推定の結果です。',
+ 'GitHubの新版では、4回の推定で残す計16,000行についてチェーンと標本の順番を調べ、各行の発散フラグを集計して報告値と照合します。R̂とESSも再計算できます。JSON内の重複キーと非有限値は階層を問わず拒否します。',
  diag
  ],[
  'I fitted 130 synthetic weeks and held out the final 26. Each test estimate uses the observed spend up to that week. Trend and annual seasonality alone give an MAE of 5.12. Adding current spend brings it to 4.01. Regression on transformed spend with decay fixed at 0.4 and half-saturation at 20, 40 and 40 gives 3.32. MAE is mean absolute error in weekly orders.',
  'For each channel I used a normalized ten-week geometric adstock including the current week. Contribution is A × x / (h + x), with x equal to adstock. I estimated decay, half-saturation h and ceiling A jointly. The buttons change the scale of the half-normal prior on A.',
  'Both plans start with the same nine weeks of spend history and run for eight weeks. I subtract the reference plan within each draw. The 5th, 50th and 95th percentiles describe differences in expected orders and exclude observation noise. Extreme mixes extrapolate beyond typical history. The simulation gives us a known effect to check against.',
+ 'The shaded area is the smallest convex polygon enclosing all 130 training weeks. Seven plans fit the historical gap between video and social spend (video 38–44). The two-dimensional check rules out 44 / 36. It ignores search spend, the preceding nine weeks and local point density. Being inside cannot establish a causal effect.',
  'PyMC / NUTS · Four chains with 1,000 tuning steps and 1,000 retained draws each. The controls select among 51 precomputed scenarios. The σ = 25 run logged a dot-product overflow warning. All retained draws were finite. A separate implementation reproduced the allocation table.',
+ 'Only total divergence counts survive from the original fits. When I extended the run to the 104-week split, I saw one divergence. I changed the sampler settings and reran every split. The diagnostics below describe the original fits. The training-window table uses the refits.',
+ 'For new backtests the GitHub verifier checks chain and draw order across 16,000 rows from four fits. It sums per-draw divergence flags against reported counts and can recompute R̂ and ESS. It rejects duplicate keys and non-finite values at any depth in JSON.',
  diag
  ]);
+}
+
+// Video and social spend only, from the first 130 rows of weeks.csv.
+// Vertices are training row indices in counterclockwise order. No holdout data.
+const mixSpend=[
+ [52.43380503,54.84339101],[48.31343998,51.28974905],[19.34044306,23.97516832],[33.1886329,33.66045769],
+ [17.73233287,12.10703813],[28.55055085,27.68007787],[52.53948348,50.34882785],[48.9445254,51.17074357],
+ [28.60147066,29.36140642],[60.17527456,60.59443736],[49.32465475,42.98117992],[47.34556936,49.26059354],
+ [19.19036211,15.65774926],[37.90466086,37.50183414],[39.62845376,40.60337993],[70.18059433,70.81908095],
+ [45.43503289,44.78746764],[65.75268952,63.10449895],[42.6033213,44.04862335],[37.7063179,42.19263653],
+ [31.98809764,33.50235624],[66.02321115,60.91194258],[34.41208223,34.33595213],[52.29583022,55.67724268],
+ [33.69102306,32.90766343],[34.63623175,32.5077507],[48.48207118,51.41667162],[28.28430628,26.02639541],
+ [38.53739354,41.99765876],[37.53509124,39.1828028],[40.42711834,43.187719],[47.06671482,47.63536539],
+ [27.85723278,28.72193677],[39.17350762,42.7720716],[41.75656907,39.51176336],[45.80836347,47.74773774],
+ [25.32383439,25.87149952],[21.32402257,20.72214466],[45.49404938,46.00037766],[44.30860882,39.72676301],
+ [20.20629604,23.32313973],[30.34521496,30.76509359],[53.19098561,54.07612878],[48.45102005,48.81030999],
+ [73.95974397,77.60305028],[54.47309736,54.79704548],[61.53367474,58.64594198],[32.12553822,30.02592352],
+ [23.05505364,23.84174486],[37.60445917,38.09257431],[47.22787001,44.2296383],[27.14059404,27.80147904],
+ [38.38014629,31.26770042],[47.24702676,44.9762247],[29.71507024,26.58240991],[44.61750879,43.38509793],
+ [27.17783148,27.23241329],[32.93309557,33.00881489],[11.51116102,15.01676649],[57.0682856,53.57318878],
+ [44.39281612,48.18011276],[40.81719676,40.50155916],[50.69362058,48.83602387],[52.18899012,56.64913075],
+ [42.99817233,44.25344502],[34.44526776,33.14643014],[22.68212404,23.74229553],[24.26223237,25.35028117],
+ [45.53048989,42.49413046],[34.99895121,26.95941053],[25.86171091,25.46704394],[44.62641972,49.15212236],
+ [38.53057807,35.84236877],[33.23372775,30.18385305],[32.393435,28.64702542],[49.08001913,48.37287454],
+ [36.77872386,31.58911703],[31.69332487,34.28249942],[56.42289151,59.32974632],[32.05102477,31.8671305],
+ [49.35664398,45.87734325],[33.7159184,31.74418032],[54.7204018,57.39936386],[14.98853737,17.95375971],
+ [37.47610025,38.67770023],[46.81010118,50.14019451],[47.22384068,42.72562051],[46.03491741,44.45128469],
+ [38.64050029,37.8366828],[24.49859399,25.03194433],[41.14460283,37.11166741],[23.79845175,20.66118394],
+ [68.71543026,72.12324267],[48.00191981,47.13738711],[39.70481551,40.77945372],[15.09563136,14.59561724],
+ [69.60776945,67.14161847],[26.21925961,25.40550924],[56.81907778,55.45701325],[56.24875789,51.41939112],
+ [19.2516401,19.00130614],[40.66790957,35.36867944],[21.06764675,23.99248278],[50.98796806,54.80758952],
+ [38.60414224,40.83631142],[33.70262337,35.00216854],[30.35052426,28.57655206],[64.44305018,62.5803119],
+ [48.84361124,49.56347853],[80.71368907,81.43207627],[44.57386592,41.38248932],[57.00266298,57.3336216],
+ [45.8216119,40.70813002],[22.05378131,20.88760967],[23.26014383,20.05785304],[50.03898501,53.50274692],
+ [47.0772293,40.34167075],[41.00842217,36.62670334],[29.99273883,32.18997102],[23.11318928,24.82532973],
+ [60.57846048,58.83641294],[28.88367311,28.30054853],[28.26627794,27.30755654],[43.54083446,46.14903675],
+ [46.97120772,46.58029128],[23.27457055,23.03084613],[38.70360667,37.74055847],[19.49628207,20.11315389],
+ [28.13650427,22.90522987],[33.70956221,32.36599907]
+];
+const mixHull=[58, 4, 69, 21, 109, 44, 63, 71, 2].map(i=>mixSpend[i]);
+const mixGaps=mixSpend.map(([v,s])=>v-s);
+const mixGapMin=Math.min(...mixGaps), mixGapMax=Math.max(...mixGaps);
+function mixInHull(v){
+ return mixHull.every(([x,y],i)=>{
+  const [u,w]=mixHull[(i+1)%mixHull.length];
+  return (u-x)*(80-v-y)-(w-y)*(v-x)>=-1e-9;
+ });
+}
+const mixSupported=mix.allocation.filter(mixInHull);
+function mixSupport(v){
+ const s=80-v,gap=v-s,inside=mixSupported.includes(v);
+ const gapOnly=!inside&&gap>=mixGapMin&&gap<=mixGapMax;
+ const shade=inside?'#6be6df':'#ffc17a';
+ const verdict=inside?l('観測範囲内','Inside the training hull'):l('観測範囲外 · 外挿','Outside the training hull');
+ const alt=l('動画'+v+'、SNS'+s+'。'+verdict,'Video '+v+', social '+s+'. '+verdict);
+ const x=a=>(42+2*a).toFixed(2),y=a=>(176-2*a).toFixed(2);
+ const grid=[0,20,40,60,80].map(a=>
+  '<path d="M'+x(a)+' 6V176 M42 '+y(a)+'H212" stroke="#2b4159"/>'+
+  '<text x="'+x(a)+'" y="192">'+a+'</text><text x="27" y="'+y(a)+'" dy="4">'+a+'</text>').join('');
+ const polygon=mixHull.map(([v,s])=>x(v)+','+y(s)).join(' ');
+ const points=mixSpend.map(([v,s])=>'<circle cx="'+x(v)+'" cy="'+y(s)+'" r="1.75"/>').join('');
+ const chart='<svg role="img" aria-label="'+alt+'" viewBox="0 0 222 215" style="display:block;width:100%;min-width:0;max-width:226px;flex:1 1 190px;margin:auto">'+
+  '<g fill="#adbed5" font-size="12" text-anchor="middle">'+grid+
+  '<text x="127" y="211">'+l('動画','Video')+'</text><text transform="translate(11 91) rotate(-90)">'+l('SNS','Social')+'</text></g>'+
+  '<polygon points="'+polygon+'" fill="#6be6df" fill-opacity=".17" stroke="#6be6df" stroke-width="1.2"/>'+
+  '<g fill="#6be6df" fill-opacity=".72">'+points+'</g>'+
+  '<path d="M'+x(15)+' '+y(65)+'L'+x(65)+' '+y(15)+'" stroke="#e2edff" stroke-width="1.6" stroke-dasharray="4 3"/>'+
+  '<circle cx="'+x(v)+'" cy="'+y(s)+'" r="6" fill="#091423" stroke="'+shade+'" stroke-width="2.8"/></svg>';
+ const count=mixSupported.length+'/'+mix.allocation.length;
+ return '<figure style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;border-block:1px solid var(--line);margin:14px 0;padding:12px 0">'+chart+
+  '<figcaption style="flex:1 1 188px;min-width:0;color:var(--dim);font-size:.9rem;line-height:1.55">'+
+  '<strong style="display:block;font-size:1rem;color:'+shade+'">'+verdict+'</strong>'+
+  l('動画 − SNS','Video − social')+' = '+(gap>0?'+':'')+gap+'<br>'+
+  l('過去の差 ','Training range ')+mixGapMin.toFixed(2)+' … +'+mixGapMax.toFixed(2)+
+  '<span style="display:block;margin-top:8px">'+l('点は学習期間の130週。破線は配分案、輪が選択中の案です。内側は '+count+' 案。','Dots show 130 training weeks. The dashed line traces budget options. The ring marks your choice. '+count+' plans fall inside.')+'</span>'+
+  (gapOnly?'<strong style="display:block;color:'+shade+'">'+l('差は範囲内でも、この組み合わせは外側です。','The gap fits, but the pair falls outside.')+'</strong>':'')+
+  '</figcaption></figure>';
 }
 function mixOut(){
  const v=state.video,k=v-15,f=mix.fits[state.prior], [lo,mid,hi]=f.delta[k];
@@ -441,6 +524,7 @@ function mixOut(){
  lo<0&&hi>0?l('この配分で注文が増えるか、減るか。90%区間はゼロをまたいでいます。私なら今の予算を維持して、まず無作為に選んだ地域でこの振り替えを試します。','The 90% interval includes both gains and losses. I’d keep the current budget and test the proposed shift in randomly selected regions first.'):
  l('この配分では区間がゼロの片側にあります。過去に少なかった組み合わせなので、全地域の予算を変える前に小さく試します。','The interval sits on one side of zero. This mix is unusual in the history, so I’d run a small regional test first.');
  show(row(l('検索 / 動画 / SNS','Search / Video / Social'),'20 / '+v+' / '+(80-v))+
+ mixSupport(v)+
  row(l('8週間の注文差・中央値','8-week change in orders · median'),signed(mid))+
  row(l('90%信用区間','90% credible interval'),signed(lo)+' … '+signed(hi),'warn')+graphic+
  row(l('合成データの真値','Known simulated change'),signed(mix.trueDelta[k]))+
@@ -461,6 +545,7 @@ function mixBacktest(){
  return '<details class="rolling"><summary>'+l('学習期間を変えると、どのモデルが勝つ？','Which model wins if I change the training window?')+'</summary>'+
  '<table><caption>'+l('別途再学習 · 各期間の直後26週のMAE（小さいほど良い）','Separate refits · MAE on the next 26 weeks, lower is better')+'</caption><thead><tr>'+labels.map(v=>'<th scope="col">'+v+'</th>').join('')+'</tr></thead><tbody>'+cells+'</tbody></table>'+
  '<p>'+l('当週の広告費を使う回帰、広告効果の減衰と頭打ちを固定した回帰、両方を推定するPyMCを比べました。ここでは事前分布の尺度は50に固定。右端は実際の合成注文数がPyMCの90%予測区間に入った週数です。','Spend uses current spend. Fixed adds carryover and saturation with preset parameters. PyMC estimates both using prior scale 50 for every row. Inside counts weeks covered by its 90% predictive interval.')+'</p>'+
+ '<p>'+l('78週のうち48週でPyMCの絶対誤差が小さく、固定変換のMAEからPyMCのMAEを引くと週あたり＋0.08454件。各26週の中で、両モデルの誤差を組にして4週ずつ循環抽出し、2万回比較した95%範囲は−0.102〜＋0.263件でした。再学習は含まない参考値です。ゼロをまたぐため、安定して勝てるとは言えません。','PyMC had the smaller absolute error in 48 of 78 weeks. Fixed MAE minus PyMC MAE averaged +0.08454 orders per week. I resampled paired errors in four-week circular blocks within each holdout. The descriptive 95% range across 20,000 replicates was −0.102 to +0.263. The models stayed fixed. The range spans zero, so I would not claim a stable advantage.')+'</p>'+
  '<p>'+l('SNSから動画に10移すとどうなるか。同じ出稿履歴で固定変換の回帰に聞くと、8週間の注文差は学習期間の短い順に＋50.3、＋42.7、−2.2件。最後の26週で一番よく当たったモデルでも、予算を動かす判断は割れます。','Hold the spending history fixed and move 10 from social to video. The fixed model gives three different eight-week changes as training expands, +50.3, +42.7 and −2.2 orders. The model with the lowest error in the last window changes its mind about the budget.')+'</p></details>';
 }
 
@@ -537,85 +622,179 @@ function queueOut(){
 <script>
 // labdata.js
 'use strict';
-// The JSON below is exported by the offline synthetic experiments.
-const branchData=[{"example":{"pair_id":"test-0003","action":"link","query":{"name":"（株）虹橋庫ロジ新町営業所","address":"架空雲野市仮町１－４３－１","phone":""},"candidates":[{"name":"株式会社虹橋庫ロジ新町営業所","address":"架空雲野市仮町1-43-1","phone":"000-6085-6530"},{"name":"株式会社虹橋庫ロジ","address":"架空雲野市仮町1-63-15","phone":"000-3552-7637"}],"score":0.9879688074841386,"margin":0.9178418635254778,"truth":true,"unlisted":false},"report":{"queries":800,"known":640,"candidate_hits":640,"pairs":9584,"auto":303,"wrong":0,"precision":1.0,"review":403,"rejected":94,"missed":12,"cost":463}},{"example":{"pair_id":"stress-0112","action":"link","query":{"name":"碧港社物流","address":"","phone":"０００－１７７４－１０４９"},"candidates":[{"name":"株式会社碧港社物流","address":"架空山浜市仮町2-68-21","phone":"000-1774-1049"},{"name":"株式会社碧港社物流","address":"架空山浜市仮町2-29-18","phone":"000-5292-1000"}],"score":0.9398537568897115,"margin":0.7436689552804537,"truth":false,"unlisted":false},"report":{"queries":800,"known":640,"candidate_hits":626,"pairs":9133,"auto":117,"wrong":7,"precision":0.94017,"review":576,"rejected":107,"missed":56,"cost":1031}}];
-const answerData={"examples":[{"query":"Amber Plus / How long to challenge a bill and cancel an order?","score":0.20757846261080332,"top":"Amber-Plus-r2#7","text":"Billing disputes must be submitted within 22 days of invoice receipt.","scoped":true},{"query":"Amber Plus / At what subtotal does freight become free?","score":0.5037558075305167,"top":"Amber-Plus-r2#1","text":"To receive free freight the merchandise subtotal must reach 27 credits before tax.","scoped":true},{"query":"Amber Plus / What is our revolving credit limit?","score":0.00716054683417964,"top":"Amber-Plus-r2#11","text":"Unopened merchandise may be returned for credit within 12 days of delivery.","scoped":true}],"scores":[[0.5037558075305167,true,true],[0.005595992310580485,true,false],[0.8949485069775639,true,true],[0.13518447756305474,true,true],[0.9787684907368821,true,true],[0.729927701721209,true,true],[0.8031538426173775,true,true],[0.6975901212223027,true,true],[0.5661764116453454,true,true],[0.6902052046902798,true,true],[0.00716054683417964,true,false],[0.02740740997701979,true,false],[0.006162784047948615,true,false],[0.01750820084486016,true,false],[0.20757846261080332,true,false],[0.7897241454247772,true,true],[0.9782942038655832,true,true],[0.6918313412115952,true,true],[0.12501636957524623,true,true],[0.45793947719610983,true,true],[0.006032857001173551,true,false],[0.6911724724656416,true,true],[0.8945502432864958,true,true],[0.5605653373081064,true,true],[0.714632877270096,true,true],[0.006743845573911941,true,false],[0.023695314171228825,true,false],[0.006416045986359328,true,false],[0.015782866558508538,true,false],[0.18606851473998703,true,false],[0.7338060537982699,true,true],[0.9788522578870741,true,true],[0.4835219412425833,true,true],[0.005963151165608207,true,false],[0.6997943051469651,true,true],[0.5493500751451572,true,true],[0.7955756011904084,true,true],[0.12476846426647421,true,true],[0.6822266724026255,true,true],[0.8892937135143082,true,true],[0.006937166598822481,true,false],[0.025329145781524686,true,false],[0.006081944285770674,true,false],[0.016360810801755547,true,false],[0.20297298345184242,true,false],[0.894794125779726,true,true],[0.12023686315176392,true,true],[0.004249339320266065,true,false],[0.978219067551414,true,true],[0.5304466798324088,true,true],[0.7837277855939716,true,true],[0.6943304085926373,true,true],[0.7113224784098975,true,true],[0.4775967587441949,true,true],[0.6468600054705274,true,true],[0.00628163423308685,true,false],[0.01937965124240633,true,false],[0.005938945665544566,true,false],[0.015360954514824414,true,false],[0.1755191045944067,true,false],[0.9778365129167669,true,true],[0.6930894660815843,true,true],[0.005662906996338005,true,false],[0.12388472624892871,true,true],[0.8928202268187471,true,true],[0.5570309014616458,true,true],[0.7984053622328386,true,true],[0.6870119425870367,true,true],[0.470149278739295,true,true],[0.7239047126283045,true,true],[0.006133634815027084,true,false],[0.0247855997031405,true,false],[0.006427992871801925,true,false],[0.013879764091198704,true,false],[0.19850579973762847,true,false],[0.4625053748398417,true,true],[0.8826437330136403,true,true],[0.555816754437123,true,true],[0.6841032425016171,true,true],[0.7109020797449447,true,true],[0.7900113784404724,true,true],[0.0056399077094979365,true,false],[0.1165845843648101,true,true],[0.9781883503257757,true,true],[0.6913633731686659,true,true],[0.006420146430608844,true,false],[0.022608741607465996,true,false],[0.006050076663129111,true,false],[0.015423655329046606,true,false],[0.18947385834764913,true,false],[0.8906057495027373,true,true],[0.7007264756301125,true,true],[0.12859595880450467,true,true],[0.7984226247636949,true,true],[0.7244078578990825,true,true],[0.6715087659192749,true,true],[0.9787641772063618,true,true],[0.006675071749761001,true,false],[0.4996093111582165,true,true],[0.537329778456748,true,true],[0.0063491467268079645,true,false],[0.02633033703834367,true,false],[0.0065206325631688294,true,false],[0.015362651188790695,true,false],[0.20768635391547094,true,false],[0.5023217599989178,true,true],[0.8943530809443447,true,true],[0.7408179432849181,true,true],[0.005960159415422875,true,false],[0.978365272577032,true,true],[0.13919944287376274,true,true],[0.6940577319485202,true,true],[0.6907486303913651,true,true],[0.7981369674950844,true,true],[0.5655448646771297,true,true],[0.0069020372665642045,true,false],[0.02627908576719409,true,false],[0.007293473746939103,true,false],[0.016701904256047635,true,false],[0.2131417232471451,true,false],[0.5651217127130361,true,true],[0.6823238104096849,true,true],[0.6955489307227007,true,true],[0.8943903950683169,true,true],[0.9777457366783627,true,true],[0.006182603180811027,true,false],[0.1330620210294287,true,true],[0.7334188388890024,true,true],[0.8034610783385387,true,true],[0.4687706286502305,true,true],[0.007091312361040893,true,false],[0.02666690854494305,true,false],[0.007124007758343409,true,false],[0.016296070066070305,true,false],[0.20523017459658313,true,false],[0.552125253440522,true,true],[0.005641636236089366,true,false],[0.978495997840274,true,true],[0.880740934287279,true,true],[0.6907486124979527,true,true],[0.7938464053851584,true,true],[0.73157614218614,true,true],[0.1340573483108885,true,true],[0.6789484286174027,true,true],[0.4750849053387435,true,true],[0.006016140916288301,true,false],[0.024481308062214324,true,false],[0.006384866286721938,true,false],[0.014099722385822971,true,false],[0.19698856089987032,true,false],[0.8915830715095442,true,true],[0.6874250287469851,true,true],[0.0052865019330797,true,false],[0.12794633966131916,true,true],[0.544838076517073,true,true],[0.7377613734229886,true,true],[0.796979959649714,true,true],[0.5027987536170576,true,true],[0.9784437378453528,true,true],[0.6833733355642888,true,true],[0.006714386935614485,true,false],[0.02502088160392855,true,false],[0.0067054985774751856,true,false],[0.01583139428414547,true,false],[0.2035838204121169,true,false],[0.7982117850040826,true,true],[0.13295365408673032,true,true],[0.005792034770550789,true,false],[0.7008127431039857,true,true],[0.8910563933646707,true,true],[0.6958381873943704,true,true],[0.7441163996485558,true,true],[0.9783338988438517,true,true],[0.5172872372606301,true,true],[0.5679058625575613,true,true],[0.007445335858172416,true,false],[0.026584018597127942,true,false],[0.00682125138678872,true,false],[0.017303256863831103,true,false],[0.2076155252646904,true,false]],"ranking":[[49,72],[81,108],[75,115],[94,108]]};
 function labLinks(repo){
  const base='https://github.com/Jiro227097/'+repo;
  const go=(u,label)=>'<a target="_blank" rel="noopener" href="'+u+'">'+label+' ↗</a>';
  return '<div class="replicate">'+go(base,l('GitHubで再現する','Reproduce on GitHub'))+go(base+'/actions/workflows/benchmark.yml',l('自動試験の記録','Benchmark runs'))+'</div>';
 }
-function labDraw(){
- const isMatch=idx===8;
- txt('kind',isMatch?l('合成台帳 · 名寄せ','Synthetic records · Entity resolution'):l('合成契約 · 抽出型RAG','Synthetic contracts · Extractive RAG'));
- txt('question',isMatch?l('社名も電話も同じ。結んでいい？','Same company, same phone. Would you link them?'):l('22日。もう一つの期限は？','22 days. What about the other deadline?'));
- el('controls').innerHTML=isMatch?
- choose('batch',l(['通常の台帳','欠損・古い電話が多い台帳'],['Standard batch','More missing and stale data']))+range('penalty',1,100,l('誤結合1件の損失（人の確認＝1）','Cost of a wrong link (review = 1)')):
- choose('promptCase',l(['二つの期限','送料の条件','閲覧権限なし'],['Two deadlines','Free freight','Restricted']))+range('cutoff',0,100,l('このスコア未満は保留','Abstain below this score'));
- el('evidence').innerHTML=labLinks(isMatch?'branch-match-lab':'hybrid-rag-lab');
- el('copy').innerHTML=(isMatch?
- l(['架空の営業所を、企業単位で学習・検証・テストに分けました。台帳には未登録の支店もあります。表記をそろえ、候補を最大12件に絞り、名称・住所・電話の一致度からロジスティック回帰で順位を付けます。',
- '検証用700件で選んだ基準は、首位スコアが0.90以上、2位との差が0.40以上なら自動紐付け。0.05未満か候補なしなら見送り、残りは人が確認します。ここに表示した2例は結果別に選んでいます。',
- '比較する台帳は各800件、別々の企業群です。見送った既知の営業所1件を5、人による確認1件を1とし、人の判定は正しいと仮定。スライダーは損失だけを再計算します。Jevは保留ペアを評価するオプション。実APIの成績は含みません。'],
- ['Fictional companies are split by parent before fitting. The master omits some branches. Normalize the text, block to at most 12 candidates, then rank pairs with logistic regression on name, address and phone agreement.',
- 'On 700 validation records the chosen policy linked a top score of at least 0.90 with a lead of at least 0.40. Below 0.05 or without a candidate it rejected the link. Everything else went to review. I selected the two examples by outcome.',
- 'The batches contain 800 queries each from different companies. A missed known branch costs 5, a manual check costs 1 and review is assumed correct. Moving the slider only changes loss accounting. The optional Jev adapter has no live results here.']):
- l(['架空の英文契約48件を版と閲覧権限で絞り、販売店が2026年7月1日に読める480条を検索対象にしました。質問には市場と契約区分が付いています。単独の条文で答えられる120問で、正しい条文を丸ごと含む候補が1位に来た件数を比べています。',
- 'BM25は語の一致、Denseは質問と条文の組から学習したベクトル、RRFは両方の順位を統合する手法です。再順位付けは上位10件を対象にしています。窓分割は32語ずつ、重複6語。回答は条文単位で再順位付けした先頭の原文を1件だけ引用します。',
- '180問は15種類の言い回しを12契約に当てはめたものです。スライダーは保存スコアから回答と保留を再計算します。初期値0.15は別の検証用180問で選択。追加の240問では、質問を分割して根拠を一つずつ求めると、誤答は121件から10件に減りました。保留は64件から158件に増えました。'],
- ['The corpus contains 48 fictional English agreements. Version and role filters leave 480 clauses for a partner on July 1, 2026. Every question names a market and tier. Retrieval counts intact top hits on 120 single-clause questions.',
- 'BM25 ranks by words. Dense uses embeddings trained on question–clause pairs. Reciprocal rank fusion combines both lists. A learned model reranks ten candidates. Fixed windows use 32 words with six overlapping. Answers quote one top reranked clause from the clause index.',
- 'The 180 questions use 15 phrasings across 12 contracts. The slider replays stored scores. The default 0.15 came from a separate development set of 180. On 240 additional questions, splitting and checking each part cut errors from 121 to 10. Abstentions rose from 64 to 158.'])).map(s=>'<p>'+s+'</p>').join('');
- labOut();
+const branchData=[{"example":{"pair_id":"test-0003","action":"link","query":{"name":"（株）虹橋庫ロジ新町営業所","address":"架空雲野市仮町１－４３－１","phone":""},"candidates":[{"name":"株式会社虹橋庫ロジ新町営業所","address":"架空雲野市仮町1-43-1","phone":"000-6085-6530"},{"name":"株式会社虹橋庫ロジ","address":"架空雲野市仮町1-63-15","phone":"000-3552-7637"}],"score":0.9879688074841386,"margin":0.9178418635254778,"truth":true,"unlisted":false},"report":{"queries":800,"auto":303,"wrong":0,"review":403,"missed":12,"rejected":94},"switched":{"queries":800,"auto":303,"wrong":0,"review":403,"missed":12,"rejected":94},"guard":{"queries":800,"auto":278,"wrong":0,"review":522,"missed":0,"rejected":0},"active":false,"empty":159},{"example":{"pair_id":"stress-0112","action":"link","query":{"name":"碧港社物流","address":"","phone":"０００－１７７４－１０４９"},"candidates":[{"name":"株式会社碧港社物流","address":"架空山浜市仮町2-68-21","phone":"000-1774-1049"},{"name":"株式会社碧港社物流","address":"架空山浜市仮町2-29-18","phone":"000-5292-1000"}],"score":0.9398537568897115,"margin":0.7436689552804537,"truth":false,"unlisted":false},"report":{"queries":800,"auto":117,"wrong":7,"review":576,"missed":56,"rejected":107},"switched":{"queries":800,"auto":90,"wrong":0,"review":710,"missed":0,"rejected":0},"guard":{"queries":800,"auto":90,"wrong":0,"review":710,"missed":0,"rejected":0},"active":true,"empty":446}];
+const branchStreet=[[1,1,1],[2,2,2],[3,3,3],[4,4,4],[5,5,5],[6,6,6],[7,7,7],[8,8,8],[9,9,9],[10,10,10],[11,11,11],[12,12,12],[13,12,13],[14,12,14],[15,12,15],[16,12,16],[17,12,17],[18,12,18],[19,12,19],[20,12,20],[21,12,21],[22,12,22],[23,12,23],[24,12,24],[25,12,25],[26,12,26],[27,12,27],[28,12,28],[29,12,29],[30,12,30],[31,12,31],[32,12,32],[33,12,33],[34,12,34],[35,12,35],[36,12,36],[37,12,37],[38,12,38],[39,12,39],[40,12,40],[41,0,41],[42,0,42],[43,0,43],[44,0,44],[45,0,45],[46,0,46],[47,0,47],[48,0,48],[49,0,49],[50,0,50],[51,0,51],[52,0,52],[53,0,53],[54,0,54],[55,0,55],[56,0,56],[57,0,57],[58,0,58],[59,0,59],[60,0,60]];
+const branchAudit=[[1.2,5.19,4.41],[0.05,0.35,0.22],[0.56,2.23,2.07]];
+function streetOut(){
+ const [size,old,improved]=branchStreet[+el('branchSites').value-1];
+ txt('branchCount',size);
+ txt('oldHits',old+' / '+size);
+ txt('newHits',improved+' / '+size);
 }
-function labOut(){
- if(idx===8)return linkOut();
- return retrievalOut();
+function branchDetails(){
+ const names=l(['公開例・劣化時','通常の追試','劣化時の追試'],['Stress example','Standard runs','Stress runs']);
+ const rows=branchAudit.map((r,i)=>'<tr><th scope="row">'+names[i]+'</th>'+r.map(n=>'<td>'+n.toFixed(2)+'</td>').join('')+'</tr>').join('');
+ const cols=l(['監査対象','無作為','住所なし優先','低スコア順'],['Batch','Random','Missing first','Low score']);
+ return '<details class="rolling"><summary>'+l('同じ丁目に41件。候補が消えるのはなぜ？','Why did all 41 branches disappear?')+'</summary>'+
+ '<p>'+l('同じ社名、同じ丁目、電話は空欄。番地だけが違う営業所を元の台帳と照合します。40件と41件を比べてください。','Same name and street, no phone. Only the building number differs. Each site is in the master. Compare 40 sites with 41.')+'</p>'+
+ '<label class="range" for="branchSites">'+l('営業所数','Sites on one street')+'<output id="branchCount" for="branchSites"></output></label>'+
+ '<input type="range" id="branchSites" min="1" max="60" value="41">'+
+ '<div aria-live="polite">'+row(l('元の検索で正解が候補に残った件数','Original shortlist hits'),'<span id="oldHits"></span>')+
+ row(l('住所全文も使った場合','With full address'),'<span id="newHits"></span>','greenText')+'</div>'+
+ '<p>'+l('元の検索は、40件を超える共通の手掛かりを捨てて上位12件に絞ります。住所全文も使うと、この例では全件が候補に戻ります。自動で結ぶかは別に判定します。','The index ignores keys shared by more than 40 sites and keeps at most 12 candidates. Adding the full address recovers every candidate here. Each link still needs a separate decision.')+'</p></details>'+
+ '<details class="rolling"><summary>'+l('住所があと1件消えたら？','What if just one more address disappears?')+'</summary>'+
+ '<p>'+l('通常の台帳から住所だけを追加で隠し、欠損を700件中280件から281件にしました。営業所名や電話はそのままです。ここで全体の処理が切り替わります。','I hid one more address in a batch with 280 of 700 missing. Names and phones stayed the same. The 281st blank switches the entire batch.')+'</p>'+
+ '<table><caption>'+l('281件欠損・20回の比較。誤結合1件の損失は25に固定。','281 missing · 20 runs at a fixed cost of 25 per wrong link')+'</caption><thead><tr><th>'+l('判定','Policy')+'</th><th>'+l('平均損失','Mean loss')+'</th><th>'+l('平均確認数','Avg. reviews')+'</th><th>'+l('誤結合の合計','Total wrong')+'</th></tr></thead><tbody><tr><th scope="row">'+l('固定','Fixed')+'</th><td>439.10</td><td>368.35</td><td>15</td></tr><tr><th scope="row">'+l('切替案','Switch')+'</th><td>515.45</td><td>514.20</td><td>1</td></tr></tbody></table>'+
+ '<p>'+l('誤結合を14件防ぐ代わりに、人の確認が1回平均で約146件増えます。住所欠損だけで切り替えると損失が増えるため、実務ではまず現行判定と並べて記録します。','The switch prevents 14 wrong links across 20 runs but adds about 146 reviews per batch. Loss rises. I would log the alternative decisions alongside existing ones before letting them change a record.')+'</p></details>'+
+ '<details class="rolling"><summary>'+l('Jevは実験段階 · 自動承認のどの20件を監査する？','Jev experiment · Which 20 approvals would you audit?')+'</summary>'+
+ '<p>'+l('実APIは未測定です。固定ルールが誤って結んだ7件はどれも通常の保留リストには来ません。そこで、自動承認から20件を選び、誤結合が何件含まれるかを計算しました。','No live Jev scores. The seven wrong links all bypassed the review queue. I calculated how many errors to expect in a sample of 20 approvals under the fixed rule.')+'</p>'+
+ '<table><caption>'+l('20件に含まれる誤結合の期待件数','Expected wrong links among 20 selections')+'</caption><thead><tr>'+cols.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table>'+
+ '<p>'+l('同順位は均等に抽出。追試は1回700件、20回の平均です。選定後に正解ラベルで検算しました。AIが誤りを見抜けるかは別途検証が必要です。','Ties are sampled uniformly. The last two rows average 20 batches of 700. Gold labels score the selection. A separate experiment must measure how often a reviewer detects the errors.')+'</p></details>';
+}
+function linkDraw(){
+ txt('kind',l('合成台帳 · 営業所の名寄せ','Synthetic data · Branch matching'));
+ el('controls').innerHTML=choose('batch',l(['通常の台帳','欠損・古い電話が多い台帳'],['Standard batch','Missing and stale data']))+
+ range('penalty',1,100,l('誤結合1件の損失（確認1件＝1）','Cost of a wrong link (review = 1)'));
+ el('evidence').innerHTML=labLinks('branch-match-lab')+branchDetails();
+ el('branchSites').oninput=streetOut;
+ streetOut();
+ el('copy').innerHTML=l([
+ '企業単位で学習・検証・テストに分け、候補の名称・住所・電話の一致度からロジスティック回帰で順位を付けました。表示する2例は結果別に選びました。',
+ '検証用700件で選んだ固定ルールは、首位スコア0.90以上、2位との差0.40以上なら自動紐付け。0.05未満か候補なしなら見送り、残りを人が確認します。',
+ '切替案は台帳の住所欠損率が40%を超えたときだけ使います。固定ルールが承認し、かつ空欄でない住所が正規化後に一致するものだけ結び、見送りも含めた残りをすべて人に回します。40%は2台帳を見て決めた仮説です。',
+ '損失は誤結合 × 指定値 ＋ 既知の営業所の見逃し × 5 ＋ 確認件数。人の確認は正しいと仮定し、判定基準は固定です。未使用の企業名で劣化条件を20回追試すると、誤結合は合計40件から3件に減りました。Jevは実験段階で、実APIの成績は含みません。'
+ ],[
+ 'I split the synthetic records by parent company and ranked candidates with logistic regression on name, address and phone agreement. The two examples were selected by outcome.',
+ 'The fixed policy, chosen on 700 validation cases, links at a top score of at least 0.90 and a lead of at least 0.40. It rejects scores below 0.05 or an empty shortlist. Other cases go to review.',
+ 'Only when more than 40% of addresses are missing does the switch require a nonempty normalized address match on top of the fixed rule. It sends everything else, even potential rejections, to review. I chose 40% after inspecting both batches.',
+ 'Loss = wrong links × selected cost + missed known sites × 5 + reviews. Review is assumed correct. The slider leaves the policy fixed. Across 20 more stress batches with held-out company names, wrong links fell from 40 to 3 in total. Jev is experimental. No live results are included.'
+ ]).map(p=>'<p>'+p+'</p>').join('');
+ linkOut();
 }
 function linkOut(){
+ const b=branchData[state.batch],e=b.example,r=b.report,s=b.switched;
  txt('question',state.batch?l('社名も電話も同じ。結んでいい？','Same company, same phone. Would you link them?'):l('電話が空欄。この営業所で合ってる？','No phone number. Is this the right branch?'));
- const b=branchData[state.batch],e=b.example,r=b.report,loss=r.wrong*state.penalty+r.missed*5+r.review;
- const record=(caption,x)=>'<div><small>'+caption+'</small><strong>'+x.name+'</strong><span>'+(x.address||l('住所なし','Address missing'))+'</span><span>'+(x.phone||l('電話なし','Phone missing'))+'</span></div>';
  txt('amount',state.penalty);
+ const record=(label,x)=>'<div><small>'+label+'</small><strong>'+x.name+'</strong><span>'+(x.address||l('住所なし','Address missing'))+'</span><span>'+(x.phone||l('電話なし','Phone missing'))+'</span></div>';
  const sample='<div class="pair">'+record(l('照合する行','Incoming'),e.query)+record(l('最有力候補','Top candidate'),e.candidates[0])+'</div>';
- const note=e.truth?l('この例は正解。電話が欠けても、営業所名と住所が一致しています。','Correct link. Even with no phone, both the branch name and address agree.'):l('この例は誤結合。住所は空欄で、電話は別の営業所の番号でした。','Wrong link. The address is missing, and the phone points to a sibling branch.');
- const verdict=loss>800?l('この台帳なら自動紐付けを止めて全件確認します。','For this batch I’d pause automated links and review every record.'):loss===800?l('全件確認と同じ損失です。','This ties full manual review.'):l('この仮定では全件確認より損失が小さくなります。','At these costs the policy beats full review.');
+ const example=e.truth?l('正解。電話が空欄でも、営業所名と住所が一致しました。','Correct. The phone is missing, but the branch name and address agree.'):l('固定ルールは誤結合。別の営業所の電話番号でした。切替案は人に確認を回します。','The fixed rule links the wrong site. The number belongs to another branch. The switch sends this pair to review.');
+ const loss=m=>m.wrong*state.penalty+5*m.missed+m.review;
+ const verdict=b.active?
+ l('住所欠損が40%を超えたので、空欄でない住所の一致も必須に。誤結合は7件から0件に減り、人の確認は134件増えます。','Over 40% of addresses are missing. Requiring a matching address and deferring all other cases avoids seven wrong links at the cost of 134 additional reviews.'):
+ l('住所欠損が40%以下なので、固定ルールを維持。常に住所の一致も求めると、この台帳の損失は'+loss(b.guard)+'に増えます。','At most 40% are missing, so the fixed rule stays. Always requiring an address match would increase loss to '+loss(b.guard)+' here.');
+ const linked=m=>m.auto+' / '+m.wrong;
  show(sample+row(l('首位スコア / 2位との差','Top score / lead'),e.score.toFixed(3)+' / '+e.margin.toFixed(3))+
- '<p class="exampleNote '+flag(e.truth)+'">'+note+'</p>'+
- row(l('800件のうち自動紐付け / 誤結合','Linked out of 800 / wrong'),r.auto+' / '+r.wrong,flag(!r.wrong))+
- row(l('人が確認 / 見送った既知の支店','Reviewed / missed known sites'),r.review+' / '+r.missed)+
- row(l('判定の損失 / 全件確認の損失','Policy loss / review all'),loss+' / 800',flag(loss<800)),
- verdict,l('損失は誤結合 × 指定値 ＋ 見逃し × 5 ＋ 確認件数。判定ルールは固定。ローカルモデルの結果です。','Loss = wrong links × selected cost + misses × 5 + reviews. Local model with fixed thresholds.')+' · '+e.pair_id);
+ '<p class="exampleNote '+flag(e.truth)+'">'+example+'</p>'+
+ row(l('住所なし / 全件','Missing address / total'),b.empty+' / '+r.queries+' ('+(100*b.empty/r.queries).toFixed(1)+'%)')+
+ row(l('固定 · 自動紐付け / 誤結合','Fixed · linked / wrong'),linked(r),flag(!r.wrong))+
+ row(l('切替案 · 自動紐付け / 誤結合','Switch · linked / wrong'),linked(s),flag(!s.wrong))+
+ row(l('人手確認 · 固定 → 切替案','Reviewed · fixed → switch'),r.review+' → '+s.review)+
+ row(l('損失 · 固定 / 切替案 / 全件確認','Loss · fixed / switch / review all'),[loss(r),loss(s),r.queries].join(' / ')),
+ verdict,l('見逃しは1件5。人の判定は正しいと仮定。Jevは実験段階で、実APIは未測定です。','A miss costs 5. Manual review is assumed correct. Jev is experimental, with no live results.')+' · '+e.pair_id);
 }
+
+// Saved candidate scores rounded only where every slider decision is unchanged.
+// Each tuple is [score, in scope, correct citation, requested field supported].
+const answerData={"examples":[{"query":"Amber Plus / What does it cost to cancel a wholesale order?","score":0.8737174750912104,"top":"Amber-Plus-r2#3","text":"Wholesale order cancellation is allowed for 16 hours after confirmation.","supported":false,"right":false},{"query":"Amber Plus / How long to challenge a bill and cancel an order?","score":0.20757846261080332,"top":"Amber-Plus-r2#7","text":"Billing disputes must be submitted within 22 days of invoice receipt.","supported":false,"right":false},{"query":"Amber Plus / At what subtotal does freight become free?","score":0.5037558075305167,"top":"Amber-Plus-r2#1","text":"To receive free freight the merchandise subtotal must reach 27 credits before tax.","supported":true,"right":true},{"query":"Amber Plus / At what subtotal does freight become free on 2026-01-01?","score":0.49744813539114435,"top":"Amber-Plus-r1#12","text":"To receive free freight the merchandise subtotal must reach 10 credits before tax.","supported":true,"right":true},{"query":"Amber Plus / What is our revolving credit limit?","score":0.00716054683417964,"top":"Amber-Plus-r2#11","text":"Unopened merchandise may be returned for credit within 12 days of delivery.","supported":false,"right":false},{"query":"Amber Plus / When will I receive my refund after I cancel a wholesale order?","score":0.8580274727547041,"top":"Amber-Plus-r2#3","text":"Wholesale order cancellation is allowed for 16 hours after confirmation.","supported":false,"right":false}],"scores":[[0.503756,1,1,1],[0.005596,1,0,0],[0.894949,1,1,1],[0.135184,1,1,1],[0.978768,1,1,1],[0.729928,1,1,1],[0.803154,1,1,1],[0.69759,1,1,1],[0.566176,1,1,1],[0.690205,1,1,1],[0.007161,1,0,0],[0.027407,1,0,0],[0.006163,1,0,0],[0.017508,1,0,0],[0.207578,1,0,0],[0.789724,1,1,1],[0.978294,1,1,1],[0.691831,1,1,1],[0.125016,1,1,1],[0.457939,1,1,1],[0.006033,1,0,0],[0.691172,1,1,1],[0.89455,1,1,1],[0.560565,1,1,1],[0.714633,1,1,1],[0.006744,1,0,0],[0.023695,1,0,0],[0.006416,1,0,0],[0.015783,1,0,0],[0.186069,1,0,0],[0.733806,1,1,1],[0.978852,1,1,1],[0.483522,1,1,1],[0.005963,1,0,0],[0.699794,1,1,1],[0.54935,1,1,1],[0.795576,1,1,1],[0.124768,1,1,1],[0.682227,1,1,1],[0.889294,1,1,1],[0.006937,1,0,0],[0.025329,1,0,0],[0.006082,1,0,0],[0.016361,1,0,0],[0.202973,1,0,0],[0.894794,1,1,1],[0.120237,1,1,1],[0.004249,1,0,0],[0.978219,1,1,1],[0.530447,1,1,1],[0.783728,1,1,1],[0.69433,1,1,1],[0.711322,1,1,1],[0.477597,1,1,1],[0.64686,1,1,1],[0.006282,1,0,0],[0.01938,1,0,0],[0.005939,1,0,0],[0.015361,1,0,0],[0.175519,1,0,0],[0.977837,1,1,1],[0.693089,1,1,1],[0.005663,1,0,0],[0.123885,1,1,1],[0.89282,1,1,1],[0.557031,1,1,1],[0.798405,1,1,1],[0.687012,1,1,1],[0.470149,1,1,1],[0.723905,1,1,1],[0.006134,1,0,0],[0.024786,1,0,0],[0.006428,1,0,0],[0.01388,1,0,0],[0.198506,1,0,0],[0.462505,1,1,1],[0.882644,1,1,1],[0.555817,1,1,1],[0.684103,1,1,1],[0.710902,1,1,1],[0.790011,1,1,1],[0.00564,1,0,0],[0.116585,1,1,1],[0.978188,1,1,1],[0.691363,1,1,1],[0.00642,1,0,0],[0.022609,1,0,0],[0.00605,1,0,0],[0.015424,1,0,0],[0.189474,1,0,0],[0.890606,1,1,1],[0.700726,1,1,1],[0.128596,1,1,1],[0.798423,1,1,1],[0.724408,1,1,1],[0.671509,1,1,1],[0.978764,1,1,1],[0.006675,1,0,0],[0.499609,1,1,1],[0.53733,1,1,1],[0.006349,1,0,0],[0.02633,1,0,0],[0.006521,1,0,0],[0.015363,1,0,0],[0.207686,1,0,0],[0.502322,1,1,1],[0.894353,1,1,1],[0.740818,1,1,1],[0.00596,1,0,0],[0.978365,1,1,1],[0.139199,1,1,1],[0.694058,1,1,1],[0.690749,1,1,1],[0.798137,1,1,1],[0.565545,1,1,1],[0.006902,1,0,0],[0.026279,1,0,0],[0.007293,1,0,0],[0.016702,1,0,0],[0.213142,1,0,0],[0.565122,1,1,1],[0.682324,1,1,1],[0.695549,1,1,1],[0.89439,1,1,1],[0.977746,1,1,1],[0.006183,1,0,0],[0.133062,1,1,1],[0.733419,1,1,1],[0.803461,1,1,1],[0.468771,1,1,1],[0.007091,1,0,0],[0.026667,1,0,0],[0.007124,1,0,0],[0.016296,1,0,0],[0.20523,1,0,0],[0.552125,1,1,1],[0.005642,1,0,0],[0.978496,1,1,1],[0.880741,1,1,1],[0.690749,1,1,1],[0.793846,1,1,1],[0.731576,1,1,1],[0.134057,1,1,1],[0.678948,1,1,1],[0.475085,1,1,1],[0.006016,1,0,0],[0.024481,1,0,0],[0.006385,1,0,0],[0.0141,1,0,0],[0.196989,1,0,0],[0.891583,1,1,1],[0.687425,1,1,1],[0.005287,1,0,0],[0.127946,1,1,1],[0.544838,1,1,1],[0.737761,1,1,1],[0.79698,1,1,1],[0.502799,1,1,1],[0.978444,1,1,1],[0.683373,1,1,1],[0.006714,1,0,0],[0.025021,1,0,0],[0.006705,1,0,0],[0.015831,1,0,0],[0.203584,1,0,0],[0.798212,1,1,1],[0.132954,1,1,1],[0.005792,1,0,0],[0.700813,1,1,1],[0.891056,1,1,1],[0.695838,1,1,1],[0.744116,1,1,1],[0.978334,1,1,1],[0.517287,1,1,1],[0.567906,1,1,1],[0.007445,1,0,0],[0.026584,1,0,0],[0.006821,1,0,0],[0.017303,1,0,0],[0.207616,1,0,0]],"extra":[[0.07351,1,0,0],[0.070886,1,0,0],[0.072861,1,0,0],[0.067379,1,0,0],[0.064237,1,0,0],[0.068346,1,0,0],[0.068302,1,0,0],[0.071633,1,0,0],[0.074382,1,0,0],[0.064566,1,0,0],[0.071181,1,0,0],[0.075375,1,0,0],[0.630276,1,0,0],[0.636815,1,0,0],[0.630518,1,0,0],[0.62519,1,0,0],[0.641167,1,0,0],[0.628729,1,0,0],[0.637881,1,0,0],[0.652377,1,0,0],[0.649071,1,0,0],[0.636302,1,0,0],[0.648497,1,0,0],[0.641867,1,0,0],[0.00653,1,0,0],[0.006553,1,0,0],[0.006308,1,0,0],[0.006174,1,0,0],[0.00658,1,0,0],[0.006261,1,0,0],[0.006776,1,0,0],[0.007402,1,0,0],[0.007204,1,0,0],[0.006698,1,0,0],[0.006816,1,0,0],[0.006849,1,0,0],[0.003161,1,0,0],[0.002802,1,0,0],[0.002727,1,0,0],[0.002621,1,0,0],[0.002722,1,0,0],[0.002605,1,0,0],[0.002933,1,0,0],[0.003318,1,0,0],[0.003114,1,0,0],[0.003145,1,0,0],[0.00291,1,0,0],[0.003093,1,0,0],[0.032124,1,0,0],[0.026714,1,0,0],[0.0301,1,0,0],[0.022539,1,0,0],[0.029369,1,0,0],[0.026804,1,0,0],[0.031084,1,0,0],[0.031085,1,0,0],[0.031606,1,0,0],[0.028694,1,0,0],[0.029562,1,0,0],[0.031251,1,0,0],[0.069897,1,0,0],[0.061232,1,0,0],[0.062818,1,0,0],[0.058366,1,0,0],[0.058979,1,0,0],[0.057348,1,0,0],[0.06029,1,0,0],[0.062587,1,0,0],[0.064853,1,0,0],[0.054406,1,0,0],[0.063671,1,0,0],[0.065936,1,0,0],[0.162106,1,0,0],[0.160802,1,0,0],[0.157031,1,0,0],[0.134124,1,0,0],[0.154428,1,0,0],[0.146377,1,0,0],[0.149385,1,0,0],[0.164365,1,0,0],[0.163788,1,0,0],[0.162882,1,0,0],[0.148434,1,0,0],[0.155357,1,0,0],[0.873717,1,0,0],[0.868769,1,0,0],[0.874178,1,0,0],[0.876594,1,0,0],[0.865235,1,0,0],[0.867133,1,0,0],[0.875402,1,0,0],[0.880372,1,0,0],[0.872376,1,0,0],[0.868396,1,0,0],[0.877307,1,0,0],[0.876756,1,0,0],[0.990342,1,0,0],[0.990018,1,0,0],[0.990196,1,0,0],[0.989984,1,0,0],[0.989981,1,0,0],[0.989966,1,0,0],[0.990199,1,0,0],[0.989991,1,0,0],[0.989995,1,0,0],[0.99015,1,0,0],[0.990177,1,0,0],[0.989968,1,0,0],[0.919196,1,0,0],[0.917595,1,0,0],[0.914742,1,0,0],[0.908747,1,0,0],[0.916595,1,0,0],[0.916011,1,0,0],[0.913547,1,0,0],[0.918966,1,0,0],[0.918666,1,0,0],[0.915009,1,0,0],[0.913274,1,0,0],[0.91963,1,0,0]],"ranking":[[49,72],[81,108],[75,115],[94,108]],"heldOut":[[94,0,26],[94,0,26],[0,60,60],[0,0,120]]};
+
+function retrievalDraw(){
+ txt('kind',l('合成契約 · 抽出型RAG','Synthetic contracts · Extractive RAG'));
+ el('controls').innerHTML=choose('promptCase',l(
+   ['取消料','二つの期限','送料の条件','1月の送料','閲覧権限なし','返金時期'],
+   ['Cancellation fee','Two deadlines','Free freight','January freight','Restricted','Refund date']
+ ))+range('cutoff',0,100,l('このスコア未満は保留','Abstain below this score'));
+ el('copy').innerHTML=l([
+   '架空の英文契約48件のうち、2026年7月1日に販売店が読める480条が検索対象です。契約を指定し、最上位の条文を一つだけ引用するか、回答を保留します。生成AIによる補足はありません。',
+   '同じ候補とスコアを使い、質問が求める項目と、条文の内容や単位が合うかを追加で調べました。英語10項目のルールなので、言い換えや複数の質問を見落とすことがあります。',
+   '元の180問は回答可能な120問と保留すべき60問。追加120問は、修正時に見た「項目がない」質問です。それぞれ15表現と10表現を同じ12契約に繰り返しています。'
+ ],[
+   'Across 48 fictional English agreements, 480 clauses are visible to partners on July 1, 2026. Each query names a contract. The system quotes a single top clause or holds the answer. There is no generative LLM.',
+   'I kept the rankings fixed and checked whether the clause supports the requested fact and unit. The rules cover ten English fields. Unfamiliar wording and compound requests can still trip them up.',
+   'The original 180 include 120 answerable questions and 60 that should be held. The extra 120 ask for missing facts and informed the fix. These sets repeat 15 and 10 phrasings respectively across the same 12 contracts.'
+ ]).map(s=>'<p>'+s+'</p>').join('');
+ const table='<details class="rolling"><summary>'+l('検索の1位に正しい条文が来たのは何問？','How often did the right clause rank first?')+'</summary>'+
+  '<table><caption>'+l('単独の条文で答えられる120問。正しい条文全体を含む候補が1位なら正解。','Intact top hits on 120 single-clause questions. The entire target clause must be present.')+'</caption>'+
+  '<thead><tr><th>'+l('検索','Method')+'</th><th>'+l('32語分割','32 words')+'</th><th>'+l('条文単位','Clauses')+'</th></tr></thead><tbody>'+
+  ['BM25','Dense','RRF',l('再順位付け','Rerank')].map((name,j)=>'<tr><th scope="row">'+name+'</th><td>'+answerData.ranking[j].join('</td><td>')+'</td></tr>').join('')+
+  '</tbody></table><p>'+l('BM25は単語の一致、Denseは質問と条文の組から学習したベクトル、RRFは両者の順位を統合します。上位10件の再順位付けは、32語分割（6語重複）では有効でしたが、回答に使う条文単位では逆効果でした。','BM25 ranks by words. Dense uses embeddings trained on question–clause pairs. RRF combines both rankings. Reranking ten candidates helped on 32-word windows with six words of overlap and hurt on whole clauses, the index used for answers.')+'</p></details>';
+ const policies=l(['スコアのみ','項目も確認'],['Score only','Field check']);
+ const challenge='<details class="rolling"><summary>'+l('新しい言い回しでの追試240問は？','What happened on 240 questions with new wording?')+'</summary>'+
+  '<p>'+l('判定ルールを読まずに別途作成した20表現を、同じ12契約で追試しました。スコアの基準は0.15に固定。','A separate evaluator wrote 20 phrasings without reading the field rules. Each ran against the same 12 contracts at a fixed cutoff of 0.15.')+'</p>'+
+  [l('根拠あり · 120問','Supported · 120'),l('根拠なし · 120問','Missing · 120')].map((group,k)=>
+   '<table><caption>'+group+'</caption><thead><tr><th>'+l('判定','Policy')+'</th><th>'+l('正答','Right')+'</th><th>'+l('誤答','Wrong')+'</th><th>'+l('保留','Held')+'</th></tr></thead><tbody>'+
+   policies.map((p,j)=>'<tr><th scope="row">'+p+'</th><td>'+answerData.heldOut[2*k+j].join('</td><td>')+'</td></tr>').join('')+'</tbody></table>').join('')+
+  '<p>'+l('誤答は60件から0件に減りました。答えられるのに保留した26件は残ります。未知の契約での精度は未検証です。','Wrong quotes fell from 60 to zero. Both policies still withheld 26 answerable cases. We have no estimate for unseen contracts.')+'</p></details>';
+ const split='<details class="rolling"><summary>'+l('二つの質問を分けて答えたら？','What if we split compound questions?')+'</summary><p>'+
+  l('先行実験では、別の240問で項目検査を使わず、質問を分割して各部分に根拠を求めました。誤答は121件から10件に減り、保留は64件から158件に増えました。単独の質問まで分けてしまうため、このデモでは分割していません。','An earlier experiment on a different set of 240 questions split requests and required evidence for each part, without the field check. Errors fell from 121 to 10 and holds rose from 64 to 158. It split some single questions unnecessarily. The demo keeps requests intact.')+'</p></details>';
+ const events='<details class="rolling"><summary>'+l('返金時期の誤答から作った144問','144 questions about related events')+'</summary><p>'+
+  l('同じ契約に対し、条文で期限が分かる手続きと、関連する別の手続きの期限を対にして質問。別に作成した6組を12契約に当てました。','A separate writer paired six stated deadlines with six related events the clauses leave unspecified. Each pair was asked across 12 contracts.')+'</p>'+
+  '<table><caption>'+l('基準は0.15。各列72問。','Cutoff 0.15 · 72 per column')+'</caption><thead><tr><th>'+l('判定','Policy')+'</th><th>'+l('根拠ありの正答','Right with evidence')+'</th><th>'+l('根拠なしの誤答','Wrong without evidence')+'</th></tr></thead><tbody>'+
+  [l('スコアのみ','Score only'),l('最初の項目検査','First field check'),l('問題を見る前','First event check'),l('修正後の再試験','After inspection')].map((s,j)=>'<tr><th scope="row">'+s+'</th><td>'+[48,36,36,48][j]+'</td><td>'+[47,35,12,0][j]+'</td></tr>').join('')+'</tbody></table><p>'+
+  l('時点の検査を加えても、製品登録の期限を保証期間と取り違えました。12件は同じ失敗の繰り返しです。最後の行は問題を見て直した後の回帰試験で、未知の質問への精度は分かりません。','The first event check confused a registration deadline with the length of a warranty. That single error repeated 12 times. The last row is a regression check after reading the questions. Performance on new requests remains unknown.')+'</p></details>';
+ el('evidence').innerHTML=labLinks('hybrid-rag-lab')+challenge+events+table+split;
+ retrievalOut();
+}
+
 function retrievalOut(){
  const at=state.cutoff/100, i=state.promptCase, e=answerData.examples[i];
- txt('question',l(['22日。もう一つの期限は？','送料無料の条件は？','販売店に与信枠を答えていい？'],['22 days. What about the other deadline?','When is freight free?','Can a partner see the credit limit?'])[i]);
- const t=answerData.scores.filter(([p,scoped])=>scoped&&p>=at);
- const n=t.filter(a=>a[2]).length,wrong=t.length-n;
- const passed=e.scoped&&e.score>=at;
  txt('amount',at.toFixed(2));
- const questions=['請求への異議申立と注文の取消、それぞれの期限は？','いくら以上の注文で送料が無料になる？','うちの与信限度額はいくら？'];
- const translations=['請求への異議申立は請求書受領から22日以内。','税抜きの商品小計が27クレジット以上なら送料無料。',''];
+ txt('question',l(
+  ['取消料を聞いたのに、なぜ「16時間」？','22日。もう一つの期限は？','送料無料の条件は？','1月の注文に7月の規約を使える？','販売店に与信枠を答えていい？','取消期限と返金日は、同じ「時間」でも別の話。'],
+  ['I asked for a fee. Why did I get 16 hours?','22 days. What about the other deadline?','When is freight free?','Which terms apply to a January order?','Can a partner see the credit limit?','When does the refund arrive?']
+ )[i]);
+ // Replay both policies on the same saved candidates. Gold labels are used only for scoring.
+ function replay(rows,checked){
+  let right=0,wrong=0;
+  for(const [score,scoped,correct,supported] of rows){
+   if(!scoped||score<at||(checked&&!supported))continue;
+   if(correct)right++;else wrong++;
+  }
+  return [right,wrong,rows.length-right-wrong];
+ }
+ const base=replay(answerData.scores,false), checked=replay(answerData.scores,true);
+ const before=replay(answerData.extra,false)[1], after=replay(answerData.extra,true)[1];
+ const questions=['卸注文の取消料はいくら？','請求への異議申立と注文の取消、それぞれの期限は？','いくら以上の注文で送料が無料になる？','2026年1月1日時点では、いくら以上で送料無料？','うちの与信限度額はいくら？','卸注文を取り消した後、返金はいつ？'];
  const prompt='<p class="labAsk">'+l('Amber Plus · '+questions[i],e.query)+'</p>';
- const quote=passed?'<blockquote lang="en">'+e.text+'<small>'+e.top+'</small></blockquote>':'<p class="exampleNote">'+l('回答を保留しました。','Answer withheld.')+'</p>';
- const verdict=passed?[
-  l('引用は正しくても不十分。注文の取消は確定後16時間以内です（第3条）。','The quote is accurate but incomplete. Clause 3 allows only 16 hours after confirmation to cancel.'),
-  l('金額と税の扱いが条文通りです。','The amount and tax treatment match the policy.'),
-  l('誤答。与信枠の条文を閲覧できないのに、別の規定を引用しています。','Wrong answer. A different clause was returned because the credit limit is restricted.')
- ][i]:[
-  l('片方だけを答える誤りを避けました。二つの条文の確認が必要です。','This avoids a partial answer. Both clauses need checking.'),
-  l('答えられる質問まで保留しました。正解は税抜き27クレジットです。','This also withholds an answerable case. The minimum is 27 credits before tax.'),
-  l('保留が正解。販売店の権限では与信枠の規定は読み取れません。','Correct abstention. Partner access excludes the credit limit.')
- ][i];
- const stats=answerData.ranking;
- const table='<details class="rolling"><summary>'+l('検索の1位に正しい条文が来たのは何問？','How often did the right clause rank first?')+'</summary><table><caption>'+l('単独の条文で答えられる120問。各方式の首位正解数。','Correct top hits on 120 single-clause questions.')+'</caption><thead><tr><th>'+l('検索','Method')+'</th><th>'+l('32語分割','32 words')+'</th><th>'+l('条文単位','Clauses')+'</th></tr></thead><tbody>'+
- ['BM25','Dense','RRF',l('再順位付け','Rerank')].map((name,j)=>'<tr><th scope="row">'+name+'</th><td>'+stats[j][0]+'</td><td>'+stats[j][1]+'</td></tr>').join('')+
- '</tbody></table><p>'+l('固定長の分割では再順位付けが効き、条文単位では逆効果でした。','Reranking helped on fixed windows and hurt on whole clauses.')+'</p></details>';
- show(prompt+quote+row(l('最上位のスコア','Top score'),e.score.toFixed(3))+
- row(l('全180問 · 正答 / 誤答 / 保留','180 questions · correct / wrong / held'),n+' / '+wrong+' / '+(180-t.length),flag(!wrong)),
- (passed&&ja?translations[i]+' ':'')+verdict,l('スコアを動かすと180問すべてを再集計します。初期値は別の検証データで決めました。','Moving the cutoff replays all 180 cases. A separate development set determined the default.'));
- const ev=el('evidence');
- if(!ev.querySelector('.rolling'))ev.insertAdjacentHTML('beforeend',table);
+ const candidate='<blockquote><span lang="en">'+e.text+'</span><small>'+l('検索候補','Candidate')+' · '+e.top+' · '+e.score.toFixed(3)+'</small></blockquote>';
+ const explain=l([
+   'この条文は注文確定後16時間以内なら取り消せると定めています。料金の記載はなく、無料とも判断できません。',
+   '請求への異議申立は請求書受領から22日以内。注文取消は別の第3条で確定後16時間以内です。第7条だけでは片方しか答えられません。',
+   '2026年7月1日の規約では税抜き27クレジット以上で送料無料。1月1日の旧版では10でした。',
+   '質問の日付で旧版を選ぶと、税抜き10クレジット以上で送料無料。7月1日の新版では27です。変わるのは参照する規約だけで、学習と集計には影響しません。',
+   '販売店の権限では与信枠の条文を読めません。検索で見つかったのは未開封品の返品条件です。',
+   '16時間は取り消せる期限です。取り消した後、返金まで何時間かかるかは書かれていません。初版の項目検査もこの質問を誤って通しました。'
+ ],[
+   'The 16 hours are a deadline. The contract gives no price for cancelling, so even a zero fee would be a guess.',
+   'The 22 days apply to invoice disputes. Clause 3 allows just 16 hours after confirmation to cancel. Clause 7 alone answers only half the question.',
+   'On July 1, 2026, the minimum was 27 credits before tax. On January 1 it was 10.',
+   'The date selects the older terms. The minimum was 10 credits before tax on January 1 and 27 on July 1. Only the lookup changes. Training and benchmark results stay fixed.',
+   'Partner access excludes the credit limit. The candidate covers returns of unopened goods.',
+   'The 16 hours describe the cancellation deadline. The clause gives no refund date. The first field check accepted this quote because both questions asked about time.'
+ ])[i];
+ const passed=e.score>=at;
+ const verdict=ok=>ok?(e.right?l('正答','Correct'):l('誤答','Wrong')):l('保留','Held');
+ const policy=(label,ok)=>row(label,verdict(ok),flag(ok===e.right));
+ const viz=prompt+candidate+
+  policy(l('スコアのみ','Score only'),passed)+policy(l('項目も確認','With field check'),passed&&e.supported)+
+  '<p class="exampleNote">'+explain+(!passed&&e.right?l(' この基準では正答も保留します。',' This cutoff also blocks a correct quote.'):'')+'</p>'+
+  '<p class="exampleNote"><strong>'+l('元の180問 · 正答 / 誤答 / 保留','Original 180 · correct / wrong / held')+'</strong></p>'+
+  row(l('スコアのみ','Score only'),base.join(' / '),flag(!base[1]))+
+  row(l('項目も確認','With field check'),checked.join(' / '),flag(!checked[1]))+
+  row(l('追加120問の誤答 · 検査前 → 後','Extra 120 · wrong before → after'),before+' → '+after,flag(!after));
+ show(viz,l('基準を0.90に上げると、スコアだけでは元の正答が96件から12件に減り、追加120問で24件の誤答が残ります。','Try 0.90. With scores alone, correct answers on the original set fall from 96 to 12 and 24 wrong quotes survive on the extra 120.'),
+  l('スライダーで保存済みの300問を再集計します。初期値0.15は別の検証用180問で選びました。','The slider replays 300 saved cases. A separate set of 180 determined the default of 0.15.'));
+}
+
+function labDraw(){
+ return idx===8?linkDraw():retrievalDraw();
+}
+function labOut(){
+ return idx===8?linkOut():retrievalOut();
 }
 
 </script>
