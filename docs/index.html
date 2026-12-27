@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI/ML × Commercial Excellence | Jiro Fujisawa</title>
-<meta name="description" content="Explore Jiro Fujisawa’s experiments with a local LLM on a Mac and a synthetic marketing mix model, plus five interactive projects in commercial operations.">
+<meta name="description" content="Explore Jiro Fujisawa’s work in commercial operations, from branch matching and contract retrieval to Bayesian marketing mix models and local AI.">
 <meta property="og:title" content="AI/ML × Commercial Excellence">
-<meta property="og:description" content="Jiro Fujisawa · Eight interactive examples in commercial analytics, local AI and data engineering. In English and Japanese.">
+<meta property="og:description" content="Jiro Fujisawa · Ten interactive examples in commercial analytics, local AI and data engineering. In English and Japanese.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jiro227097.github.io/Jiro227097/">
 <link rel="canonical" href="https://jiro227097.github.io/Jiro227097/">
@@ -155,6 +155,21 @@ html:lang(ja) #heroTitle{font-size:clamp(2rem,4.38vw,4.1rem)}
 .rolling caption{text-align:left;color:var(--dim);font-size:.9rem;padding-bottom:8px}
 .rolling p{margin-top:12px;color:#c4d5eb;font-size:.94rem}
 @media(max-width:520px){.rolling table{font-size:.81rem}.rolling th,.rolling td{padding:8px 2px}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.pair>div{border-left:2px solid #395372;padding-left:12px;display:flex;flex-direction:column;gap:4px}
+.pair strong,.labAsk{font-size:1.03rem;color:#ecf7ff;line-height:1.5;font-weight:600}
+.pair small,.viz blockquote small{display:block;color:var(--aqua);font:500 .86rem/1.45 var(--mono)}
+.pair span{color:#bcd1e4;line-height:1.4;font-size:.92rem}
+#out .viz .exampleNote{font-size:.95rem;line-height:1.55;margin:12px 0 18px}
+#out .viz .labAsk{margin:0}
+#out .viz blockquote{margin:13px 0 17px;padding:4px 0 4px 14px;border-left:3px solid var(--aqua);font-size:.97rem;color:#d8e6f6;line-height:1.55}
+.viz blockquote small{margin-top:8px}
+@media(max-width:570px){.pair{grid-template-columns:1fr;gap:10px}.pair>div{gap:2px}.pair span{font-size:.86rem}}
+.sourceNav{display:flex;align-items:baseline;gap:9px 24px;flex-wrap:wrap;margin-top:14px;font-size:.94rem}
+.sourceNav span{font-weight:600;color:#c4d5eb}
+.sourceNav a{color:var(--aqua);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#398987}
+.sourceNav a:hover{color:#edfffe;text-decoration-color:currentColor}
+@media(max-width:540px){.sourceNav{font-size:.88rem;gap:8px 15px}.sourceNav span{width:100%}}
 
 </style>
 </head>
@@ -175,6 +190,7 @@ html:lang(ja) #heroTitle{font-size:clamp(2rem,4.38vw,4.1rem)}
 </section>
 <section class="work" id="work"><div class="wrap">
 <div class="heading"><h2 id="worktitle">Interactive projects</h2><span class="note" id="note"></span></div>
+<div class="sourceNav"><span id="sourceHeading">Code on GitHub</span><a target="_blank" rel="noopener" href="https://github.com/Jiro227097/pymc-marketing-mix" id="modelSource">PyMC ↗</a><a target="_blank" rel="noopener" href="https://github.com/Jiro227097/branch-match-lab" id="matchSource">Branch matching ↗</a><a target="_blank" rel="noopener" href="https://github.com/Jiro227097/hybrid-rag-lab">Hybrid RAG ↗</a></div>
 <div class="layout">
 <div id="menu"></div>
 <article id="study" aria-labelledby="question" tabindex="-1">
@@ -183,7 +199,7 @@ html:lang(ja) #heroTitle{font-size:clamp(2rem,4.38vw,4.1rem)}
 <div id="out" aria-live="polite" aria-atomic="true"></div>
 <div id="evidence"></div><details id="methods"><summary id="more"></summary><div id="copy"></div></details>
 </article></div></div></section>
-<section id="about" class="wrap bio"><div><div class="eyebrow" id="author"></div><h2>Jiro Fujisawa</h2></div><div><p id="bio"></p><p id="disclosure"></p><p id="call"></p><div class="contacts"><a href="https://www.linkedin.com/in/jiro-fujisawa-09b748232/">LinkedIn</a><a href="https://github.com/Jiro227097" id="github">GitHub profile</a><a id="modelSource" href="https://github.com/Jiro227097/pymc-marketing-mix" target="_blank" rel="noopener">PyMC · GitHub ↗</a></div></div></section>
+<section id="about" class="wrap bio"><div><div class="eyebrow" id="author"></div><h2>Jiro Fujisawa</h2></div><div><p id="bio"></p><p id="disclosure"></p><p id="call"></p><div class="contacts"><a href="https://www.linkedin.com/in/jiro-fujisawa-09b748232/">LinkedIn</a><a href="https://github.com/Jiro227097" id="github">GitHub profile</a></div></div></section>
 </main>
 <footer class="wrap"><span>© 2026 Jiro Fujisawa</span><a href="#top" id="back"></a></footer>
 <noscript>Enable JavaScript to try the interactive demos. JavaScriptを有効にすると、デモを操作できます。</noscript>
@@ -519,6 +535,92 @@ function queueOut(){
 </script>
 
 <script>
+// labdata.js
+'use strict';
+// The JSON below is exported by the offline synthetic experiments.
+const branchData=[{"example":{"pair_id":"test-0003","action":"link","query":{"name":"（株）虹橋庫ロジ新町営業所","address":"架空雲野市仮町１－４３－１","phone":""},"candidates":[{"name":"株式会社虹橋庫ロジ新町営業所","address":"架空雲野市仮町1-43-1","phone":"000-6085-6530"},{"name":"株式会社虹橋庫ロジ","address":"架空雲野市仮町1-63-15","phone":"000-3552-7637"}],"score":0.9879688074841386,"margin":0.9178418635254778,"truth":true,"unlisted":false},"report":{"queries":800,"known":640,"candidate_hits":640,"pairs":9584,"auto":303,"wrong":0,"precision":1.0,"review":403,"rejected":94,"missed":12,"cost":463}},{"example":{"pair_id":"stress-0112","action":"link","query":{"name":"碧港社物流","address":"","phone":"０００－１７７４－１０４９"},"candidates":[{"name":"株式会社碧港社物流","address":"架空山浜市仮町2-68-21","phone":"000-1774-1049"},{"name":"株式会社碧港社物流","address":"架空山浜市仮町2-29-18","phone":"000-5292-1000"}],"score":0.9398537568897115,"margin":0.7436689552804537,"truth":false,"unlisted":false},"report":{"queries":800,"known":640,"candidate_hits":626,"pairs":9133,"auto":117,"wrong":7,"precision":0.94017,"review":576,"rejected":107,"missed":56,"cost":1031}}];
+const answerData={"examples":[{"query":"Amber Plus / How long to challenge a bill and cancel an order?","score":0.20757846261080332,"top":"Amber-Plus-r2#7","text":"Billing disputes must be submitted within 22 days of invoice receipt.","scoped":true},{"query":"Amber Plus / At what subtotal does freight become free?","score":0.5037558075305167,"top":"Amber-Plus-r2#1","text":"To receive free freight the merchandise subtotal must reach 27 credits before tax.","scoped":true},{"query":"Amber Plus / What is our revolving credit limit?","score":0.00716054683417964,"top":"Amber-Plus-r2#11","text":"Unopened merchandise may be returned for credit within 12 days of delivery.","scoped":true}],"scores":[[0.5037558075305167,true,true],[0.005595992310580485,true,false],[0.8949485069775639,true,true],[0.13518447756305474,true,true],[0.9787684907368821,true,true],[0.729927701721209,true,true],[0.8031538426173775,true,true],[0.6975901212223027,true,true],[0.5661764116453454,true,true],[0.6902052046902798,true,true],[0.00716054683417964,true,false],[0.02740740997701979,true,false],[0.006162784047948615,true,false],[0.01750820084486016,true,false],[0.20757846261080332,true,false],[0.7897241454247772,true,true],[0.9782942038655832,true,true],[0.6918313412115952,true,true],[0.12501636957524623,true,true],[0.45793947719610983,true,true],[0.006032857001173551,true,false],[0.6911724724656416,true,true],[0.8945502432864958,true,true],[0.5605653373081064,true,true],[0.714632877270096,true,true],[0.006743845573911941,true,false],[0.023695314171228825,true,false],[0.006416045986359328,true,false],[0.015782866558508538,true,false],[0.18606851473998703,true,false],[0.7338060537982699,true,true],[0.9788522578870741,true,true],[0.4835219412425833,true,true],[0.005963151165608207,true,false],[0.6997943051469651,true,true],[0.5493500751451572,true,true],[0.7955756011904084,true,true],[0.12476846426647421,true,true],[0.6822266724026255,true,true],[0.8892937135143082,true,true],[0.006937166598822481,true,false],[0.025329145781524686,true,false],[0.006081944285770674,true,false],[0.016360810801755547,true,false],[0.20297298345184242,true,false],[0.894794125779726,true,true],[0.12023686315176392,true,true],[0.004249339320266065,true,false],[0.978219067551414,true,true],[0.5304466798324088,true,true],[0.7837277855939716,true,true],[0.6943304085926373,true,true],[0.7113224784098975,true,true],[0.4775967587441949,true,true],[0.6468600054705274,true,true],[0.00628163423308685,true,false],[0.01937965124240633,true,false],[0.005938945665544566,true,false],[0.015360954514824414,true,false],[0.1755191045944067,true,false],[0.9778365129167669,true,true],[0.6930894660815843,true,true],[0.005662906996338005,true,false],[0.12388472624892871,true,true],[0.8928202268187471,true,true],[0.5570309014616458,true,true],[0.7984053622328386,true,true],[0.6870119425870367,true,true],[0.470149278739295,true,true],[0.7239047126283045,true,true],[0.006133634815027084,true,false],[0.0247855997031405,true,false],[0.006427992871801925,true,false],[0.013879764091198704,true,false],[0.19850579973762847,true,false],[0.4625053748398417,true,true],[0.8826437330136403,true,true],[0.555816754437123,true,true],[0.6841032425016171,true,true],[0.7109020797449447,true,true],[0.7900113784404724,true,true],[0.0056399077094979365,true,false],[0.1165845843648101,true,true],[0.9781883503257757,true,true],[0.6913633731686659,true,true],[0.006420146430608844,true,false],[0.022608741607465996,true,false],[0.006050076663129111,true,false],[0.015423655329046606,true,false],[0.18947385834764913,true,false],[0.8906057495027373,true,true],[0.7007264756301125,true,true],[0.12859595880450467,true,true],[0.7984226247636949,true,true],[0.7244078578990825,true,true],[0.6715087659192749,true,true],[0.9787641772063618,true,true],[0.006675071749761001,true,false],[0.4996093111582165,true,true],[0.537329778456748,true,true],[0.0063491467268079645,true,false],[0.02633033703834367,true,false],[0.0065206325631688294,true,false],[0.015362651188790695,true,false],[0.20768635391547094,true,false],[0.5023217599989178,true,true],[0.8943530809443447,true,true],[0.7408179432849181,true,true],[0.005960159415422875,true,false],[0.978365272577032,true,true],[0.13919944287376274,true,true],[0.6940577319485202,true,true],[0.6907486303913651,true,true],[0.7981369674950844,true,true],[0.5655448646771297,true,true],[0.0069020372665642045,true,false],[0.02627908576719409,true,false],[0.007293473746939103,true,false],[0.016701904256047635,true,false],[0.2131417232471451,true,false],[0.5651217127130361,true,true],[0.6823238104096849,true,true],[0.6955489307227007,true,true],[0.8943903950683169,true,true],[0.9777457366783627,true,true],[0.006182603180811027,true,false],[0.1330620210294287,true,true],[0.7334188388890024,true,true],[0.8034610783385387,true,true],[0.4687706286502305,true,true],[0.007091312361040893,true,false],[0.02666690854494305,true,false],[0.007124007758343409,true,false],[0.016296070066070305,true,false],[0.20523017459658313,true,false],[0.552125253440522,true,true],[0.005641636236089366,true,false],[0.978495997840274,true,true],[0.880740934287279,true,true],[0.6907486124979527,true,true],[0.7938464053851584,true,true],[0.73157614218614,true,true],[0.1340573483108885,true,true],[0.6789484286174027,true,true],[0.4750849053387435,true,true],[0.006016140916288301,true,false],[0.024481308062214324,true,false],[0.006384866286721938,true,false],[0.014099722385822971,true,false],[0.19698856089987032,true,false],[0.8915830715095442,true,true],[0.6874250287469851,true,true],[0.0052865019330797,true,false],[0.12794633966131916,true,true],[0.544838076517073,true,true],[0.7377613734229886,true,true],[0.796979959649714,true,true],[0.5027987536170576,true,true],[0.9784437378453528,true,true],[0.6833733355642888,true,true],[0.006714386935614485,true,false],[0.02502088160392855,true,false],[0.0067054985774751856,true,false],[0.01583139428414547,true,false],[0.2035838204121169,true,false],[0.7982117850040826,true,true],[0.13295365408673032,true,true],[0.005792034770550789,true,false],[0.7008127431039857,true,true],[0.8910563933646707,true,true],[0.6958381873943704,true,true],[0.7441163996485558,true,true],[0.9783338988438517,true,true],[0.5172872372606301,true,true],[0.5679058625575613,true,true],[0.007445335858172416,true,false],[0.026584018597127942,true,false],[0.00682125138678872,true,false],[0.017303256863831103,true,false],[0.2076155252646904,true,false]],"ranking":[[49,72],[81,108],[75,115],[94,108]]};
+function labLinks(repo){
+ const base='https://github.com/Jiro227097/'+repo;
+ const go=(u,label)=>'<a target="_blank" rel="noopener" href="'+u+'">'+label+' ↗</a>';
+ return '<div class="replicate">'+go(base,l('GitHubで再現する','Reproduce on GitHub'))+go(base+'/actions/workflows/benchmark.yml',l('自動試験の記録','Benchmark runs'))+'</div>';
+}
+function labDraw(){
+ const isMatch=idx===8;
+ txt('kind',isMatch?l('合成台帳 · 名寄せ','Synthetic records · Entity resolution'):l('合成契約 · 抽出型RAG','Synthetic contracts · Extractive RAG'));
+ txt('question',isMatch?l('社名も電話も同じ。結んでいい？','Same company, same phone. Would you link them?'):l('22日。もう一つの期限は？','22 days. What about the other deadline?'));
+ el('controls').innerHTML=isMatch?
+ choose('batch',l(['通常の台帳','欠損・古い電話が多い台帳'],['Standard batch','More missing and stale data']))+range('penalty',1,100,l('誤結合1件の損失（人の確認＝1）','Cost of a wrong link (review = 1)')):
+ choose('promptCase',l(['二つの期限','送料の条件','閲覧権限なし'],['Two deadlines','Free freight','Restricted']))+range('cutoff',0,100,l('このスコア未満は保留','Abstain below this score'));
+ el('evidence').innerHTML=labLinks(isMatch?'branch-match-lab':'hybrid-rag-lab');
+ el('copy').innerHTML=(isMatch?
+ l(['架空の営業所を、企業単位で学習・検証・テストに分けました。台帳には未登録の支店もあります。表記をそろえ、候補を最大12件に絞り、名称・住所・電話の一致度からロジスティック回帰で順位を付けます。',
+ '検証用700件で選んだ基準は、首位スコアが0.90以上、2位との差が0.40以上なら自動紐付け。0.05未満か候補なしなら見送り、残りは人が確認します。ここに表示した2例は結果別に選んでいます。',
+ '比較する台帳は各800件、別々の企業群です。見送った既知の営業所1件を5、人による確認1件を1とし、人の判定は正しいと仮定。スライダーは損失だけを再計算します。Jevは保留ペアを評価するオプション。実APIの成績は含みません。'],
+ ['Fictional companies are split by parent before fitting. The master omits some branches. Normalize the text, block to at most 12 candidates, then rank pairs with logistic regression on name, address and phone agreement.',
+ 'On 700 validation records the chosen policy linked a top score of at least 0.90 with a lead of at least 0.40. Below 0.05 or without a candidate it rejected the link. Everything else went to review. I selected the two examples by outcome.',
+ 'The batches contain 800 queries each from different companies. A missed known branch costs 5, a manual check costs 1 and review is assumed correct. Moving the slider only changes loss accounting. The optional Jev adapter has no live results here.']):
+ l(['架空の英文契約48件を版と閲覧権限で絞り、販売店が2026年7月1日に読める480条を検索対象にしました。質問には市場と契約区分が付いています。単独の条文で答えられる120問で、正しい条文を丸ごと含む候補が1位に来た件数を比べています。',
+ 'BM25は語の一致、Denseは質問と条文の組から学習したベクトル、RRFは両方の順位を統合する手法です。再順位付けは上位10件を対象にしています。窓分割は32語ずつ、重複6語。回答は条文単位で再順位付けした先頭の原文を1件だけ引用します。',
+ '180問は15種類の言い回しを12契約に当てはめたものです。スライダーは保存スコアから回答と保留を再計算します。初期値0.15は別の検証用180問で選択。追加の240問では、質問を分割して根拠を一つずつ求めると、誤答は121件から10件に減りました。保留は64件から158件に増えました。'],
+ ['The corpus contains 48 fictional English agreements. Version and role filters leave 480 clauses for a partner on July 1, 2026. Every question names a market and tier. Retrieval counts intact top hits on 120 single-clause questions.',
+ 'BM25 ranks by words. Dense uses embeddings trained on question–clause pairs. Reciprocal rank fusion combines both lists. A learned model reranks ten candidates. Fixed windows use 32 words with six overlapping. Answers quote one top reranked clause from the clause index.',
+ 'The 180 questions use 15 phrasings across 12 contracts. The slider replays stored scores. The default 0.15 came from a separate development set of 180. On 240 additional questions, splitting and checking each part cut errors from 121 to 10. Abstentions rose from 64 to 158.'])).map(s=>'<p>'+s+'</p>').join('');
+ labOut();
+}
+function labOut(){
+ if(idx===8)return linkOut();
+ return retrievalOut();
+}
+function linkOut(){
+ txt('question',state.batch?l('社名も電話も同じ。結んでいい？','Same company, same phone. Would you link them?'):l('電話が空欄。この営業所で合ってる？','No phone number. Is this the right branch?'));
+ const b=branchData[state.batch],e=b.example,r=b.report,loss=r.wrong*state.penalty+r.missed*5+r.review;
+ const record=(caption,x)=>'<div><small>'+caption+'</small><strong>'+x.name+'</strong><span>'+(x.address||l('住所なし','Address missing'))+'</span><span>'+(x.phone||l('電話なし','Phone missing'))+'</span></div>';
+ txt('amount',state.penalty);
+ const sample='<div class="pair">'+record(l('照合する行','Incoming'),e.query)+record(l('最有力候補','Top candidate'),e.candidates[0])+'</div>';
+ const note=e.truth?l('この例は正解。電話が欠けても、営業所名と住所が一致しています。','Correct link. Even with no phone, both the branch name and address agree.'):l('この例は誤結合。住所は空欄で、電話は別の営業所の番号でした。','Wrong link. The address is missing, and the phone points to a sibling branch.');
+ const verdict=loss>800?l('この台帳なら自動紐付けを止めて全件確認します。','For this batch I’d pause automated links and review every record.'):loss===800?l('全件確認と同じ損失です。','This ties full manual review.'):l('この仮定では全件確認より損失が小さくなります。','At these costs the policy beats full review.');
+ show(sample+row(l('首位スコア / 2位との差','Top score / lead'),e.score.toFixed(3)+' / '+e.margin.toFixed(3))+
+ '<p class="exampleNote '+flag(e.truth)+'">'+note+'</p>'+
+ row(l('800件のうち自動紐付け / 誤結合','Linked out of 800 / wrong'),r.auto+' / '+r.wrong,flag(!r.wrong))+
+ row(l('人が確認 / 見送った既知の支店','Reviewed / missed known sites'),r.review+' / '+r.missed)+
+ row(l('判定の損失 / 全件確認の損失','Policy loss / review all'),loss+' / 800',flag(loss<800)),
+ verdict,l('損失は誤結合 × 指定値 ＋ 見逃し × 5 ＋ 確認件数。判定ルールは固定。ローカルモデルの結果です。','Loss = wrong links × selected cost + misses × 5 + reviews. Local model with fixed thresholds.')+' · '+e.pair_id);
+}
+function retrievalOut(){
+ const at=state.cutoff/100, i=state.promptCase, e=answerData.examples[i];
+ txt('question',l(['22日。もう一つの期限は？','送料無料の条件は？','販売店に与信枠を答えていい？'],['22 days. What about the other deadline?','When is freight free?','Can a partner see the credit limit?'])[i]);
+ const t=answerData.scores.filter(([p,scoped])=>scoped&&p>=at);
+ const n=t.filter(a=>a[2]).length,wrong=t.length-n;
+ const passed=e.scoped&&e.score>=at;
+ txt('amount',at.toFixed(2));
+ const questions=['請求への異議申立と注文の取消、それぞれの期限は？','いくら以上の注文で送料が無料になる？','うちの与信限度額はいくら？'];
+ const translations=['請求への異議申立は請求書受領から22日以内。','税抜きの商品小計が27クレジット以上なら送料無料。',''];
+ const prompt='<p class="labAsk">'+l('Amber Plus · '+questions[i],e.query)+'</p>';
+ const quote=passed?'<blockquote lang="en">'+e.text+'<small>'+e.top+'</small></blockquote>':'<p class="exampleNote">'+l('回答を保留しました。','Answer withheld.')+'</p>';
+ const verdict=passed?[
+  l('引用は正しくても不十分。注文の取消は確定後16時間以内です（第3条）。','The quote is accurate but incomplete. Clause 3 allows only 16 hours after confirmation to cancel.'),
+  l('金額と税の扱いが条文通りです。','The amount and tax treatment match the policy.'),
+  l('誤答。与信枠の条文を閲覧できないのに、別の規定を引用しています。','Wrong answer. A different clause was returned because the credit limit is restricted.')
+ ][i]:[
+  l('片方だけを答える誤りを避けました。二つの条文の確認が必要です。','This avoids a partial answer. Both clauses need checking.'),
+  l('答えられる質問まで保留しました。正解は税抜き27クレジットです。','This also withholds an answerable case. The minimum is 27 credits before tax.'),
+  l('保留が正解。販売店の権限では与信枠の規定は読み取れません。','Correct abstention. Partner access excludes the credit limit.')
+ ][i];
+ const stats=answerData.ranking;
+ const table='<details class="rolling"><summary>'+l('検索の1位に正しい条文が来たのは何問？','How often did the right clause rank first?')+'</summary><table><caption>'+l('単独の条文で答えられる120問。各方式の首位正解数。','Correct top hits on 120 single-clause questions.')+'</caption><thead><tr><th>'+l('検索','Method')+'</th><th>'+l('32語分割','32 words')+'</th><th>'+l('条文単位','Clauses')+'</th></tr></thead><tbody>'+
+ ['BM25','Dense','RRF',l('再順位付け','Rerank')].map((name,j)=>'<tr><th scope="row">'+name+'</th><td>'+stats[j][0]+'</td><td>'+stats[j][1]+'</td></tr>').join('')+
+ '</tbody></table><p>'+l('固定長の分割では再順位付けが効き、条文単位では逆効果でした。','Reranking helped on fixed windows and hurt on whole clauses.')+'</p></details>';
+ show(prompt+quote+row(l('最上位のスコア','Top score'),e.score.toFixed(3))+
+ row(l('全180問 · 正答 / 誤答 / 保留','180 questions · correct / wrong / held'),n+' / '+wrong+' / '+(180-t.length),flag(!wrong)),
+ (passed&&ja?translations[i]+' ':'')+verdict,l('スコアを動かすと180問すべてを再集計します。初期値は別の検証データで決めました。','Moving the cutoff replays all 180 cases. A separate development set determined the default.'));
+ const ev=el('evidence');
+ if(!ev.querySelector('.rolling'))ev.insertAdjacentHTML('beforeend',table);
+}
+
+</script>
+
+<script>
 // app.js
 "use strict";
 const el=id=>document.getElementById(id);
@@ -534,10 +636,14 @@ names.push('PAI · Patch review');
 keys.push('queue');
 tags.push('Python · Acceptance testing');
 icons.push('M9 6L3 12l6 6M15 6l6 6-6 6M14 3l-4 18');
+names.push('Branch Matching','Hybrid RAG');
+keys.push('match','rag');
+tags.push('Entity resolution · Review cost','Retrieval · Evidence coverage');
+icons.push('M4 4h6v6H4zM14 14h6v6h-6zM10 7h6v4m-2 6H7v-4','M3 3h13v7M3 3v17h7M6 7h6M6 11h4M20 15a5 5 0 1 1-10 0 5 5 0 1 1 10 0m-1 4 3 3');
 let ja=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('ja');
 const l=(a,b)=>ja?a:b;
 const txt=(id,v)=>el(id).textContent=v;
-const defaultState=()=>({restrict:0,hour:11,scene:0,volume:80,bug:1,attempts:3,key:1,fault:1,wait:60,section:0,video:50,prior:0,ship:-1});
+const defaultState=()=>({restrict:0,hour:11,scene:0,volume:80,bug:1,attempts:3,key:1,fault:1,wait:60,section:0,video:50,prior:0,ship:-1,batch:1,penalty:25,promptCase:0,cutoff:15});
 let showLate=false;
 const lateKeys=new Set(lateVisits.map(r=>r[0]));
 function renderDots(){
@@ -564,6 +670,7 @@ function shell(){
  txt('how',l('AIとどう作ったか','How I worked with AI'));
  txt('chartLabel',l('合成顧客台帳  ·  443件','Synthetic account roster  ·  443 accounts'));
  renderDots();
+ names[8]=l('営業所の名寄せ','Branch Matching');names[9]=l('契約検索 · Hybrid RAG','Hybrid RAG');
  txt('worktitle',l('開発と検証の記録','Projects and field notes'));
  txt('note',l('Mac実測記録と合成データ · AIと共同開発','Mac observations and synthetic data · Built with AI'));
  txt('more',l('計算方法と、結果を使える範囲','How it works and where it fails'));txt('reset',l('リセット','Reset'));
@@ -571,10 +678,10 @@ function shell(){
  txt('bio',l('製薬・ヘルスケアで20年以上、営業責任者やデジタルマーケティングを経験してきました。今はCommercial Operationsで、営業会議で出てくる問いを分析や業務ツールの形にしています。','I’ve spent more than 20 years in pharma and healthcare, including roles leading sales teams and working in digital marketing. Today I work in Commercial Operations. Most of my project ideas start with a question I’d want answered in a sales meeting.'));
  txt('disclosure',l('自宅のMacで、ローカルAIアシスタントのPAIを開発しています。個人開発で何を作るか、何を確かめたいかは私が決めています。AIには設計案の比較から、コードの実装、テストの作成と実行、反例探し、このサイトの制作まで任せています。','I’m building PAI, a local assistant on my Mac. I choose the questions and decide what to build and test. I used AI agents to compare designs, write the code, run tests, look for counterexamples and build this site.'));
  txt('call',l('たとえば、訪問後に反応しそうな顧客を選べても、訪問しなくても反応したかどうかは別の話です。営業会議で「訪問のおかげで何件増えた？」と聞かれたら、この表からは「分かりません」と答えます。','If someone asked me how many extra responses those visits caused, I’d have to say I don’t know. The planner predicts responses after a visit. Some of those customers would have responded anyway.'));
- txt('github',l('GitHub プロフィール','GitHub profile'));txt('modelSource',l('PyMCの実装と検証 ↗','PyMC code & tests ↗'));txt('back',l('ページ上部へ','Back to top'));
+ txt('github',l('GitHub プロフィール','GitHub profile'));txt('sourceHeading',l('GitHubで再現','Code on GitHub'));txt('matchSource',l('営業所の名寄せ ↗','Branch matching ↗'));txt('back',l('ページ上部へ','Back to top'));
  el('menu').innerHTML=names.map((n,i)=>'<button class="project" aria-controls="study" data-project="'+i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+icons[i]+'"/></svg><span><strong>'+n+'</strong><small>'+tags[i]+'</small></span></button>').join('');
  const items=Array.from(el("menu").children);
- const sets=[['AI Systems',[7,5,3,4]],['Commercial Analytics',[0,1,6]],['Data Engineering',[2]]];
+ const sets=[['AI Systems',[7,9,5,3,4]],['Commercial Analytics',[0,1,6]],['Data Engineering',[8,2]]];
  el('menu').replaceChildren();
  for(const [name,ids] of sets){
   const group=document.createElement('div');
@@ -594,6 +701,7 @@ const flag=b=>b?'greenText':'warn';
 const show=(viz,desc,meta)=>el('out').innerHTML='<div class="viz">'+viz+'</div><p>'+desc+'</p><p class="meta">'+meta+'</p>';
 function draw(){
  document.querySelectorAll('.project').forEach((b,i)=>b.setAttribute('aria-pressed',Number(b.dataset.project)===idx));
+ if(idx>=8)return labDraw();
  if(idx===7)return queueDraw();
  if(idx>=5)return fieldDraw();
  txt('kind',idx<2?l('ブラウザーで再計算','Computed in your browser'):l('簡易デモ','Illustrative example'));
@@ -642,6 +750,7 @@ function draw(){
  result();
 }
 function result(){
+ if(idx>=8)return labOut();
  if(idx===7)return queueOut();
  if(idx===5)return macOut();
  if(idx===6)return mixOut();
@@ -675,7 +784,7 @@ function result(){
 el('menu').onclick=e=>{const b=e.target.closest('[data-project]');if(!b)return;idx=+b.dataset.project;el('methods').open=false;draw();history.replaceState(null,'','#'+keys[idx]);if(window.innerWidth<=820)el('study').scrollIntoView()};
 el('controls').oninput=e=>{if(e.target.type==='range'){state[e.target.id]=Number(e.target.value);result()}};
 el('controls').onclick=e=>{const b=e.target.closest('[data-set]');if(!b)return;state[b.dataset.set]=+b.dataset.n;el('controls').querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed',x===b));result()};
-el('reset').onclick=()=>{let d=defaultState();for(const f of [['hour','restrict'],['scene'],['volume','bug'],['attempts','key'],['fault'],['wait','section'],['video','prior'],['ship']][idx])state[f]=d[f];draw()};
+el('reset').onclick=()=>{let d=defaultState();for(const f of [['hour','restrict'],['scene'],['volume','bug'],['attempts','key'],['fault'],['wait','section'],['video','prior'],['ship'],['batch','penalty'],['promptCase','cutoff']][idx])state[f]=d[f];draw()};
 for(const k of ['en','ja'])el(k).onclick=()=>{ja=k==='ja';const url=new URL(location.href);url.searchParams.set('lang',k);history.replaceState(null,'',url);shell()};
 el('crmLink').onclick=e=>{e.preventDefault();idx=0;el('methods').open=false;draw();history.replaceState(null,'','#crm');scrollStudy()};
 for(const id of ['navpai','buildLink'])el(id).onclick=e=>{e.preventDefault();idx=7;el('methods').open=false;draw();history.replaceState(null,'','#queue');scrollStudy()};
