@@ -1,0 +1,53 @@
+name: PAI evidence
+
+on:
+  push:
+    paths:
+      - "benchmarks/pai/**"
+      - "docs/index.html"
+      - "pai_order_check.py"
+      - ".github/workflows/pai.yml"
+  pull_request:
+    paths:
+      - "benchmarks/pai/**"
+      - "docs/index.html"
+      - "pai_order_check.py"
+      - ".github/workflows/pai.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check the synthetic queue and the recorded trials
+        run: |
+          python3 pai_order_check.py
+          python3 benchmarks/pai/verify.py --test
+          python3 benchmarks/pai/verify.py
+      - name: Compare the published data with the Python snapshot
+        shell: python
+        run: |
+          import json
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          page = Path('docs/index.html').read_text(encoding='utf-8')
+          snapshots = re.findall(r'<script type="application/json" id="pai-data">(.*?)</script>', page, re.S)
+          if len(snapshots) != 1:
+              sys.exit('Expected a single embedded PAI snapshot')
+          output = subprocess.check_output([sys.executable, 'benchmarks/pai/verify.py', '--json'])
+          def canonical(value):
+              return json.dumps(json.loads(value), sort_keys=True, allow_nan=False)
+
+          if canonical(snapshots[0]) != canonical(output):
+              sys.exit('The portfolio data differs from the verified snapshot')
+          print('Portfolio data agrees with the verified snapshot.')
