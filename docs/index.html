@@ -172,6 +172,13 @@ html:lang(ja) #heroTitle{font-size:clamp(2rem,4.38vw,4.1rem)}
 @media(max-width:540px){.sourceNav{font-size:.88rem;gap:8px 15px}.sourceNav span{width:100%}}
 
 /* Local model trials */
+.paiRun .studyIntro{margin:4px 0 16px}
+.paiRun .measure+.measure{margin-top:18px}
+.paiRun .marks i.secondary{background:#8dbbfa}
+.paiRun .studyTake{border-left:3px solid var(--aqua);padding:0 0 0 14px;color:#eef5ff}
+.paiRun .labels,.paiRun .row{justify-content:space-between;gap:8px}
+.paiRun .measure .marks{margin:7px 0 0}
+.paiRun .measure .marks i{height:16px}
 .paiRun{font-variant-numeric:tabular-nums;line-height:1.55}
 .paiRun .box{border:1px solid #2d4059;background:#0a1525;border-radius:12px;padding:clamp(14px,2vw,23px);margin:16px 0}
 .paiRun .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
@@ -843,6 +850,7 @@ function labOut(){
 
 </script>
 
+<script type="application/json" id="study-tables">{"answers":"model,domain,responses,content_n,content_ok,format_n,format_ok,both_ok,code_n,code_ok,empty,text_by_30s\nQwen4,code,30,0,0,30,29,0,30,30,0,28\nQwen4,aime,30,30,21,30,8,8,0,0,7,13\nQwen4,mmlu,100,100,83,100,81,71,0,0,3,88\nQwen4,gpqa,50,50,35,50,21,21,0,0,12,31\nQwen4,ifeval,50,0,0,50,44,0,0,0,2,45\nQwen4,numeric,50,49,49,49,44,44,0,0,0,50\nQwen4,japanese,30,30,29,30,25,24,0,0,0,30\nDeepSeek,code,30,0,0,30,13,0,30,30,0,26\nDeepSeek,aime,30,30,17,30,20,17,0,0,10,6\nDeepSeek,mmlu,100,100,78,100,93,78,0,0,7,85\nDeepSeek,gpqa,50,50,33,50,36,33,0,0,14,22\nDeepSeek,ifeval,50,0,0,50,49,0,0,0,1,49\nDeepSeek,numeric,50,49,49,49,49,49,0,0,0,50\nDeepSeek,japanese,30,30,29,30,26,26,0,0,1,29\nMistral,code,30,0,0,30,30,0,30,30,0,28\nMistral,aime,30,30,23,30,23,23,0,0,7,11\nMistral,mmlu,100,100,83,100,100,83,0,0,0,89\nMistral,gpqa,50,50,38,50,39,38,0,0,11,30\nMistral,ifeval,50,0,0,50,50,0,0,0,0,42\nMistral,numeric,50,49,49,49,49,49,0,0,0,50\nMistral,japanese,30,30,30,30,30,30,0,0,0,30\n","repairs":"model,category,tasks,fixed_ok,unjudged,ready_60s,ready_120s,ready_180s,ready_300s,ready_600s,added_test_block,format_block,quota_evidence_block,unchanged\nQwen4,missing,4,3,1,0,2,3,3,3,0,0,1,4\nQwen4,keys,4,4,0,0,3,3,3,3,1,0,0,4\nQwen4,period,4,4,0,0,2,3,3,3,1,0,0,4\nQwen4,scale,4,3,1,0,2,3,3,3,0,1,0,4\nQwen4,filters,4,3,1,0,1,2,2,2,1,1,0,4\nDeepSeek,missing,4,4,0,0,0,4,4,4,0,0,0,4\nDeepSeek,keys,4,4,0,0,3,4,4,4,0,0,0,4\nDeepSeek,period,4,4,0,0,0,4,4,4,0,0,0,4\nDeepSeek,scale,4,4,0,0,1,2,4,4,0,0,0,4\nDeepSeek,filters,4,4,0,0,1,4,4,4,0,0,0,4\nMistral,missing,4,4,0,0,3,4,4,4,0,0,0,4\nMistral,keys,4,4,0,0,3,4,4,4,0,0,0,4\nMistral,period,4,4,0,0,3,4,4,4,0,0,0,4\nMistral,scale,4,4,0,0,4,4,4,4,0,0,0,4\nMistral,filters,4,4,0,0,3,3,3,3,1,0,0,4\n","retrieval":"arm,answerable,unsupported,top3,correct,wrong_positive,missed,correct_refusals,false_support,shown,cross_language_ok,japanese_ok,p50_ms\nE5.off.hybrid,60,20,59,41,11,8,13,7,59,11,30,17.3\nE5.off.stock,60,20,59,43,6,11,14,6,55,12,31,1111.9\nM3.BR.dense,60,20,60,50,5,5,13,7,62,18,32,595.0\nM3.QR.dense,60,20,60,50,5,5,13,7,62,18,32,1397.9\nM3.off.dense,60,20,59,48,5,7,13,7,60,16,32,41.7\nQ06.QR.dense,60,20,60,50,5,5,15,5,60,18,32,1433.4\n"}</script>
 <script type="application/json" id="pai-data">{"patch":{"public":[11,11],"separate":[5,6],"review_ready":false,"original_unchanged":true},"runs":[{"route":"PAI","cli":"Codex","model":"Qwen4","attempt":1,"status":"hold","edits":1,"elapsed_ms":95003},{"route":"PAI","cli":"Codex","model":"Qwen4","attempt":2,"status":"pass","edits":1,"elapsed_ms":96615},{"route":"PAI","cli":"Codex","model":"DeepSeek","attempt":1,"status":"pass","edits":1,"elapsed_ms":138815},{"route":"PAI","cli":"Codex","model":"Mistral","attempt":1,"status":"pass","edits":1,"elapsed_ms":132448},{"route":"PAI","cli":"Codex","model":"GLM","attempt":1,"status":"pass","edits":1,"elapsed_ms":114052},{"route":"PAI","cli":"Claude","model":"Qwen4","attempt":1,"status":"pass","edits":1,"elapsed_ms":107358},{"route":"PAI","cli":"Claude","model":"DeepSeek","attempt":1,"status":"pass","edits":1,"elapsed_ms":130285},{"route":"PAI","cli":"Claude","model":"Mistral","attempt":1,"status":"pass","edits":1,"elapsed_ms":112782},{"route":"PAI","cli":"Claude","model":"GLM","attempt":1,"status":"pass","edits":1,"elapsed_ms":112606},{"route":"MCP","cli":"Codex","model":"Qwen4","attempt":1,"status":"pass","edits":1,"elapsed_ms":103990},{"route":"MCP","cli":"Codex","model":"DeepSeek","attempt":1,"status":"pass","edits":1,"elapsed_ms":130310},{"route":"MCP","cli":"Codex","model":"Mistral","attempt":1,"status":"pass","edits":1,"elapsed_ms":114809},{"route":"MCP","cli":"Codex","model":"GLM","attempt":1,"status":"args","edits":0,"elapsed_ms":79865},{"route":"MCP","cli":"Codex","model":"GLM","attempt":2,"status":"args","edits":0,"elapsed_ms":63900},{"route":"MCP","cli":"Claude","model":"Qwen4","attempt":1,"status":"pass","edits":1,"elapsed_ms":108468},{"route":"MCP","cli":"Claude","model":"DeepSeek","attempt":1,"status":"pass","edits":1,"elapsed_ms":135452},{"route":"MCP","cli":"Claude","model":"Mistral","attempt":1,"status":"pass","edits":1,"elapsed_ms":114584},{"route":"MCP","cli":"Claude","model":"GLM","attempt":1,"status":"args","edits":0,"elapsed_ms":74335},{"route":"MCP","cli":"Claude","model":"GLM","attempt":2,"status":"args","edits":0,"elapsed_ms":63033}],"switches":[20.624383,10.56733,14.21565,8.69029,21.881204,8.803133],"body":[{"model":"Qwen4","n":340,"within30":285,"missing":24,"p50":2.3691,"p95":41.4749},{"model":"DeepSeek","n":340,"within30":267,"missing":33,"p50":4.4641,"p95":102.6644}]}</script>
 <script>
 // The snapshot is also produced by benchmarks/pai/verify.py --json.
@@ -852,18 +860,103 @@ const paiDownload=URL.createObjectURL(new Blob([JSON.stringify(paiData,null,2)],
 const paiModels=['Qwen4','DeepSeek','Mistral','GLM'];
 const paiFull=['Qwen4-35B-A3B','DeepSeek V4 Flash','Mistral 5 Nano Preview','GLM-5.3-Flash'];
 const paiClients=['Codex','Claude'];
+// Each view reads the same aggregate rows as benchmarks/pai/results.py.
+const studyTables=JSON.parse(document.getElementById('study-tables').textContent);
+const studyData={},studyCsv={};
+for(const [key,raw] of Object.entries(studyTables)){
+ const [header,...lines]=raw.trim().split('\n'),cols=header.split(',');
+ studyData[key]=lines.map(line=>Object.fromEntries(line.split(',').map((cell,i)=>[cols[i],isNaN(Number(cell))?cell:Number(cell)])));
+ studyCsv[key]=URL.createObjectURL(new Blob([raw],{type:'text/csv;charset=utf-8'}));
+}
+function studyPick(name,labels){
+ return '<div class="switcher">'+labels.map((s,i)=>paiButton(name,i,s)).join('')+'</div>';
+}
+function studyRows(key,field,total){
+ return ['Mistral','DeepSeek','Qwen4'].map(model=>{
+  const rows=studyData[key].filter(r=>r.model===model);
+  const sum=col=>rows.reduce((n,r)=>n+r[col],0);
+  return [model,sum(field),sum(total)];
+ });
+}
+function studyChart(rows,tiles=false){
+ const best=Math.max(...rows.map(r=>r[1]/r[2]));
+ return '<div class="box">'+rows.map(([model,n,d])=>{
+  const top=n/d===best && n>0;
+  const tilesHtml='<div class="marks" aria-hidden="true">'+Array.from({length:tiles?d:0},(_,i)=>'<i class="'+(i>=n?'off':top?'':'secondary')+'"></i>').join('')+'</div>';
+  const line='<div class="track" aria-hidden="true"><i class="fill '+(top?'green':'blue')+'" style="width:'+100*n/d+'%"></i></div>';
+  return '<div class="measure"><div class="labels"><span>'+model+'</span><b class="'+(top?'greenText':'')+'">'+n+' / '+d+'</b></div>'+(tiles?tilesHtml:line)+'</div>';
+ }).join('')+'</div>';
+}
+function drawStudy(v,host){
+ const key=['repairs','answers','retrieval'][v];
+ let title,lead,control,chart,take,detail;
+ const note=l('この3構成の比較ではメモリ上限の見積もりによりGLMを実行対象から外しました。','I held GLM out of the answer and repair studies because projected memory use exceeded my limit.');
+ if(v===0){
+  title=l('AIの修正案、何分待てばレビューできる？','How long would you wait for an AI patch?');
+  lead=l('Macで同じPython課題20問を各モデルに1回ずつ依頼。1件ごとに、検査を通った差分が試験画面に出るまでを計りました。','I gave each local model the same 20 Python tasks. For each request, I timed how long it took a tested diff to reach the review screen.');
+  const mins=[1,2,3,5,10],cut=state.studyTime;
+  control=studyPick('studyTime',mins.map(m=>m+l('分以内',' min')));
+  chart=studyChart(studyRows(key,'ready_'+(mins[cut]*60)+'s','tasks'),true);
+  take=l([
+   '1分では全60件ともレビューに届きませんでした。2分に切り替えてみてください。',
+   '2分でMistralが11件リード。もう1分待つと、この差はどこまで縮まるでしょう？',
+   'MistralとDeepSeekの差は11件から1件へ。DeepSeekはこの1分で13件が新たにレビュー可能になりました。',
+   'DeepSeekが1件上回りました。差がついた課題では両方が固定検査に合格。Mistral自身が提案した追加テストで止まりました。',
+   '5分以降の増加はゼロ。保留の7件は、追加テスト不合格4件、提案形式の不備2件、資源制限の記録不足1件です。'
+  ],[
+   'No diff reached review in the first minute. Try two minutes.',
+   'Mistral leads DeepSeek by 11 patches. What happens if you give each task one more minute?',
+   'The 11-patch gap shrinks to one. DeepSeek delivered 13 more reviewable patches in that extra minute.',
+   'DeepSeek is one ahead. Both patches on the deciding task passed the fixed checks. Mistral’s patch failed a test it proposed itself.',
+   'No further gains after five minutes. Four proposals failed added tests, two had invalid formats and one lacked proof of resource limits.'
+  ])[cut];
+  detail=l('合成課題20問を3構成で計60回試行。PAIとCodex CLIを使用し、モデル準備、Limaでの隔離検査、別コピーへの再適用、差分表示を計測。機能判定できた57件はすべて固定検査に合格しました。追加テストが失敗した場合、実装とテストのどちらに原因があるかは未確定です。','60 attempts on synthetic tasks via PAI and Codex CLI. Each clock covers model preparation, isolated checks in Lima, reapplication to a clean copy and a verified diff. All 57 proposals with a functional verdict passed the fixed checks. A failed additional test can reflect an issue in the patch or in the test.')+' '+note;
+ }else if(v===1){
+  title=l('正解なら、そのまま使える？','Can I use a correct answer as delivered?');
+  lead=l('340問ずつ、合計1,020応答。人が読める正解と、指定形式でそのまま処理できる正解を分けて数えました。','I compared 1,020 responses across three setups. A human reader and a strict parser can have very different acceptance criteria.');
+  const n=state.studyScore;
+  control=studyPick('studyScore',l(['内容','内容と形式','形式','30秒以内に本文'],['Content','Content + format','Format','Text by 30 s']));
+  chart=studyChart(studyRows(key,['content_ok','both_ok','format_ok','text_by_30s'][n],['content_n','content_n','format_n','responses'][n]));
+  take=l([
+   'MistralとQwen4の差は6問。「内容と形式」にすると、同じ259問で差が変わります。',
+   '差は55問。Qwen4で正答なのに形式で落ちた49問のうち、36問は太字の装飾だけが理由でした。',
+   '形式を採点できた339問が対象です。指定どおりに書いていても、内容が誤っている場合があります。',
+   '空白を除く本文を受信した時点で計測。本文なしはMistral 18件、DeepSeek 33件、Qwen4 24件。すべて分母に含めています。'
+  ],[
+   'Mistral led Qwen4 by six answers. Switch to “Content + format” to see the difference on those same 259 questions.',
+   'The gap grows to 55. Of Qwen4’s 49 correct answers that missed the format requirement, 36 failed only because of bold markup.',
+   '339 questions had a valid format check. An answer can follow every formatting instruction and still be wrong.',
+   'I timed the first nonblank answer text received. The totals include empty replies, 18 for Mistral, 33 for DeepSeek and 24 for Qwen4.'
+  ])[n];
+  detail=l('内容259問に、形式評価ではコード30問とIFEval 50問を加えました。正解表の不備1問は時間測定のみ。以前の680応答にMistral 5 Nano Previewの340応答を追加。HIGH、32K、生成上限8,192を指定。ビルド、指示、量子化、実行時期が異なります。','Format adds 30 code items and 50 IFEval items to the 259 content questions. One flawed item counts only for timing. I added 340 Mistral 5 Nano Preview responses to 680 earlier observations. I requested HIGH, 32K context and 8,192 output tokens. Builds, prompts, quantization and timing differed.')+' '+note;
+ }else{
+  title=l('探せたページを、正しく引用できた？','Did the citation support the answer?');
+  lead=l('初見の80問で、根拠がある60問と、資料に答えがない20問を分けました。','I tested each path on the same 80 unseen questions. The documents supported 60 answers and had no evidence for the other 20.');
+  const arms=['M3.BR.dense','Q06.QR.dense','M3.off.dense','E5.off.stock','M3.QR.dense','E5.off.hybrid'];
+  control=studyPick('studyArm',['BGE-M3 + BGE','Qwen3 + Qwen3',l('BGE-M3単独','BGE-M3 only'),l('既存E5','Original E5'),'BGE-M3 + Qwen3','E5 Hybrid']);
+  const r=studyData.retrieval.find(x=>x.arm===arms[state.studyArm]);
+  chart='<div class="box">'+row(l('正しいページが上位3件に入った','Target in the top three'),r.top3+' / 60')+
+    row(l('正しい根拠を引用','Correct citations'),r.correct+' / 60','greenText')+
+    row(l('誤引用','Incorrect citations'),r.wrong_positive+' / 60')+row(l('根拠があっても見送り','Abstentions on answerable items'),r.missed+' / 60')+
+    row(l('根拠のない質問で正しく見送り','Correct refusals on unsupported questions'),r.correct_refusals+' / 20')+'</div>';
+  take=l('表示した引用'+r.shown+'件のうち'+(r.wrong_positive+r.false_support)+'件が誤り。内訳は、答えのある質問での誤引用'+r.wrong_positive+'件と、根拠がない質問への提示'+r.false_support+'件です。','Of '+r.shown+' citations shown, '+(r.wrong_positive+r.false_support)+' were wrong. That includes '+r.wrong_positive+' on answerable questions and '+r.false_support+' on questions with no supporting evidence.');
+  detail=l('埋め込み4種と再順位付け3条件を比較し、事前に選んだ6経路を合成問題で評価。文書、ページ、引用内の対象箇所がすべて一致した場合を正解としました。日英をまたぐ23問での正解は'+r.cross_language_ok+'件。製品の索引は変更していません。','I screened four embedding models with three reranking options and chose six paths before the synthetic holdout. I required the right document, page and target text. This path succeeded on '+r.cross_language_ok+' of 23 cross-language items. I left the production index unchanged.');
+ }
+ txt('question',title);
+ const summary=[l('最終的に53/60件がレビュー可能。原本は60/60件で不変。承認・保存は試験外です。','53 of 60 reached review. All originals stayed intact. The study ended before human approval.'),l('3構成の実測。GLMはメモリ基準で未実施。','Three measured setups. GLM was held for memory limits.'),l('引用は原文と照合して利用します。','I check the source before relying on a citation.')][v];
+ host.innerHTML='<p class="studyIntro">'+lead+'</p>'+control+chart+'<p class="studyTake">'+take+'</p><p class="mini">'+summary+'</p>';
+ el('copy').innerHTML='<p>'+detail+'</p>';
+ el('evidence').innerHTML='<div class="replicate"><a href="'+paiLab+'">'+l('検証方法とPython','Methods + Python')+'</a><a href="'+studyCsv[key]+'" download="pai-'+key+'.csv">'+l('集計表を保存 · CSV','Download counts · CSV')+'</a></div>';
+}
 function paiDraw(){
  txt('kind',l('PAI · Macでの開発記録','PAI · Local trials on Mac'));
- el('controls').innerHTML=choose('paiView',l(['修正の採否','4モデルの連携','30秒の内訳','モデル切替'],['Patch review','Four models','30-second check','Switching']));
+ el('controls').innerHTML=choose('paiView',l(['修正の待ち時間','1,020応答','引用の検証','修正の採否','4モデルの連携','過去の応答','モデル切替'],['Time to review','1,020 responses','Citations','Patch review','Four models','Earlier timings','Switching']));
  el('out').innerHTML='<div class="paiRun" id="paiRun"></div>';
  paiOut();
 }
 function paiOut(){
- const v=state.paiView;
- txt('question',l(['11件すべて合格。レビューに回す？','同じモデルでも、呼び出し方で変わる？','30秒で本文が届いたのは何件？','次のモデルが使えるまで何秒？'],
-  ['All 11 tests passed. Ready for review?','What changed when I switched the tool path?','How often did text arrive within 30 seconds?','How long until the next model was ready?'])[v]);
+ const v=state.paiView-3;
  const host=el('paiRun');
- host.innerHTML=[paiCase,paiRoutes,paiBody,paiSwitch][v]();
  host.onclick=e=>{
   const pick=e.target.closest('button[data-pai]');
   if(!pick)return;
@@ -873,6 +966,10 @@ function paiOut(){
   const target=pai==='paiReveal'?host.querySelector('.decisionLine'):host.querySelector('button[data-pai="'+pai+'"][data-value="'+value+'"]');
   target.focus({preventScroll:true});
  };
+ if(v<0)return drawStudy(state.paiView,host);
+ txt('question',l(['11件すべて合格。レビューに回す？','同じモデルでも、呼び出し方で変わる？','30秒で本文が届いたのは何件？','次のモデルが使えるまで何秒？'],
+  ['All 11 tests passed. Ready for review?','What changed when I switched the tool path?','How often did text arrive within 30 seconds?','How long until the next model was ready?'])[v]);
+ host.innerHTML=[paiCase,paiRoutes,paiBody,paiSwitch][v]();
  const detail=l([
   'このデモはMacの試験記録を要約したものです。対象はQwen4-35B-A3BとCodex CLIによるPython修正案1件。内部の提案は記録に残ります。1件の検出だけでは、誤った案の見逃し率も正しい案の拒否率も推定できません。',
   'Macで1モデルずつ実行。4モデル × 2種類のCLI × 2経路で初回16試行、追加3試行。課題は合成返品データの集計1種類です。時刻は各試行全体の所要時間で、レビュー到達までの時間とは異なります。本人による承認・保存は対象外です。旧2モデルではHIGHの実効値を確認できず、モデルの性能順位は付けていません。',
@@ -980,12 +1077,12 @@ tags.push('Entity resolution · Review cost','Retrieval · Evidence coverage');
 icons.push('M4 4h6v6H4zM14 14h6v6h-6zM10 7h6v4m-2 6H7v-4','M3 3h13v7M3 3v17h7M6 7h6M6 11h4M20 15a5 5 0 1 1-10 0 5 5 0 1 1 10 0m-1 4 3 3');
 names.push('PAI · Local trials');
 keys.push('pai');
-tags.push('4 models · CLI · MCP');
+tags.push('60 trials · 1,020 responses');
 icons.push('M4 5h16v14H4zM8 9l3 3-3 3m5 0h4');
 let ja=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('ja');
 const l=(a,b)=>ja?a:b;
 const txt=(id,v)=>el(id).textContent=v;
-const defaultState=()=>({restrict:0,hour:11,scene:0,volume:80,bug:1,attempts:3,key:1,fault:1,wait:60,section:0,video:50,prior:0,ship:-1,batch:1,penalty:25,promptCase:0,cutoff:15,paiView:0,paiReveal:0,paiRoute:0,paiSelect:0});
+const defaultState=()=>({restrict:0,hour:11,scene:0,volume:80,bug:1,attempts:3,key:1,fault:1,wait:60,section:0,video:50,prior:0,ship:-1,batch:1,penalty:25,promptCase:0,cutoff:15,paiView:0,studyTime:1,studyScore:0,studyArm:0,paiReveal:0,paiRoute:0,paiSelect:0});
 let showLate=false;
 const lateKeys=new Set(lateVisits.map(r=>r[0]));
 function renderDots(){
@@ -1007,13 +1104,13 @@ function shell(){
  el('heroTitle').innerHTML=l('記録なしの111件。<br>本当に未訪問？','111 accounts.<br>No visits?');
  txt('intro',l('営業会議でカバー率100%と聞いたら、私はまず分母を見ます。この例では、訪問記録に載っているのは332件。顧客台帳には443件あります。','When I hear “100% coverage” in a sales meeting, I want to see the denominator. In this example, the visit log contains 332 accounts. The roster contains 443.'));
  txt('explore',l('訪問計画を試す','Try the visit planner'));
- txt('buildLink',l('PAIの実機検証を見る','Explore the PAI trials'));
+ txt('buildLink',l('AIの修正案、何分待つ？','How long would you wait for a patch?'));
  txt('navpai',l('PAIの検証','PAI lab'));
  txt('how',l('AIとどう作ったか','How I worked with AI'));
  txt('chartLabel',l('合成顧客台帳  ·  443件','Synthetic account roster  ·  443 accounts'));
  renderDots();
  names[7]=l('PAI · 出荷順のデモ','PAI · Shipping queue');
- names[10]=l('PAI · 実モデル検証','PAI · Local trials');
+ names[10]=l('PAI · 実モデル検証','PAI · Local trials');tags[10]=l('修正60試行 · 1,020応答','60 repairs tried · 1,020 responses');
  names[8]=l('営業所の名寄せ','Branch Matching');names[9]=l('契約検索 · Hybrid RAG','Hybrid RAG');
  txt('worktitle',l('開発と検証の記録','Projects and field notes'));
  txt('note',l('Mac実測記録と合成データ · AIと共同開発','Mac observations and synthetic data · Built with AI'));
@@ -1130,7 +1227,7 @@ function result(){
 el('menu').onclick=e=>{const b=e.target.closest('[data-project]');if(!b)return;idx=+b.dataset.project;el('methods').open=false;draw();history.replaceState(null,'','#'+keys[idx]);if(window.innerWidth<=820)el('study').scrollIntoView()};
 el('controls').oninput=e=>{if(e.target.type==='range'){state[e.target.id]=Number(e.target.value);result()}};
 el('controls').onclick=e=>{const b=e.target.closest('[data-set]');if(!b)return;state[b.dataset.set]=+b.dataset.n;el('controls').querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed',x===b));result()};
-el('reset').onclick=()=>{let d=defaultState();for(const f of [['hour','restrict'],['scene'],['volume','bug'],['attempts','key'],['fault'],['wait','section'],['video','prior'],['ship'],['batch','penalty'],['promptCase','cutoff'],['paiView','paiReveal','paiRoute','paiSelect']][idx])state[f]=d[f];draw()};
+el('reset').onclick=()=>{let d=defaultState();for(const f of [['hour','restrict'],['scene'],['volume','bug'],['attempts','key'],['fault'],['wait','section'],['video','prior'],['ship'],['batch','penalty'],['promptCase','cutoff'],['paiView','studyTime','studyScore','studyArm','paiReveal','paiRoute','paiSelect']][idx])state[f]=d[f];draw()};
 for(const k of ['en','ja'])el(k).onclick=()=>{ja=k==='ja';const url=new URL(location.href);url.searchParams.set('lang',k);history.replaceState(null,'',url);shell()};
 el('crmLink').onclick=e=>{e.preventDefault();idx=0;el('methods').open=false;draw();history.replaceState(null,'','#crm');scrollStudy()};
 for(const id of ['navpai','buildLink'])el(id).onclick=e=>{e.preventDefault();idx=10;el('methods').open=false;draw();history.replaceState(null,'','#pai');scrollStudy()};
