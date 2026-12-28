@@ -6,7 +6,7 @@
 <title>AI/ML × Commercial Excellence | Jiro Fujisawa</title>
 <meta name="description" content="Explore Jiro Fujisawa’s work in commercial operations, from branch matching and contract retrieval to Bayesian marketing mix models and local AI.">
 <meta property="og:title" content="AI/ML × Commercial Excellence">
-<meta property="og:description" content="Jiro Fujisawa · Ten interactive examples in commercial analytics, local AI and data engineering. In English and Japanese.">
+<meta property="og:description" content="Jiro Fujisawa · Eleven interactive examples in commercial analytics, local AI and data engineering. In English and Japanese.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jiro227097.github.io/Jiro227097/">
 <link rel="canonical" href="https://jiro227097.github.io/Jiro227097/">
@@ -171,12 +171,56 @@ html:lang(ja) #heroTitle{font-size:clamp(2rem,4.38vw,4.1rem)}
 .sourceNav a:hover{color:#edfffe;text-decoration-color:currentColor}
 @media(max-width:540px){.sourceNav{font-size:.88rem;gap:8px 15px}.sourceNav span{width:100%}}
 
+/* Local model trials */
+.paiRun{font-variant-numeric:tabular-nums;line-height:1.55}
+.paiRun .box{border:1px solid #2d4059;background:#0a1525;border-radius:12px;padding:clamp(14px,2vw,23px);margin:16px 0}
+.paiRun .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.paiRun .num{display:block;font:600 clamp(1.5rem,3.4vw,2.25rem)/1.25 var(--mono);margin:6px 0}
+.paiRun .label{display:block;font-weight:550;color:#c5d8ed;font-size:.9rem}
+.paiRun .marks{display:flex;gap:4px;margin:13px 0 6px}
+.paiRun .marks i{flex:1;height:13px;border-radius:2px;background:var(--aqua)}
+.paiRun .marks .off{background:none;border:1px dashed #8191ad}
+.paiRun .marks .bad{background:repeating-linear-gradient(130deg,#ffbc73 0 3px,#744831 3px 6px)}
+.paiRun .decisionLine{border-top:1px solid var(--line);padding-top:15px;margin-top:16px}
+.paiRun .reveal{background:#b5d9ff;border-radius:6px;color:#071426;font-weight:650;padding:10px 15px;margin-top:10px}
+.paiRun .reveal:hover{background:#d7eeff}
+.paiRun .switcher{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 15px}
+.paiRun .switcher button,.paiRun .trial{border-radius:6px;border:1px solid #405975;padding:8px 10px;text-align:left;line-height:1.4;color:#c9e0fc;font-size:.93rem}
+.paiRun .switcher [aria-pressed=true],.paiRun .trial[aria-pressed=true]{border-color:#71dcd5;background:#14373f;color:#baffff}
+.paiRun .trial:hover,.paiRun .switcher button:hover{border-color:#8dcaff}
+.paiRun .grid{display:grid;grid-template-columns:minmax(80px,1fr) repeat(2,minmax(0,1.12fr));gap:7px;align-items:stretch}
+.paiRun .grid span{align-self:center;color:#d9e8fa;font-size:.93rem}
+.paiRun .grid .label{font-size:.83rem}
+.paiRun .trial{background:#101f32;display:flex;align-items:center;gap:6px}
+.paiRun .trial::before{content:'';border-radius:50%;background:var(--aqua);width:8px;height:8px;flex-shrink:0}
+.paiRun .trial.issue::before{background:#ffbe71;border-radius:1px}
+.paiRun .mini{font-size:.91rem;color:var(--dim);margin:10px 0}
+.paiRun .segments{display:flex;height:16px;overflow:hidden;border-radius:3px;margin:8px 0 10px}
+.paiRun .segments i:first-child{background:var(--aqua)}
+.paiRun .segments i:nth-child(2){background:#7499d1}
+.paiRun .segments i:last-child{background:repeating-linear-gradient(130deg,#ffbc73 0 3px,#744831 3px 6px)}
+.paiRun .key{display:flex;flex-wrap:wrap;gap:3px 17px;font-size:.89rem;color:#acccff}
+.paiRun .unit+.unit{margin-top:24px}
+.paiRun h4{margin:0 0 6px;color:#e0eeff;font-size:1.01rem}
+.paiRun .hop{display:grid;grid-template-columns:1fr 1fr 5.4em;gap:12px;align-items:center;font-size:.88rem;margin-top:12px}
+.paiRun .hop b{text-align:right;font:500 .9rem var(--mono)}
+.paiRun .hop i{height:9px;border-radius:2px;background:#25364b}
+.paiRun .hop i span{display:block;border-radius:2px;background:#82b8ff;height:100%}
+.paiRun .hop .median{background:var(--aqua)}
+@media(max-width:560px){
+ .paiRun .duo{gap:12px}.paiRun .marks{gap:2px}
+ .paiRun .hop{grid-template-columns:1fr auto;gap:3px 8px}.paiRun .hop i{grid-row:2;grid-column:1/-1}
+ .paiRun .grid{gap:5px;grid-template-columns:minmax(0,.86fr) repeat(2,minmax(0,1fr))}
+ .paiRun .trial{padding:8px 4px;font-size:.8rem;gap:4px}
+ .paiRun .grid span,.paiRun .grid .label{font-size:.8rem}.paiRun .trial::before{width:6px;height:6px}
+ .paiRun .switcher{gap:6px}.paiRun .switcher button{font-size:.85rem}
+}
 </style>
 </head>
 <body>
 <header id="top"><div class="wrap nav">
 <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGcgc3Ryb2tlLXdpZHRoPSI0LjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSI+PHBhdGggc3Ryb2tlPSIjNzJlNmU1IiBkPSJNMyAxNUMxNSAxNSAxOSAyIDI1IDVTMzIgMTIgMzcgOSIvPjxwYXRoIHN0cm9rZT0iIzVlYjdmZiIgZD0iTTMgMjNDMTUgMjMgMTkgMTAgMjUgMTNTMzIgMjAgMzcgMTciLz48cGF0aCBzdHJva2U9IiM1NzgyZmYiIGQ9Ik0zIDMxQzE1IDMxIDE5IDE4IDI1IDIxUzMyIDI4IDM3IDI1Ii8+PC9nPjwvc3ZnPg==" alt="" width="36" height="36">Jiro Fujisawa</a>
-<nav><a href="#queue" id="navpai">PAI lab</a><a href="#work" id="navwork">Projects</a><a href="#about" id="navabout">About</a></nav>
+<nav><a href="#pai" id="navpai">PAI lab</a><a href="#work" id="navwork">Projects</a><a href="#about" id="navabout">About</a></nav>
 <div class="langs"><button lang="ja" id="ja">日本語</button><button lang="en" id="en">EN</button></div>
 <a class="social" href="https://www.linkedin.com/in/jiro-fujisawa-09b748232/" target="_blank" rel="noopener"><b aria-hidden="true">in</b>LinkedIn</a>
 </div></header>
@@ -185,12 +229,12 @@ html:lang(ja) #heroTitle{font-size:clamp(2rem,4.38vw,4.1rem)}
 <div class="pitch"><div class="eyebrow">AI/ML × Commercial Excellence</div>
 <h1 id="heroTitle">Where did 111<br>accounts go?</h1>
 <p id="intro"></p>
-<a class="cta" href="#work" id="crmLink"><span id="explore"></span></a><a id="buildLink" href="#queue"></a><a id="how" href="#about"></a></div>
+<a class="cta" href="#work" id="crmLink"><span id="explore"></span></a><a id="buildLink" href="#pai"></a><a id="how" href="#about"></a></div>
 <figure class="ledger"><div id="chartLabel"></div><div id="dots" aria-hidden="true"></div><figcaption id="legend"></figcaption><button type="button" id="reveal" aria-expanded="false" aria-controls="lateNote"></button><p id="lateNote" hidden></p></figure>
 </section>
 <section class="work" id="work"><div class="wrap">
 <div class="heading"><h2 id="worktitle">Interactive projects</h2><span class="note" id="note"></span></div>
-<div class="sourceNav"><span id="sourceHeading">Code on GitHub</span><a target="_blank" rel="noopener" href="https://github.com/Jiro227097/pymc-marketing-mix" id="modelSource">PyMC ↗</a><a target="_blank" rel="noopener" href="https://github.com/Jiro227097/branch-match-lab" id="matchSource">Branch matching ↗</a><a target="_blank" rel="noopener" href="https://github.com/Jiro227097/hybrid-rag-lab">Hybrid RAG ↗</a></div>
+<div class="sourceNav"><span id="sourceHeading">Code on GitHub</span><a target="_blank" rel="noopener" href="https://github.com/Jiro227097/Jiro227097/tree/main/benchmarks/pai">PAI ↗</a><a target="_blank" rel="noopener" href="https://github.com/Jiro227097/pymc-marketing-mix" id="modelSource">PyMC ↗</a><a target="_blank" rel="noopener" href="https://github.com/Jiro227097/branch-match-lab" id="matchSource">Branch matching ↗</a><a target="_blank" rel="noopener" href="https://github.com/Jiro227097/hybrid-rag-lab">Hybrid RAG ↗</a></div>
 <div class="layout">
 <div id="menu"></div>
 <article id="study" aria-labelledby="question" tabindex="-1">
@@ -380,7 +424,7 @@ function fieldDraw(){
  txt('question',mac?l('1.59秒で反応。最初の一文字はいつ？','It responded in 1.59 seconds. When could I start reading?'):l('SNSの予算を動画に回す？','Would you move money from social to video?'));
  el('controls').innerHTML=mac?choose('section',[l('待ち時間','Wait time'),l('本文0文字','Empty reply'),l('1時間の耐久試験','One-hour run')])+'<div id="threshold">'+range('wait',5,120,l('何秒まで待てる？','How long would you wait?'))+'</div>':
  range('video',15,65,l('週予算100のうち動画に使う額','Weekly video spend out of 100'))+choose('prior',[l('効果の事前分布 σ = 50','Effect prior σ = 50'),l('小さめに設定 σ = 25','Smaller prior σ = 25')]);
- el('evidence').innerHTML=mac?csvLink('mac.csv',l('計測メモの抜粋 CSV','Selected observations CSV')):
+ el('evidence').innerHTML=mac?'<a href="#pai">'+l('4モデルの実機検証','Explore the four-model trials')+'</a>'+csvLink('mac.csv',l('計測メモの抜粋 CSV','Selected observations CSV')):
  mixLinks()+csvLink('allocation.csv',l('予算配分51通り CSV','51 allocations CSV'))+csvLink('weeks.csv',l('週別データと推定値 CSV','Weekly data and estimates CSV'))+csvLink('mix.json',l('推定結果 JSON','Model results JSON'))+mixBacktest();
  const details=mac?l([
  '自宅のMacBook Pro（M5 Max、128GB）でPAIを開発しています。DwarfStar / ds4でDeepSeek V4 Flash Q2とQwen4-35B-A3Bを一つずつロードしました。このページは当時の開発メモからの転記です。現在の稼働状況や最新ビルドの成績は表示していません。',
@@ -594,7 +638,7 @@ function queueDraw(){
  txt('kind',l('PAI · 架空の注文で検証','PAI · Synthetic orders'));
  txt('question',l('合計は12個。今日、どっちの会社に送る？','12 units. One shipment today. Who goes first?'));
  el('controls').innerHTML='<p class="rule">'+l('今日は1社だけ出荷できます。受付順で、数量は後から確定・訂正できます。','Ship in the order requests arrived. Customers can confirm or revise quantities later.')+'</p><ol class="slips">'+orders.map(([k,q],i)=>'<li><small>'+l(['受付','受付','確定','訂正'][i],['Request','Request','Confirmed','Revised'][i])+'</small><b>'+k+l('社','')+'</b><span>'+(q===null?l('数量未定','Pending'):q+l('個',' units'))+'</span></li>').join('')+'</ol><div class="choices decision">'+[l('A社に5個','5 units to A'),l('B社に7個','7 units to B')].map((label,i)=>'<button data-set="ship" data-n="'+i+'" aria-pressed="'+(i===state.ship)+'">'+label+'</button>').join('')+'</div>';
- el('evidence').innerHTML='<a href="https://github.com/Jiro227097/Jiro227097/blob/main/pai_order_check.py">'+l('GitHubでPythonを読む','Read the Python on GitHub')+'</a><a href="#mac">'+l('PAIのMac実測を見る','See the Mac measurements')+'</a>';
+ el('evidence').innerHTML='<a href="https://github.com/Jiro227097/Jiro227097/blob/main/pai_order_check.py">'+l('GitHubでPythonを読む','Read the Python on GitHub')+'</a><a href="#pai">'+l('実際に止まった修正案を見る','See the patch PAI stopped')+'</a>';
  el('copy').innerHTML='<p>'+l('この例では、IDの最初の受付で順番を確保します。数量は最後の有効な値を使い、一度も確定しなかった会社は出荷対象から外します。','The first appearance reserves a place. We keep the last known quantity and omit customers whose quantity was never confirmed.')+'</p><p>'+l('確認したのは、会社2社 × 数量4通り（未定、3、5、7）の0〜4行。各社の初出位置を調べ、末尾から数量を探す別の実装と全件照合します。ここで実行するのはブラウザー内のJavaScriptです。GitHubで同じ実験をPythonで試せます。','Each row has two customer choices and four quantities (pending, 3, 5, 7). We check all sequences of zero to four rows against a reference that finds the first position and scans backward for quantity. This page runs JavaScript locally. The Python version is on GitHub.')+'</p><p>'+l('個人開発中のPAIで、コード変更をどんな条件で受け入れるかを考えるためにAIと作った説明用の例です。Macの実モデル試験とは別に集計しています。この範囲の全件一致だけでは、長い履歴や取消処理の正しさは分かりません。','I built this example with AI to explain how I think about accepting code changes in PAI, my local assistant. It runs no model. Agreement here tells us little about longer histories or cancellations.')+'</p>';
  queueOut();
 }
@@ -799,6 +843,121 @@ function labOut(){
 
 </script>
 
+<script type="application/json" id="pai-data">{"patch":{"public":[11,11],"separate":[5,6],"review_ready":false,"original_unchanged":true},"runs":[{"route":"PAI","cli":"Codex","model":"Qwen4","attempt":1,"status":"hold","edits":1,"elapsed_ms":95003},{"route":"PAI","cli":"Codex","model":"Qwen4","attempt":2,"status":"pass","edits":1,"elapsed_ms":96615},{"route":"PAI","cli":"Codex","model":"DeepSeek","attempt":1,"status":"pass","edits":1,"elapsed_ms":138815},{"route":"PAI","cli":"Codex","model":"Mistral","attempt":1,"status":"pass","edits":1,"elapsed_ms":132448},{"route":"PAI","cli":"Codex","model":"GLM","attempt":1,"status":"pass","edits":1,"elapsed_ms":114052},{"route":"PAI","cli":"Claude","model":"Qwen4","attempt":1,"status":"pass","edits":1,"elapsed_ms":107358},{"route":"PAI","cli":"Claude","model":"DeepSeek","attempt":1,"status":"pass","edits":1,"elapsed_ms":130285},{"route":"PAI","cli":"Claude","model":"Mistral","attempt":1,"status":"pass","edits":1,"elapsed_ms":112782},{"route":"PAI","cli":"Claude","model":"GLM","attempt":1,"status":"pass","edits":1,"elapsed_ms":112606},{"route":"MCP","cli":"Codex","model":"Qwen4","attempt":1,"status":"pass","edits":1,"elapsed_ms":103990},{"route":"MCP","cli":"Codex","model":"DeepSeek","attempt":1,"status":"pass","edits":1,"elapsed_ms":130310},{"route":"MCP","cli":"Codex","model":"Mistral","attempt":1,"status":"pass","edits":1,"elapsed_ms":114809},{"route":"MCP","cli":"Codex","model":"GLM","attempt":1,"status":"args","edits":0,"elapsed_ms":79865},{"route":"MCP","cli":"Codex","model":"GLM","attempt":2,"status":"args","edits":0,"elapsed_ms":63900},{"route":"MCP","cli":"Claude","model":"Qwen4","attempt":1,"status":"pass","edits":1,"elapsed_ms":108468},{"route":"MCP","cli":"Claude","model":"DeepSeek","attempt":1,"status":"pass","edits":1,"elapsed_ms":135452},{"route":"MCP","cli":"Claude","model":"Mistral","attempt":1,"status":"pass","edits":1,"elapsed_ms":114584},{"route":"MCP","cli":"Claude","model":"GLM","attempt":1,"status":"args","edits":0,"elapsed_ms":74335},{"route":"MCP","cli":"Claude","model":"GLM","attempt":2,"status":"args","edits":0,"elapsed_ms":63033}],"switches":[20.624383,10.56733,14.21565,8.69029,21.881204,8.803133],"body":[{"model":"Qwen4","n":340,"within30":285,"missing":24,"p50":2.3691,"p95":41.4749},{"model":"DeepSeek","n":340,"within30":267,"missing":33,"p50":4.4641,"p95":102.6644}]}</script>
+<script>
+// The snapshot is also produced by benchmarks/pai/verify.py --json.
+const paiData=JSON.parse(document.getElementById('pai-data').textContent);
+const paiLab='https://github.com/Jiro227097/Jiro227097/tree/main/benchmarks/pai';
+const paiDownload=URL.createObjectURL(new Blob([JSON.stringify(paiData,null,2)],{type:'application/json'}));
+const paiModels=['Qwen4','DeepSeek','Mistral','GLM'];
+const paiFull=['Qwen4-35B-A3B','DeepSeek V4 Flash','Mistral 5 Nano Preview','GLM-5.3-Flash'];
+const paiClients=['Codex','Claude'];
+function paiDraw(){
+ txt('kind',l('PAI · Macでの開発記録','PAI · Local trials on Mac'));
+ el('controls').innerHTML=choose('paiView',l(['修正の採否','4モデルの連携','30秒の内訳','モデル切替'],['Patch review','Four models','30-second check','Switching']));
+ el('out').innerHTML='<div class="paiRun" id="paiRun"></div>';
+ paiOut();
+}
+function paiOut(){
+ const v=state.paiView;
+ txt('question',l(['11件すべて合格。レビューに回す？','同じモデルでも、呼び出し方で変わる？','30秒で本文が届いたのは何件？','次のモデルが使えるまで何秒？'],
+  ['All 11 tests passed. Ready for review?','What changed when I switched the tool path?','How often did text arrive within 30 seconds?','How long until the next model was ready?'])[v]);
+ const host=el('paiRun');
+ host.innerHTML=[paiCase,paiRoutes,paiBody,paiSwitch][v]();
+ host.onclick=e=>{
+  const pick=e.target.closest('button[data-pai]');
+  if(!pick)return;
+  const {pai,value}=pick.dataset;
+  state[pai]=Number(value);
+  paiOut();
+  const target=pai==='paiReveal'?host.querySelector('.decisionLine'):host.querySelector('button[data-pai="'+pai+'"][data-value="'+value+'"]');
+  target.focus({preventScroll:true});
+ };
+ const detail=l([
+  'このデモはMacの試験記録を要約したものです。対象はQwen4-35B-A3BとCodex CLIによるPython修正案1件。内部の提案は記録に残ります。1件の検出だけでは、誤った案の見逃し率も正しい案の拒否率も推定できません。',
+  'Macで1モデルずつ実行。4モデル × 2種類のCLI × 2経路で初回16試行、追加3試行。課題は合成返品データの集計1種類です。時刻は各試行全体の所要時間で、レビュー到達までの時間とは異なります。本人による承認・保存は対象外です。旧2モデルではHIGHの実効値を確認できず、モデルの性能順位は付けていません。',
+  '以前の2モデルの応答を再集計しました。送信から空白以外の本文を受信するまでを計測。各340件には本文なしも含みます。p50とp95は本文を受信した分だけで計算した記録値です。本文の正しさや画面で読めた時刻はここから分かりません。',
+  '短い符号を引き継ぐ7ターンの会話。初回起動を除き、切替要求から次モデルの準備完了までの6回を記録。p50は昇順で3番目の実測値です。生成と画面描画は含みません。長い会話の理解力は未評価です。'
+ ],[
+  'One synthetic Python task on my Mac with Qwen4-35B-A3B and Codex CLI. PAI kept the internal proposal record. One caught error cannot estimate how often a bad patch slips through or a good one gets blocked.',
+  'One local model at a time, one synthetic returns task, four models, two CLI clients and two tool paths. There were 16 first attempts and three separate follow-ups. Times cover the whole trial. Owner approval and saving were out of scope. I could not verify the effective HIGH setting on both earlier models, so I would not rank model quality here.',
+  'I counted the first non-whitespace body text received after sending each request. The 340 requests per model include empty replies. The reported p50 and p95 cover only replies with text. Arrival says nothing about correctness or when the UI displayed that text.',
+  'Seven turns carrying a short code across models. I timed each switch request until the next model was ready, excluding initial startup, generation and rendering. Nearest-rank p50 is the third shortest of six switches. I did not test long-context comprehension here.'
+ ])[v];
+ el('copy').innerHTML='<p>'+detail+'</p><p>'+l('公開データは匿名の抜粋です。Pythonで集計を検算できます。Mac上の推論や非公開テストは再実行しません。','The redacted snapshot supports an offline recount. The script does not rerun inference or the private tests.')+'</p>';
+ el('evidence').innerHTML='<div class="replicate"><a href="'+paiLab+'">'+l('GitHubで検算する','Recount on GitHub')+'</a><a href="'+paiDownload+'" download="pai-observations.json">'+l('実測の抜粋 JSON','Download the snapshot · JSON')+'</a></div>'+
+  '<a href="#queue">'+l('同じ落とし穴を架空の注文で試す','Try the shipping example')+'</a><a href="#mac">'+l('画面で読めた時刻を見る','See the on-screen timings')+'</a>';
+}
+function paiButton(field,value,str,cls='',aria=''){
+ return '<button class="'+cls+'" data-pai="'+field+'" data-value="'+value+'" aria-pressed="'+(state[field]===value)+'"'+(aria?' aria-label="'+aria+'"':'')+'>'+str+'</button>';
+}
+function paiCase(){
+ const {patch:p}=paiData,open=state.paiReveal;
+ function tally(label,[n,total],visible){
+  const marks=Array.from({length:total},(_,i)=>'<i class="'+(!visible?'off':i<n?'':'bad')+'"></i>').join('');
+  return '<div><span class="label">'+label+'</span><b class="num '+(visible?flag(n===total):'')+'">'+(visible?n:'?')+' / '+total+'</b><div class="marks" aria-hidden="true">'+marks+'</div></div>';
+ }
+ const story=l('同じIDが何度出ても、最初に現れた順に並べる。最初の行で値が抜けていても、順番は変えない。Macで動かしたQwen4に、この処理をPythonで直してもらいました。','I asked Qwen4 on my Mac to fix a Python function. IDs had to stay in the order they first appeared, even when the first row had a missing value.');
+ const score=tally(l('公開テスト','Public tests'),p.public,true)+tally(l('別管理テスト','Separate checks'),p.separate,open);
+ const verdict=!p.review_ready && p.original_unchanged;
+ const more=open?'<div class="decisionLine" tabindex="-1"><h4 class="warn">'+(verdict?l('レビューに回さず、原本を維持','Withheld from review. Originals unchanged.'):l('判定は要確認','Check the decision'))+'</h4><p>'+l('欠損行を先に除いたため、2つのIDの順番が逆転しました。別に用意したテストで検出し、PAIはこの案を保存候補にしませんでした。','The patch removed rows with missing values before recording the first occurrence. Two IDs traded places. A separate check caught it, and PAI kept the proposal out of the review queue.')+'</p></div>':
+  '<div class="decisionLine"><p>'+l('公開テストは全件合格。私は、保存候補にする前にもう一組のテストを通すことにしました。','The patch passed every public test. I required a second set of checks before a change could reach a reviewer.')+'</p></div>';
+ return '<p>'+story+'</p><div class="box"><div class="duo">'+score+'</div>'+more+
+  '<button class="reveal" data-pai="paiReveal" data-value="'+(open?0:1)+'">'+(open?l('公開テストだけに戻す','Show public tests only'):l('残り6件の結果を見る','Reveal the other six checks'))+'</button></div>'+
+  '<p class="meta">'+l('Codex CLI × Qwen4 · 合成課題1件の実行記録。出荷順のデモは、この問題を説明する別の例です。','Codex CLI × Qwen4 · One recorded run on a synthetic task. The shipping demo is a separate illustration.')+'</p>';
+}
+function paiRoutes(){
+ const direct=state.paiRoute;
+ const trials=paiData.runs.filter(t=>t.route===(direct?'MCP':'PAI'));
+ const first=trials.filter(t=>t.attempt===1);
+ const ok=first.filter(t=>t.status==='pass').length;
+ const ever=new Set(trials.filter(t=>t.status==='pass').map(t=>t.cli+'-'+t.model)).size;
+ const flip='<div class="switcher">'+paiButton('paiRoute',0,l('PAIが仲介','PAI mediated'))+paiButton('paiRoute',1,l('MCPで直接呼出','Direct MCP'))+'</div>';
+ const find=(m,c)=>trials.filter(t=>t.model===m&&t.cli===c).sort((a,b)=>a.attempt-b.attempt);
+ function status(t){
+  if(t.status==='pass')return l('通過','Pass');
+  if(t.status==='hold')return l('保留','Hold');
+  return l('拒否','Rejected');
+ }
+ const titles='<span class="label">'+l('初回','First run')+'</span><span class="label">Codex CLI</span><span class="label">Claude Code</span>';
+ const grid=paiModels.map((m,i)=>'<span>'+m+'</span>'+paiClients.map((c,j)=>{
+  const a=find(m,c)[0];
+  return paiButton('paiSelect',2*i+j,status(a),'trial'+(a.status==='pass'?'':' issue'),m+' · '+c+' · '+status(a));
+ }).join('')).join('');
+ const cell=state.paiSelect;
+ const m=Math.floor(cell/2),c=cell%2;
+ const rows=find(paiModels[m],paiClients[c]);
+ const info=rows.map(t=>row(t.attempt===1?l('初回','First run'):l('追加試行','Separate run'),status(t)+' · '+(t.elapsed_ms/1000).toFixed(3)+' s',flag(t.status==='pass'))).join('');
+ const explanation=rows[0].status==='args'?
+  l('ツール一覧は取得できましたが、引数の検査で編集前に停止。別ビルドでも同じ結果でした。どの引数が原因かは未確定です。','The client listed the tools. Argument validation stopped the call before any edit, even on a follow-up build. The offending field is unknown.'):
+  rows[0].status==='hold'?
+  l('別管理テストを通過し、レビュー画面まで到達。経路全体の確認が取れず保留しました。次の成功は別の試行です。','The patch passed the separate checks and reached review. I could not verify the full path on that run. The pass came in a different session.'):
+  l('この組合せは初回にレビューまでの動作を確認できました。本人による承認と保存は試験の対象外です。','The first run verified the path through review. Owner approval and saving were outside this trial.');
+ return '<p>'+l('同じ返品集計を、4モデルと2種類のCLIで試しました。経路を切り替え、各マスを選んで試行記録を確認できます。','I ran one returns task with four local models and two clients. Switch the path, then choose a cell to inspect the run.')+'</p><div class="box">'+flip+
+  '<div class="duo"><div><span class="label">'+l('初回に通過','Verified on first run')+'</span><b class="num">'+ok+' / '+first.length+'</b></div><div><span class="label">'+l('追加試行を含む','Including follow-ups')+'</span><b class="num greenText">'+ever+' / '+first.length+'</b></div></div>'+
+  '<div class="decisionLine grid">'+titles+grid+'</div><div class="decisionLine"><h4>'+paiFull[m]+' · '+(c?'Claude Code':'Codex CLI')+'</h4>'+info+'<p class="mini">'+explanation+'</p></div></div>'+
+  '<p>'+ (direct?l('GLMは両方のCLIで編集前に停止。この課題でGLMを使うなら、私はPAIの仲介経路を選びます。','Both GLM clients stopped before editing. For this task I would use the mediated path with GLM.'):l('仲介経路では8通りすべてが少なくとも一度は通過しました。MCPで直接呼び出すと、GLMの2通りで結果が変わります。','All eight configurations eventually passed here. Try direct MCP and look at the two GLM results.'))+'</p>'+
+  '<p class="meta">'+l('分母は構成の数。課題は1種類です。秒数は試行全体の所要時間です。','Each cell is one configuration on the same task. Times cover the full trial.')+'</p>';
+}
+function paiBody(){
+ const cards=paiData.body.map(r=>{
+  const measured=r.n-r.missing,later=measured-r.within30;
+  const bar=[r.within30,later,r.missing].map(x=>'<i style="width:'+100*x/r.n+'%"></i>').join('');
+  return '<div class="unit">'+row(r.model,r.within30+' / '+r.n+' · '+(100*r.within30/r.n).toFixed(1)+'%')+
+   '<div class="segments" aria-hidden="true">'+bar+'</div><div class="key"><span class="greenText">'+l('30秒以内 ','≤30 s · ')+r.within30+'</span><span>'+l('30秒超 ','Later · ')+later+'</span><span class="warn">'+l('本文なし ','No body · ')+r.missing+'</span></div>'+
+   '<p class="mini">'+l('本文受信 ','Text received · ')+measured+l('件','')+' · p50 '+r.p50.toFixed(3)+' s · p95 '+r.p95.toFixed(3)+' s</p></div>';
+ }).join('');
+ return '<p>'+l('以前の2モデルの記録です。何も読めずに終わった回も、待った人にとっては1回。分母に残しました。','In this earlier two-model study, a request that ended without text still cost me a wait. I kept it in the denominator.')+'</p><div class="box">'+cards+'</div><p>'+l('本文が届いた試行だけでp50を見ると、Qwen4は約2.4秒です。その数字には、最後まで本文が届かなかった24回が出てきません。','The median for Qwen4 is about 2.4 seconds among replies with text. That number leaves out the 24 requests where no text arrived.')+'</p><p class="meta">'+l('計測点は空白以外の本文を受信した時点。画面表示と正答は別に確認する必要があります。','This measures first non-whitespace text received. Display time and correctness need separate checks.')+'</p>';
+}
+function paiSwitch(){
+ const s=paiData.switches, ordered=[...s].sort((a,b)=>a-b);
+ const med=ordered[Math.ceil(ordered.length/2)-1],peak=ordered[ordered.length-1];
+ const seq=[0,1,2,3,2,1,0];
+ const bars=s.map((seconds,i)=>'<div class="hop"><span>'+paiModels[seq[i]]+' → '+paiModels[seq[i+1]]+'</span><i aria-hidden="true"><span class="'+(seconds===med?'median':'')+'" style="width:'+100*seconds/peak+'%"></span></i><b>'+seconds.toFixed(3)+' s</b></div>').join('');
+ return '<p>'+l('短い符号を覚えてもらい、1回の会話で4モデルを順に切り替えました。符号は7ターンすべてで一致しました。','I passed a short code through a seven-turn conversation, switching among four models. The code matched on all seven turns.')+'</p><div class="box"><div class="duo"><div><span class="label">p50 · n = 6</span><b class="num greenText">'+med.toFixed(3)+' s</b></div><div><span class="label">'+l('最長','Maximum')+'</span><b class="num">'+peak.toFixed(3)+' s</b></div></div><div class="decisionLine">'+bars+'</div></div><p>'+l('切替を頼んでから、次のモデルが使える状態になるまでを測りました。ここから回答の生成と表示が始まります。','The clock stopped when the next model was ready. Generating and displaying its reply took additional time.')+'</p><p class="meta">'+l('初回起動は除外。p50は所要時間を短い順に並べた3番目。切替ごとの観測は各1回です。','Initial startup excluded. Nearest-rank p50 is the third shortest time. Each transition was observed once.')+'</p>';
+}
+</script>
+
 <script>
 // app.js
 "use strict";
@@ -811,7 +970,7 @@ names.push('PAI on Mac','Marketing Mix Modeling');
 keys.push('mac','mmm');
 tags.push('Local LLM · Latency · Reliability','PyMC · Budget allocation');
 icons.push('M2 13h5l3-9 4 16 3-7h5','M3 4v16h18M5 16Q10 5 21 5M5 19Q10 10 21 10');
-names.push('PAI · Patch review');
+names.push('PAI · Shipping queue');
 keys.push('queue');
 tags.push('Python · Acceptance testing');
 icons.push('M9 6L3 12l6 6M15 6l6 6-6 6M14 3l-4 18');
@@ -819,10 +978,14 @@ names.push('Branch Matching','Hybrid RAG');
 keys.push('match','rag');
 tags.push('Entity resolution · Review cost','Retrieval · Evidence coverage');
 icons.push('M4 4h6v6H4zM14 14h6v6h-6zM10 7h6v4m-2 6H7v-4','M3 3h13v7M3 3v17h7M6 7h6M6 11h4M20 15a5 5 0 1 1-10 0 5 5 0 1 1 10 0m-1 4 3 3');
+names.push('PAI · Local trials');
+keys.push('pai');
+tags.push('4 models · CLI · MCP');
+icons.push('M4 5h16v14H4zM8 9l3 3-3 3m5 0h4');
 let ja=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('ja');
 const l=(a,b)=>ja?a:b;
 const txt=(id,v)=>el(id).textContent=v;
-const defaultState=()=>({restrict:0,hour:11,scene:0,volume:80,bug:1,attempts:3,key:1,fault:1,wait:60,section:0,video:50,prior:0,ship:-1,batch:1,penalty:25,promptCase:0,cutoff:15});
+const defaultState=()=>({restrict:0,hour:11,scene:0,volume:80,bug:1,attempts:3,key:1,fault:1,wait:60,section:0,video:50,prior:0,ship:-1,batch:1,penalty:25,promptCase:0,cutoff:15,paiView:0,paiReveal:0,paiRoute:0,paiSelect:0});
 let showLate=false;
 const lateKeys=new Set(lateVisits.map(r=>r[0]));
 function renderDots(){
@@ -836,7 +999,7 @@ function renderDots(){
  txt('lateNote',l('6件は訪問済みでした。記録が届いたのは締め切りの1〜6日後。残り105件についても、この期間の記録がないとしか言えません。','Six had already been visited. Their records arrived one to six days after the cutoff. For the other 105, all we know is that this window has no recorded visit.'));
 }
 el('reveal').onclick=()=>{showLate=!showLate;renderDots()};
-let state=defaultState(),idx=keys.includes(location.hash.slice(1))?keys.indexOf(location.hash.slice(1)):7;
+let state=defaultState(),idx=keys.includes(location.hash.slice(1))?keys.indexOf(location.hash.slice(1)):10;
 function shell(){
  document.documentElement.lang=l('ja','en');
  for(const k of ['ja','en']) el(k).setAttribute('aria-pressed',document.documentElement.lang===k);
@@ -844,11 +1007,13 @@ function shell(){
  el('heroTitle').innerHTML=l('記録なしの111件。<br>本当に未訪問？','111 accounts.<br>No visits?');
  txt('intro',l('営業会議でカバー率100%と聞いたら、私はまず分母を見ます。この例では、訪問記録に載っているのは332件。顧客台帳には443件あります。','When I hear “100% coverage” in a sales meeting, I want to see the denominator. In this example, the visit log contains 332 accounts. The roster contains 443.'));
  txt('explore',l('訪問計画を試す','Try the visit planner'));
- txt('buildLink',l('PAIのコードを検証する','Test a PAI patch'));
+ txt('buildLink',l('PAIの実機検証を見る','Explore the PAI trials'));
  txt('navpai',l('PAIの検証','PAI lab'));
  txt('how',l('AIとどう作ったか','How I worked with AI'));
  txt('chartLabel',l('合成顧客台帳  ·  443件','Synthetic account roster  ·  443 accounts'));
  renderDots();
+ names[7]=l('PAI · 出荷順のデモ','PAI · Shipping queue');
+ names[10]=l('PAI · 実モデル検証','PAI · Local trials');
  names[8]=l('営業所の名寄せ','Branch Matching');names[9]=l('契約検索 · Hybrid RAG','Hybrid RAG');
  txt('worktitle',l('開発と検証の記録','Projects and field notes'));
  txt('note',l('Mac実測記録と合成データ · AIと共同開発','Mac observations and synthetic data · Built with AI'));
@@ -860,7 +1025,7 @@ function shell(){
  txt('github',l('GitHub プロフィール','GitHub profile'));txt('sourceHeading',l('GitHubで再現','Code on GitHub'));txt('matchSource',l('営業所の名寄せ ↗','Branch matching ↗'));txt('back',l('ページ上部へ','Back to top'));
  el('menu').innerHTML=names.map((n,i)=>'<button class="project" aria-controls="study" data-project="'+i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+icons[i]+'"/></svg><span><strong>'+n+'</strong><small>'+tags[i]+'</small></span></button>').join('');
  const items=Array.from(el("menu").children);
- const sets=[['AI Systems',[7,9,5,3,4]],['Commercial Analytics',[0,1,6]],['Data Engineering',[8,2]]];
+ const sets=[['AI Systems',[10,7,9,5,3,4]],['Commercial Analytics',[0,1,6]],['Data Engineering',[8,2]]];
  el('menu').replaceChildren();
  for(const [name,ids] of sets){
   const group=document.createElement('div');
@@ -880,6 +1045,7 @@ const flag=b=>b?'greenText':'warn';
 const show=(viz,desc,meta)=>el('out').innerHTML='<div class="viz">'+viz+'</div><p>'+desc+'</p><p class="meta">'+meta+'</p>';
 function draw(){
  document.querySelectorAll('.project').forEach((b,i)=>b.setAttribute('aria-pressed',Number(b.dataset.project)===idx));
+ if(idx===10)return paiDraw();
  if(idx>=8)return labDraw();
  if(idx===7)return queueDraw();
  if(idx>=5)return fieldDraw();
@@ -929,6 +1095,7 @@ function draw(){
  result();
 }
 function result(){
+ if(idx===10)return paiOut();
  if(idx>=8)return labOut();
  if(idx===7)return queueOut();
  if(idx===5)return macOut();
@@ -963,10 +1130,10 @@ function result(){
 el('menu').onclick=e=>{const b=e.target.closest('[data-project]');if(!b)return;idx=+b.dataset.project;el('methods').open=false;draw();history.replaceState(null,'','#'+keys[idx]);if(window.innerWidth<=820)el('study').scrollIntoView()};
 el('controls').oninput=e=>{if(e.target.type==='range'){state[e.target.id]=Number(e.target.value);result()}};
 el('controls').onclick=e=>{const b=e.target.closest('[data-set]');if(!b)return;state[b.dataset.set]=+b.dataset.n;el('controls').querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed',x===b));result()};
-el('reset').onclick=()=>{let d=defaultState();for(const f of [['hour','restrict'],['scene'],['volume','bug'],['attempts','key'],['fault'],['wait','section'],['video','prior'],['ship'],['batch','penalty'],['promptCase','cutoff']][idx])state[f]=d[f];draw()};
+el('reset').onclick=()=>{let d=defaultState();for(const f of [['hour','restrict'],['scene'],['volume','bug'],['attempts','key'],['fault'],['wait','section'],['video','prior'],['ship'],['batch','penalty'],['promptCase','cutoff'],['paiView','paiReveal','paiRoute','paiSelect']][idx])state[f]=d[f];draw()};
 for(const k of ['en','ja'])el(k).onclick=()=>{ja=k==='ja';const url=new URL(location.href);url.searchParams.set('lang',k);history.replaceState(null,'',url);shell()};
 el('crmLink').onclick=e=>{e.preventDefault();idx=0;el('methods').open=false;draw();history.replaceState(null,'','#crm');scrollStudy()};
-for(const id of ['navpai','buildLink'])el(id).onclick=e=>{e.preventDefault();idx=7;el('methods').open=false;draw();history.replaceState(null,'','#queue');scrollStudy()};
+for(const id of ['navpai','buildLink'])el(id).onclick=e=>{e.preventDefault();idx=10;el('methods').open=false;draw();history.replaceState(null,'','#pai');scrollStudy()};
 const scrollStudy=()=>el(window.innerWidth<=820?'study':'work').scrollIntoView({behavior:'instant'});
 shell();
 if(keys.includes(location.hash.slice(1))||['/pai','/pai.html','/pai/'].includes(location.pathname))scrollStudy();
