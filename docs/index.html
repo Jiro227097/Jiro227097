@@ -172,6 +172,20 @@ html:lang(ja) #heroTitle{font-size:clamp(2rem,4.38vw,4.1rem)}
 @media(max-width:540px){.sourceNav{font-size:.88rem;gap:8px 15px}.sourceNav span{width:100%}}
 
 /* Local model trials */
+.paiRun .timeMap .hold{margin-left:auto;color:#ffca90;font-size:.91rem}
+.paiRun .timeMap .greenText{min-width:4.1em;text-align:right}
+.paiRun .timeMap .mini{margin:16px 0 0}
+.paiRun .caseStrip{border-block:1px solid #32445f;padding:15px 0;margin:17px 0;font-size:.96rem}
+.paiRun .caseStrip>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;color:var(--dim);font-size:.88rem}
+.paiRun .caseStrip b{display:block;color:var(--ink);font:600 clamp(.87rem,2.1vw,1.14rem)/1.6 var(--mono)}
+.paiRun .caseStrip span:last-child b{color:var(--aqua)}
+.paiRun #studyCut{margin:4px 0 9px}
+@media(max-width:480px){
+ .paiRun .timeMap .labels{font-size:.9rem;gap:4px;flex-wrap:wrap}
+ .paiRun .timeMap .hold,.paiRun .caseStrip>div{font-size:.8rem}
+ .paiRun .timeMap .greenText{font-size:.96rem}
+ .paiRun .caseStrip b{font-size:clamp(.7rem,3.2vw,.87rem)}
+}
 .paiRun .studyIntro{margin:4px 0 16px}
 .paiRun .measure+.measure{margin-top:18px}
 .paiRun .marks i.secondary{background:#8dbbfa}
@@ -850,6 +864,7 @@ function labOut(){
 
 </script>
 
+<script type="application/json" id="pai-deadlines">{"models":["Mistral","DeepSeek","Qwen4"],"trials":[[0,1,65.258405,75.722347,105.815154,"ready"],[0,2,54.044933,66.738799,96.371447,"ready"],[0,3,62.827957,null,null,"suite"],[0,4,71.359241,82.862936,112.437189,"ready"],[0,5,65.388832,75.890111,106.528108,"ready"],[0,6,115.246155,126.978521,156.560892,"ready"],[0,7,66.384956,77.283553,106.887544,"ready"],[0,8,76.38537,87.849014,117.43585,"ready"],[0,9,60.910432,72.555311,102.599939,"ready"],[0,10,84.905089,97.442678,127.03818,"ready"],[0,11,60.461461,71.926244,101.996438,"ready"],[0,12,69.631979,80.38586,110.460414,"ready"],[0,13,63.140459,74.83804,104.941213,"ready"],[0,14,73.93729,85.486598,116.071618,"ready"],[0,15,67.520997,77.879006,107.971649,"ready"],[0,16,76.60697,88.377591,117.978392,"ready"],[0,17,60.614273,71.99267,102.062068,"ready"],[0,18,89.051075,100.654295,130.712128,"ready"],[0,19,65.610631,76.355737,105.903991,"ready"],[0,20,58.080331,69.452972,100.1706,"ready"],[1,1,78.35337,89.883919,120.435263,"ready"],[1,2,81.178155,92.787074,122.382644,"ready"],[1,3,82.065645,92.824036,123.410942,"ready"],[1,4,178.895715,190.574457,220.160548,"ready"],[1,5,63.822153,75.409709,104.982244,"ready"],[1,6,124.56332,136.19146,166.2636,"ready"],[1,7,82.664115,94.39803,123.475359,"ready"],[1,8,87.181991,98.824214,129.880087,"ready"],[1,9,80.725325,92.354066,122.426776,"ready"],[1,10,104.216719,116.118917,146.721035,"ready"],[1,11,73.186285,84.709383,114.295337,"ready"],[1,12,65.867059,77.466454,107.055169,"ready"],[1,13,124.847549,136.451035,167.034801,"ready"],[1,14,87.473211,99.237684,130.314819,"ready"],[1,15,69.914345,81.350643,111.422176,"ready"],[1,16,187.313011,198.773864,229.368711,"ready"],[1,17,88.444648,99.493437,129.595494,"ready"],[1,18,83.28667,93.879842,123.957331,"ready"],[1,19,80.670001,92.158598,121.714813,"ready"],[1,20,73.944975,85.550667,115.128358,"ready"],[2,1,83.872533,94.430089,124.536334,"ready"],[2,2,61.830816,73.245393,102.338119,"ready"],[2,3,69.633056,null,null,"suite"],[2,4,103.235304,113.859469,143.959013,"ready"],[2,5,52.725254,64.86294,94.945224,"ready"],[2,6,65.069535,76.659644,106.231039,"ready"],[2,7,56.918878,null,null,"evidence"],[2,8,96.421701,108.227037,138.322346,"ready"],[2,9,63.280998,null,null,"suite"],[2,10,62.806241,74.249672,103.821524,"ready"],[2,11,54.27387,65.536697,95.076904,"ready"],[2,12,60.560874,null,null,"suite"],[2,13,82.796458,93.420591,123.540963,"ready"],[2,14,61.250487,71.829831,101.910128,"ready"],[2,15,54.83007,null,null,"format"],[2,16,63.540506,75.103357,104.692544,"ready"],[2,17,53.898855,65.995492,95.558932,"ready"],[2,18,63.294262,74.750275,104.345322,"ready"],[2,19,62.790381,null,null,"format"],[2,20,52.2649,65.347161,94.890557,"ready"]]}</script>
 <script type="application/json" id="study-tables">{"answers":"model,domain,responses,content_n,content_ok,format_n,format_ok,both_ok,code_n,code_ok,empty,text_by_30s\nQwen4,code,30,0,0,30,29,0,30,30,0,28\nQwen4,aime,30,30,21,30,8,8,0,0,7,13\nQwen4,mmlu,100,100,83,100,81,71,0,0,3,88\nQwen4,gpqa,50,50,35,50,21,21,0,0,12,31\nQwen4,ifeval,50,0,0,50,44,0,0,0,2,45\nQwen4,numeric,50,49,49,49,44,44,0,0,0,50\nQwen4,japanese,30,30,29,30,25,24,0,0,0,30\nDeepSeek,code,30,0,0,30,13,0,30,30,0,26\nDeepSeek,aime,30,30,17,30,20,17,0,0,10,6\nDeepSeek,mmlu,100,100,78,100,93,78,0,0,7,85\nDeepSeek,gpqa,50,50,33,50,36,33,0,0,14,22\nDeepSeek,ifeval,50,0,0,50,49,0,0,0,1,49\nDeepSeek,numeric,50,49,49,49,49,49,0,0,0,50\nDeepSeek,japanese,30,30,29,30,26,26,0,0,1,29\nMistral,code,30,0,0,30,30,0,30,30,0,28\nMistral,aime,30,30,23,30,23,23,0,0,7,11\nMistral,mmlu,100,100,83,100,100,83,0,0,0,89\nMistral,gpqa,50,50,38,50,39,38,0,0,11,30\nMistral,ifeval,50,0,0,50,50,0,0,0,0,42\nMistral,numeric,50,49,49,49,49,49,0,0,0,50\nMistral,japanese,30,30,30,30,30,30,0,0,0,30\n","repairs":"model,category,tasks,fixed_ok,unjudged,ready_60s,ready_120s,ready_180s,ready_300s,ready_600s,added_test_block,format_block,quota_evidence_block,unchanged\nQwen4,missing,4,3,1,0,2,3,3,3,0,0,1,4\nQwen4,keys,4,4,0,0,3,3,3,3,1,0,0,4\nQwen4,period,4,4,0,0,2,3,3,3,1,0,0,4\nQwen4,scale,4,3,1,0,2,3,3,3,0,1,0,4\nQwen4,filters,4,3,1,0,1,2,2,2,1,1,0,4\nDeepSeek,missing,4,4,0,0,0,4,4,4,0,0,0,4\nDeepSeek,keys,4,4,0,0,3,4,4,4,0,0,0,4\nDeepSeek,period,4,4,0,0,0,4,4,4,0,0,0,4\nDeepSeek,scale,4,4,0,0,1,2,4,4,0,0,0,4\nDeepSeek,filters,4,4,0,0,1,4,4,4,0,0,0,4\nMistral,missing,4,4,0,0,3,4,4,4,0,0,0,4\nMistral,keys,4,4,0,0,3,4,4,4,0,0,0,4\nMistral,period,4,4,0,0,3,4,4,4,0,0,0,4\nMistral,scale,4,4,0,0,4,4,4,4,0,0,0,4\nMistral,filters,4,4,0,0,3,3,3,3,1,0,0,4\n","retrieval":"arm,answerable,unsupported,top3,correct,wrong_positive,missed,correct_refusals,false_support,shown,cross_language_ok,japanese_ok,p50_ms\nE5.off.hybrid,60,20,59,41,11,8,13,7,59,11,30,17.3\nE5.off.stock,60,20,59,43,6,11,14,6,55,12,31,1111.9\nM3.BR.dense,60,20,60,50,5,5,13,7,62,18,32,595.0\nM3.QR.dense,60,20,60,50,5,5,13,7,62,18,32,1397.9\nM3.off.dense,60,20,59,48,5,7,13,7,60,16,32,41.7\nQ06.QR.dense,60,20,60,50,5,5,15,5,60,18,32,1433.4\n"}</script>
 <script type="application/json" id="pai-data">{"patch":{"public":[11,11],"separate":[5,6],"review_ready":false,"original_unchanged":true},"runs":[{"route":"PAI","cli":"Codex","model":"Qwen4","attempt":1,"status":"hold","edits":1,"elapsed_ms":95003},{"route":"PAI","cli":"Codex","model":"Qwen4","attempt":2,"status":"pass","edits":1,"elapsed_ms":96615},{"route":"PAI","cli":"Codex","model":"DeepSeek","attempt":1,"status":"pass","edits":1,"elapsed_ms":138815},{"route":"PAI","cli":"Codex","model":"Mistral","attempt":1,"status":"pass","edits":1,"elapsed_ms":132448},{"route":"PAI","cli":"Codex","model":"GLM","attempt":1,"status":"pass","edits":1,"elapsed_ms":114052},{"route":"PAI","cli":"Claude","model":"Qwen4","attempt":1,"status":"pass","edits":1,"elapsed_ms":107358},{"route":"PAI","cli":"Claude","model":"DeepSeek","attempt":1,"status":"pass","edits":1,"elapsed_ms":130285},{"route":"PAI","cli":"Claude","model":"Mistral","attempt":1,"status":"pass","edits":1,"elapsed_ms":112782},{"route":"PAI","cli":"Claude","model":"GLM","attempt":1,"status":"pass","edits":1,"elapsed_ms":112606},{"route":"MCP","cli":"Codex","model":"Qwen4","attempt":1,"status":"pass","edits":1,"elapsed_ms":103990},{"route":"MCP","cli":"Codex","model":"DeepSeek","attempt":1,"status":"pass","edits":1,"elapsed_ms":130310},{"route":"MCP","cli":"Codex","model":"Mistral","attempt":1,"status":"pass","edits":1,"elapsed_ms":114809},{"route":"MCP","cli":"Codex","model":"GLM","attempt":1,"status":"args","edits":0,"elapsed_ms":79865},{"route":"MCP","cli":"Codex","model":"GLM","attempt":2,"status":"args","edits":0,"elapsed_ms":63900},{"route":"MCP","cli":"Claude","model":"Qwen4","attempt":1,"status":"pass","edits":1,"elapsed_ms":108468},{"route":"MCP","cli":"Claude","model":"DeepSeek","attempt":1,"status":"pass","edits":1,"elapsed_ms":135452},{"route":"MCP","cli":"Claude","model":"Mistral","attempt":1,"status":"pass","edits":1,"elapsed_ms":114584},{"route":"MCP","cli":"Claude","model":"GLM","attempt":1,"status":"args","edits":0,"elapsed_ms":74335},{"route":"MCP","cli":"Claude","model":"GLM","attempt":2,"status":"args","edits":0,"elapsed_ms":63033}],"switches":[20.624383,10.56733,14.21565,8.69029,21.881204,8.803133],"body":[{"model":"Qwen4","n":340,"within30":285,"missing":24,"p50":2.3691,"p95":41.4749},{"model":"DeepSeek","n":340,"within30":267,"missing":33,"p50":4.4641,"p95":102.6644}]}</script>
 <script>
@@ -887,30 +902,75 @@ function studyChart(rows,tiles=false){
   return '<div class="measure"><div class="labels"><span>'+model+'</span><b class="'+(top?'greenText':'')+'">'+n+' / '+d+'</b></div>'+(tiles?tilesHtml:line)+'</div>';
  }).join('')+'</div>';
 }
+// Each column is the same synthetic task across the three configurations.
+const repairTimes=JSON.parse(document.getElementById('pai-deadlines').textContent);
+const cutoffs=[60,120,130,180,300,600];
+const repairRows=repairTimes.models.map((model,i)=>({
+ model, trials:repairTimes.trials.filter(r=>r[0]===i).sort((a,b)=>a[1]-b[1])
+}));
+function repairStage(r,s){
+ if(r[4]!==null && r[4]<=s)return 'ready';
+ if(r[3]!==null && r[3]<=s)return 'waiting';
+ return 'other';
+}
+function repairStats(s){
+ return repairRows.map(({model,trials})=>{
+  const stages=trials.map(r=>repairStage(r,s));
+  const count=k=>stages.filter(t=>t===k).length;
+  return {model,stages,ready:count('ready'),waiting:count('waiting')};
+ });
+}
+function deadlineChart(s){
+ const stats=repairStats(s);
+ const lines=stats.map(({model,stages,ready,waiting})=>{
+  const marks=stages.map(t=>'<i class="'+({ready:'',waiting:'bad',other:'off'})[t]+'"></i>').join('');
+  return '<div class="measure"><div class="labels"><strong>'+model+'</strong><span class="hold">'+waiting+l('件 表示待ち',' waiting')+'</span><b class="greenText">'+ready+' / '+stages.length+'</b></div><div class="marks" aria-hidden="true">'+marks+'</div></div>';
+ }).join('');
+ const legend=l('各列は同じ課題。緑は表示済み、斜線は再検査済みで表示待ち、空欄はそれ以外です。','Each column is one task. Solid means ready, stripes mean rechecked but still waiting for display. Outlines cover all other attempts.');
+ const [m,d]=stats;
+ const both=m.stages.filter((t,i)=>t==='ready'&&d.stages[i]==='ready').length;
+ const pair=l('両方が間に合った課題は'+both+'問。Mistralのみ'+(m.ready-both)+'問、DeepSeekのみ'+(d.ready-both)+'問。','Ready on the same tasks · Both '+both+' · Mistral only '+(m.ready-both)+' · DeepSeek only '+(d.ready-both));
+ return '<div class="box timeMap">'+lines+'<p class="mini">'+legend+'</p></div><div class="mini">'+pair+'</div>';
+}
+function deadlineNote(s){
+ if(s===60)return l('1分以内に8件の応答が返りました。まだレビューできる差分はありません。','Eight responses had arrived by one minute. I still had no tested diff to inspect.');
+ if(s===120)return l('DeepSeekは5件を表示済み。さらに11件が再検査を終え、うち10件は終了処理中でした。締切を10秒延ばすとどうなるでしょう？','I could review five DeepSeek patches. Eleven more had cleared the recheck. Ten of those were in the cleanup window. Try adding ten seconds.');
+ if(s===130)return l('わずか10秒でDeepSeekの差分が9件増えました。130秒は結果を見た後で追加した区切りです。','Nine more DeepSeek diffs appeared in ten seconds. I chose 130 seconds after seeing the distribution.');
+ if(s===180)return l('2分からの1分間に、DeepSeekは13件、Mistralは3件増加。11件あった差が1件まで縮みました。','In the extra minute, DeepSeek added 13 patches and Mistral added three. An 11-patch gap fell to one.');
+ if(s>=300)return l('5分から10分まで増加なし。提出一式のテストで4件、提案形式で2件、資源制限の証跡不足で1件が止まりました。','No further gains from five to ten minutes. Four proposals failed their submitted suites, two had invalid formats and one lacked evidence of resource limits.');
+ const n=repairStats(s).reduce((n,r)=>n+r.ready,0);
+ return l('60件中'+n+'件が締切までに表示されました。同じ記録を1秒単位で集計しています。',n+' of 60 diffs reached review by this cutoff. Move the slider to recount the same attempts one second at a time.');
+}
+function deadlineTrial(){
+ const [,task,answer,check,review]=repairRows[1].trials[0];
+ const late=Math.round((review-120)*1000);
+ const times=[[l('応答確認','Response'),answer],[l('再検査完了','Recheck'),check],[l('差分表示','Review'),review]];
+ return '<div class="caseStrip"><strong>DeepSeek · '+l('課題','Task ')+task+' · '+l('2分の締切に'+late+'ミリ秒遅れ',late+' ms past two minutes')+'</strong><div>'+times.map(([label,t])=>'<span>'+label+'<b>'+t.toFixed(3)+' s</b></span>').join('')+'</div></div>';
+}
+function wireDeadline(){
+ const slider=el('studyCut');
+ slider.oninput=()=>{
+  const s=state.studyTime=Number(slider.value);
+  txt('cutValue',s+l('秒',' s'));
+  el('cutChart').innerHTML=deadlineChart(s);
+  txt('cutNote',deadlineNote(s));
+  el('paiRun').querySelectorAll('[data-pai="studyTime"]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.value===s)));
+ };
+}
 function drawStudy(v,host){
  const key=['repairs','answers','retrieval'][v];
  let title,lead,control,chart,take,detail;
  const note=l('この3構成の比較ではメモリ上限の見積もりによりGLMを実行対象から外しました。','I held GLM out of the answer and repair studies because projected memory use exceeded my limit.');
  if(v===0){
-  title=l('AIの修正案、何分待てばレビューできる？','How long would you wait for an AI patch?');
-  lead=l('Macで同じPython課題20問を各モデルに1回ずつ依頼。1件ごとに、検査を通った差分が試験画面に出るまでを計りました。','I gave each local model the same 20 Python tasks. For each request, I timed how long it took a tested diff to reach the review screen.');
-  const mins=[1,2,3,5,10],cut=state.studyTime;
-  control=studyPick('studyTime',mins.map(m=>m+l('分以内',' min')));
-  chart=studyChart(studyRows(key,'ready_'+(mins[cut]*60)+'s','tasks'),true);
-  take=l([
-   '1分では全60件ともレビューに届きませんでした。2分に切り替えてみてください。',
-   '2分でMistralが11件リード。もう1分待つと、この差はどこまで縮まるでしょう？',
-   'MistralとDeepSeekの差は11件から1件へ。DeepSeekはこの1分で13件が新たにレビュー可能になりました。',
-   'DeepSeekが1件上回りました。差がついた課題では両方が固定検査に合格。Mistral自身が提案した追加テストで止まりました。',
-   '5分以降の増加はゼロ。保留の7件は、追加テスト不合格4件、提案形式の不備2件、資源制限の記録不足1件です。'
-  ],[
-   'No diff reached review in the first minute. Try two minutes.',
-   'Mistral leads DeepSeek by 11 patches. What happens if you give each task one more minute?',
-   'The 11-patch gap shrinks to one. DeepSeek delivered 13 more reviewable patches in that extra minute.',
-   'DeepSeek is one ahead. Both patches on the deciding task passed the fixed checks. Mistral’s patch failed a test it proposed itself.',
-   'No further gains after five minutes. Four proposals failed added tests, two had invalid formats and one lacked proof of resource limits.'
-  ])[cut];
-  detail=l('合成課題20問を3構成で計60回試行。PAIとCodex CLIを使用し、モデル準備、Limaでの隔離検査、別コピーへの再適用、差分表示を計測。機能判定できた57件はすべて固定検査に合格しました。追加テストが失敗した場合、実装とテストのどちらに原因があるかは未確定です。','60 attempts on synthetic tasks via PAI and Codex CLI. Each clock covers model preparation, isolated checks in Lima, reapplication to a clean copy and a verified diff. All 57 proposals with a functional verdict passed the fixed checks. A failed additional test can reflect an issue in the patch or in the test.')+' '+note;
+  title=l('AIの修正案、いつレビューできる？','When can I review the patch?');
+  lead=l('MacでPythonの合成課題20問を各構成で1回ずつ試しました。1件ごとに、受付から検査済みの差分が画面に出るまでを計測。締切を動かしてみてください。','I ran the same 20 synthetic Python tasks once per setup on my Mac. Move the deadline to see how many tested diffs I could inspect, timed from each request.');
+  const cut=state.studyTime;
+  control='<label class="range" for="studyCut">'+l('1件あたりの締切','Time per request')+'<output id="cutValue" for="studyCut">'+cut+l('秒',' s')+'</output></label>'+
+   '<input type="range" min="60" max="600" step="1" value="'+cut+'" id="studyCut">'+
+   '<div class="switcher">'+cutoffs.map(s=>paiButton('studyTime',s,s===130?l('130秒','130 s'):s/60+l('分',' min'))).join('')+'</div>';
+  chart='<div id="cutChart">'+deadlineChart(cut)+'</div>';
+  take=deadlineNote(cut);
+  detail=l('PAIとCodex CLIで依頼を受け、Limaで隔離検査し、クリーンなコピーに再適用して再検査。終了処理と整合性確認を経て差分を表示しました。課題1は事後に選んだ例です。終了処理のどこで何秒短縮できるかは未測定です。機能判定できた57件は固定検査に合格。提出一式で失敗した4件の原因は特定できません。','PAI and Codex CLI ran isolated checks in Lima and reapplied each proposal to a clean copy. Cleanup and integrity checks preceded display. I selected task 1 after the run. The timings cannot tell me how much time any single cleanup step costs. All 57 proposals with a functional verdict passed fixed checks. The causes of the four submitted-suite failures remain unresolved.')+' '+note;
  }else if(v===1){
   title=l('正解なら、そのまま使える？','Can I use a correct answer as delivered?');
   lead=l('340問ずつ、合計1,020応答。人が読める正解と、指定形式でそのまま処理できる正解を分けて数えました。','I compared 1,020 responses across three setups. A human reader and a strict parser can have very different acceptance criteria.');
@@ -944,9 +1004,10 @@ function drawStudy(v,host){
  }
  txt('question',title);
  const summary=[l('最終的に53/60件がレビュー可能。原本は60/60件で不変。承認・保存は試験外です。','53 of 60 reached review. All originals stayed intact. The study ended before human approval.'),l('3構成の実測。GLMはメモリ基準で未実施。','Three measured setups. GLM was held for memory limits.'),l('引用は原文と照合して利用します。','I check the source before relying on a citation.')][v];
- host.innerHTML='<p class="studyIntro">'+lead+'</p>'+control+chart+'<p class="studyTake">'+take+'</p><p class="mini">'+summary+'</p>';
+ host.innerHTML='<p class="studyIntro">'+lead+'</p>'+control+chart+'<p class="studyTake" id="cutNote">'+take+'</p>'+(v===0?deadlineTrial():'')+'<p class="mini">'+summary+'</p>';
+ if(v===0)wireDeadline();
  el('copy').innerHTML='<p>'+detail+'</p>';
- el('evidence').innerHTML='<div class="replicate"><a href="'+paiLab+'">'+l('検証方法とPython','Methods + Python')+'</a><a href="'+studyCsv[key]+'" download="pai-'+key+'.csv">'+l('集計表を保存 · CSV','Download counts · CSV')+'</a></div>';
+ el('evidence').innerHTML='<div class="replicate"><a href="'+paiLab+'">'+l('検証方法とPython','Methods + Python')+'</a>'+(v===0?'<a href="https://github.com/Jiro227097/Jiro227097/blob/main/benchmarks/pai/deadlines.py">'+l('60件の計測値と検算コード','60 timings + Python')+'</a>':'')+'<a href="'+studyCsv[key]+'" download="pai-'+key+'.csv">'+l('集計表を保存 · CSV','Download counts · CSV')+'</a></div>';
 }
 function paiDraw(){
  txt('kind',l('PAI · Macでの開発記録','PAI · Local trials on Mac'));
@@ -1082,7 +1143,7 @@ icons.push('M4 5h16v14H4zM8 9l3 3-3 3m5 0h4');
 let ja=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('ja');
 const l=(a,b)=>ja?a:b;
 const txt=(id,v)=>el(id).textContent=v;
-const defaultState=()=>({restrict:0,hour:11,scene:0,volume:80,bug:1,attempts:3,key:1,fault:1,wait:60,section:0,video:50,prior:0,ship:-1,batch:1,penalty:25,promptCase:0,cutoff:15,paiView:0,studyTime:1,studyScore:0,studyArm:0,paiReveal:0,paiRoute:0,paiSelect:0});
+const defaultState=()=>({restrict:0,hour:11,scene:0,volume:80,bug:1,attempts:3,key:1,fault:1,wait:60,section:0,video:50,prior:0,ship:-1,batch:1,penalty:25,promptCase:0,cutoff:15,paiView:0,studyTime:120,studyScore:0,studyArm:0,paiReveal:0,paiRoute:0,paiSelect:0});
 let showLate=false;
 const lateKeys=new Set(lateVisits.map(r=>r[0]));
 function renderDots(){
