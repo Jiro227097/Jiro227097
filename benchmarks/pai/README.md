@@ -1,14 +1,22 @@
 # How long would you wait for an AI patch?
 
-I built PAI, a local assistant on my Mac, to propose Python changes for human review. My first question was how often it could fix a bug. Then I tried setting a deadline.
+A DeepSeek patch missed my two-minute cutoff by **435 ms**. The last test recheck had finished **30 seconds earlier**. To see what I was waiting for, I went back through the same 60 attempts and counted how many had reached each stage.
 
-**At two minutes, Mistral had 16 patches ready and DeepSeek had five. At three minutes the gap was one. By five minutes DeepSeek was one ahead.** Each clock starts with a single request. The counts cover the same 20 tasks with each setup.
-
-[Change the deadline](https://jiro227097.github.io/Jiro227097/?lang=en#pai) · [日本語で試す](https://jiro227097.github.io/Jiro227097/?lang=ja#pai) · [Data and Python checks](results.py) · [CI](https://github.com/Jiro227097/Jiro227097/actions/workflows/pai.yml)
+[Change the deadline](https://jiro227097.github.io/Jiro227097/?lang=en#pai) · [日本語で試す](https://jiro227097.github.io/Jiro227097/?lang=ja#pai) · [60 timings](deadlines.py) · [42 aggregate rows](results.py) · [CI](https://github.com/Jiro227097/Jiro227097/actions/workflows/pai.yml)
 
 ## Recount the results
 
-Run [results.py](results.py) from this directory with Python 3.9+ and the standard library. All 42 aggregate rows are embedded in the file, grouped by task category, question domain or retrieval path.
+From this directory, use Python 3.9+ with no additional packages. [deadlines.py](deadlines.py) includes anonymous elapsed times and outcomes. Each row gives a configuration index, a shared task number, seconds to CLI response validation, final test recheck and review display, then the outcome. A missing event stays missing. The separate cleanup intervals cover the 17 cases waiting for display at 120 seconds.
+
+```sh
+python3 deadlines.py
+python3 deadlines.py --test
+python3 deadlines.py --page ../../docs/index.html
+```
+
+The checks reject missing or duplicate attempts, inverted clocks and inconsistent stop records. They also test the inclusive deadline and compare the embedded portfolio data with the Python table. Use `--json` to export the display data.
+
+[results.py](results.py) covers the three studies below. All 42 aggregate rows are embedded in the file, grouped by task category, question domain or retrieval path.
 
 ```sh
 python3 results.py
@@ -18,7 +26,7 @@ python3 results.py --csv retrieval
 python3 results.py --page ../../docs/index.html
 ```
 
-The last command checks the chart data in a repository checkout. The script validates task counts, cumulative deadlines and outcome partitions. With authorized access to the private study archive, passing its path as an argument recalculates the rows from three ledgers. Public counts alone cannot authenticate the original runs or repeat the private grading. The prompts, patches, hidden tests and individual traces remain private.
+The last command checks the chart data in a repository checkout. The script validates task counts, cumulative deadlines and outcome partitions. With authorized access to the private study archive, passing its path as an argument recalculates the rows from three ledgers. Public counts alone cannot authenticate the original runs or repeat the private grading. The prompts, patches, hidden tests and raw logs remain private.
 
 ## 1 · When could a reviewer inspect a patch?
 
@@ -30,11 +38,36 @@ The last command checks the chart data in a repository checkout. The script vali
 
 The same 20 synthetic Python tasks ran through Codex CLI and PAI with Lima isolation, once each. Timing spans acceptance through model load, isolated tests, reapplication to a clean copy and a verified diff on a test panel. Each deadline counts cumulative deliveries. The experiment ended before user approval or saving.
 
-**57 passed fixed checks, 53 reached review.** Four passed the four public and seven separate checks but failed the proposed additional tests. Three lacked functional verdicts due to invalid proposals (2) or missing resource-limit evidence (1). No confirmed incorrect patch was available to estimate the false-acceptance rate. I revised the monitor and kept the original hold. The missing evidence does not establish that a limit was exceeded. GLM stayed unloaded under the memory policy in both generation studies.
+### Where were the other patches at 120 seconds?
 
-**What decided the last patch?** Both setups passed the fixed tests on task I03. Mistral’s proposal failed an extra test it supplied. The counts alone cannot tell me whether the test or the implementation was wrong. I would inspect that pair before changing the acceptance rule.
+| Configuration | CLI response validated | Rechecked and still waiting for display | Ready to inspect |
+|---|---:|---:|---:|
+| Mistral | 20 | 2 | 16 |
+| DeepSeek | 16 | 11 | 5 |
+| Qwen4 | 20 | 4 | 10 |
 
-All 60 attempts left the originals unchanged. Each task had one attempt per configuration. A one-task lead on this sample is too small to justify a general quality ranking.
+The response count includes later stages. The last two columns are disjoint and cover patches that eventually reached review. On **10 of the 11** waiting DeepSeek runs, 120 seconds fell between the start of cleanup and the second VM stop record. The eleventh was task 01.
+
+| DeepSeek · task 01 | Seconds since acceptance |
+|---|---:|
+| CLI response validated | 78.353 |
+| Final test recheck complete | 89.884 |
+| Second VM stop recorded | 119.504 |
+| Verified diff on screen | **120.435** |
+
+I chose this example after inspecting the times. The cleanup interval includes state checks, shutdown and release of resources. Integrity checks and display also take time. I have no isolated timer for the shutdown call. I'd measure those steps separately, keeping the same checks in place. Across the 53 displayed patches, the median time from validated response to review was **41.204 s**.
+
+- **130 seconds, exploratory.** Nine more DeepSeek diffs appeared in ten seconds. The counts reached 17 for Mistral, 14 for DeepSeek and 12 for Qwen4. I added this cutoff after seeing the distribution.
+- **180 seconds, paired by task.** Both Mistral and DeepSeek delivered on 17 tasks. Mistral alone delivered on two and DeepSeek alone on one. That gives 19 versus 18 with three disagreements.
+- **300 to 600 seconds.** No additional diffs appeared. Every cutoff reuses the same attempts. A one-task lead on a small sample gives me little reason to switch configurations.
+
+### What kept seven attempts out of review?
+
+All 57 proposals with a functional verdict passed the four public checks and seven separately maintained checks. Four failed the submitted suite, which also included generated tests. Two more proposals had invalid formats. One lacked evidence of resource-limit enforcement. I kept that attempt on hold and revised the monitor. The missing record leaves actual resource use unresolved.
+
+On task 03, all three proposals passed the fixed checks. Only DeepSeek cleared the submitted suite. Without the generated tests and complete diffs I can't attribute a failure to the implementation or the test. With no confirmed incorrect patch in the fixed checks, I can't estimate a false-acceptance rate.
+
+All 60 attempts left the originals unchanged. I discarded the 53 review candidates. GLM stayed unloaded because its projected memory use exceeded my limit. The earlier four-model integration trial below used a different workload.
 
 ## 2 · Was the answer usable as delivered?
 
