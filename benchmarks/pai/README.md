@@ -28,6 +28,41 @@ python3 results.py --page ../../docs/index.html
 
 The last command checks the chart data in a repository checkout. The script validates task counts, cumulative deadlines and outcome partitions. With authorized access to the private study archive, passing its path as an argument recalculates the rows from three ledgers. Public counts alone cannot authenticate the original runs or repeat the private grading. The prompts, patches, hidden tests and raw logs remain private.
 
+## Where did the 30 seconds go?
+
+My two-minute cutoff made one example stand out. Was that delay unusual? I subtracted the final recheck time from the time the verified diff appeared, using all 53 attempts with both events. Seven never reached review. They stay in the deadline counts, with no time assigned to a missing display.
+
+| Recheck to display | Patches | Min (s) | Median (s) | Max (s) |
+|---|---:|---:|---:|---:|
+| Mistral | 19 | 29.548 | 30.058 | 30.718 |
+| DeepSeek | 20 | 29.077 | 30.072 | 31.077 |
+| Qwen4 | 14 | 29.093 | 29.592 | 30.120 |
+| **All displayed** | **53** | **29.077** | **30.069** | **31.077** |
+
+A similar wait appears in every configuration. That gives me a place to look before I spend time changing models.
+
+### A closer look at the 17 already rechecked at two minutes
+
+The public data includes extra timestamps for the 17 attempts where **recheck ≤ 120 s < display**. Here is how their waits break down. Run `python3 deadlines.py` to recalculate both tables.
+
+| Interval | Median per selected attempt |
+|---|---:|
+| Recheck to start of cleanup | 0.408 ms |
+| Start of cleanup to second VM stop record | 29.137 s |
+| Second VM stop record to display | 0.951 s |
+
+Across these 17 attempts, the middle interval accounts for **496.272 of 512.430 seconds** of total waiting time (96.85%). I summed intervals before dividing. Adding the three medians would give a different quantity.
+
+Two cautions matter. The cutoff selects for waits that span two minutes. The other 36 displayed attempts have a median wait of 29.602 seconds, but this dataset lacks their intermediate markers. Also, the cleanup interval includes multiple operations. A stop record alone cannot tell me which call took the time or how much I could save.
+
+### What I would measure next
+
+1. Record monotonic start and end times for state checks, the stop request, confirmation of shutdown, disk checks, diff validation and rendering. Keep the existing test and isolation rules.
+2. Repeat tasks on the same hardware. Alternate the current and candidate versions within each task and configuration. Separate cold starts from warm runs.
+3. Count every attempt, including timeouts and blocked changes. Report paired timing differences for completed pairs alongside the deadline counts. Treat any change to the original files, incomplete cleanup or missing verification as a failed safety check.
+
+This is the follow-up design. No code change or speedup on the Mac is claimed here.
+
 ## 1 · When could a reviewer inspect a patch?
 
 | Configuration | Within 120 s | Within 180 s | Within 300 s | Within 600 s | Fixed checks passed / judged |
@@ -55,7 +90,7 @@ The first column includes attempts that reached later stages. Of the 53 patches 
 | Second VM stop recorded | 119.504 |
 | Verified diff on screen | **120.435** |
 
-I chose this example after inspecting the times. The cleanup interval includes state checks, shutdown and release of resources. Integrity checks and display also take time. I have no isolated timer for the shutdown call. I'd measure those steps separately, keeping the same checks in place. Across the 53 displayed patches, the median time from validated response to review was **41.204 s**.
+I chose this example after seeing the data. For this patch the second VM stop was already on record at two minutes. Across all 53 displayed patches the median wait from the earlier **validated CLI response** was 41.204 seconds. That includes the tests as well as the wait after the final recheck.
 
 - **130 seconds, exploratory.** Nine more DeepSeek diffs appeared in ten seconds. The counts reached 17 for Mistral, 14 for DeepSeek and 12 for Qwen4. I added this cutoff after seeing the distribution.
 - **180 seconds, paired by task.** Both Mistral and DeepSeek delivered on 17 tasks. Mistral alone delivered on two and DeepSeek alone on one. That gives 19 versus 18 with three disagreements.
