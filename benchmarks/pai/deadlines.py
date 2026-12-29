@@ -200,6 +200,55 @@ def paired(rows, deadline):
     return len(m & d), len(m - d), len(d - m), len(set(TASKS) - m - d)
 
 
+def elapsed(start, end):
+    """Subtract the published decimal seconds before summarizing or rounding."""
+    return Decimal(str(end)) - Decimal(str(start))
+
+
+def distribution(durations):
+    values = list(durations)
+    return len(values), min(values), statistics.median(values), max(values)
+
+
+def cleanup_intervals(rows, cleanup):
+    """Split only the observed waits crossing 120 s. Never impute other windows."""
+    for t in rows:
+        if waiting(t):
+            start, stop = cleanup[t.model, t.task]
+            yield (elapsed(t.verify, start), elapsed(start, stop),
+                   elapsed(stop, t.review))
+
+
+def report_waits(rows, cleanup):
+    # validate() established complete coverage, event order and sample membership.
+    displayed = [t for t in rows if t.status == "ready"]
+
+    def line(label, values):
+        n, low, median, high = distribution(values)
+        print(f"{label:<32} {n:>3} {low:>11.6f} {median:>11.6f} {high:>11.6f}")
+
+    print("Final recheck to visible diff (seconds). Only displayed attempts have both times.")
+    print(f"{'Configuration':<32} {'n':>3} {'min':>11} {'median':>11} {'max':>11}")
+    for i, model in enumerate(MODELS):
+        line(model, (elapsed(t.verify, t.review) for t in displayed if t.model == i))
+    line("All displayed", (elapsed(t.verify, t.review) for t in displayed))
+
+    selected = [t for t in displayed if waiting(t)]
+    print("Selection rule: recheck <= 120 s < display. Only this subset has cleanup markers.")
+    line("Other displayed attempts", (elapsed(t.verify, t.review) for t in displayed
+                                      if not waiting(t)))
+    line("Selected", (elapsed(t.verify, t.review) for t in selected))
+    before, during, after = zip(*cleanup_intervals(displayed, cleanup))
+    line("  Recheck to cleanup start", before)
+    line("  Cleanup start to VM stop #2", during)
+    line("  VM stop #2 to display", after)
+    total = sum(elapsed(t.verify, t.review) for t in selected)
+    window = sum(during)
+    print(f"Cleanup window in selected waits: {window:.6f} s / {total:.6f} s = {100 * window / total:.2f}%")
+    print("This ratio uses sums. Stage medians need not add up.")
+    print("The window spans multiple operations. It cannot isolate shutdown cost or savings.")
+
+
 def report():
     print(f"{len(TRIALS)} first attempts. Each column uses the same 20 tasks.")
     print("Seconds | CLI responses / reviewable diffs by deadline")
@@ -214,6 +263,7 @@ def report():
     print("180 s: both, Mistral only, DeepSeek only, neither:", paired(TRIALS, 180))
     gaps = [t.review - t.answer for t in TRIALS if t.status == "ready"]
     print(f"Response to review: median {statistics.median(gaps):.3f} s (n={len(gaps)})")
+    report_waits(TRIALS, CLEANUP)
     stops = Counter(t.status for t in TRIALS if t.status != "ready")
     print(f"Did not reach review: {sum(stops.values())}")
     for key, reason in STOPS.items():
@@ -313,6 +363,45 @@ class Checks(unittest.TestCase):
         sample = [Trial(0, 1, 60, 90, 120, "ready"),
                   Trial(0, 2, 60, 90, 120.000001, "ready")]
         self.assertEqual(counts(sample, 120), (1, 0, 0))
+
+    def test_display_waits(self):
+        displayed = [t for t in TRIALS if t.status == "ready"]
+        for model, n, low, middle, high in (
+                (0, 19, "29.548254", "30.057833", "30.717628"),
+                (1, 20, "29.077329", "30.072425", "31.077135"),
+                (2, 14, "29.092726", "29.592117", "30.120372"),
+                (None, 53, "29.077329", "30.069398", "31.077135")):
+            gaps = (elapsed(t.verify, t.review) for t in displayed
+                    if model is None or t.model == model)
+            self.assertEqual(distribution(gaps), (n, Decimal(low), Decimal(middle), Decimal(high)))
+        other = [elapsed(t.verify, t.review) for t in displayed if not waiting(t)]
+        self.assertEqual((len(other), statistics.median(other)), (36, Decimal("29.602396")))
+
+    def test_cleanup_partition(self):
+        selected = [t for t in TRIALS if waiting(t)]
+        parts = list(cleanup_intervals(TRIALS, CLEANUP))
+        self.assertEqual(len(parts), 17)
+        self.assertEqual([sum(row) for row in parts],
+                         [elapsed(t.verify, t.review) for t in selected])
+        self.assertEqual([statistics.median(col) for col in zip(*parts)],
+                         [Decimal("0.000408"), Decimal("29.136613"), Decimal("0.950744")])
+        self.assertEqual(sum(row[1] for row in parts), Decimal("496.271563"))
+        self.assertEqual(sum(map(sum, parts)), Decimal("512.429551"))
+        self.assertEqual(statistics.median(map(sum, parts)), Decimal("30.099544"))
+
+    def test_cleanup_boundaries(self):
+        sample = [Trial(0, 1, 60, 90, 120, "ready"),
+                  Trial(0, 2, 60, 120, 121, "ready"),
+                  Trial(0, 3, 60, 100, 120.000001, "ready"),
+                  Trial(0, 4, 60, 120.000001, 130, "ready"),
+                  Trial(0, 5, 60, None, None, "format")]
+        windows = {(0, 2): (120, 121), (0, 3): (110, 120)}
+        self.assertEqual(at_120(sample, windows), ((2, 0, 0), (1, 0, 0)))
+        self.assertEqual(list(cleanup_intervals(sample, windows)),
+                         [(0, 1, 0), (10, 10, Decimal("0.000001"))])
+        extra = dict(CLEANUP)
+        extra[0, 1] = (80, 90)
+        self.assertRaises(ValueError, validate, TRIALS, extra)
 
     def test_bad_records(self):
         self.assertRaises(ValueError, validate, TRIALS[1:], CLEANUP)
