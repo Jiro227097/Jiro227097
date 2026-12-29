@@ -6,7 +6,7 @@
 <title>AI/ML × Commercial Excellence | Jiro Fujisawa</title>
 <meta name="description" content="Explore Jiro Fujisawa’s work in commercial operations, from branch matching and contract retrieval to Bayesian marketing mix models and local AI.">
 <meta property="og:title" content="AI/ML × Commercial Excellence">
-<meta property="og:description" content="Jiro Fujisawa · Eleven interactive examples in commercial analytics, local AI and data engineering. In English and Japanese.">
+<meta property="og:description" content="Plan a day of field visits, move a marketing budget or explore the tests I run on my local AI assistant. Demos in English and Japanese.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jiro227097.github.io/Jiro227097/">
 <link rel="canonical" href="https://jiro227097.github.io/Jiro227097/">
@@ -236,6 +236,41 @@ html:lang(ja) #heroTitle{font-size:clamp(2rem,4.38vw,4.1rem)}
  .paiRun .grid span,.paiRun .grid .label{font-size:.8rem}.paiRun .trial::before{width:6px;height:6px}
  .paiRun .switcher{gap:6px}.paiRun .switcher button{font-size:.85rem}
 }
+/* Three ways into the portfolio. Keep the live roster example usable on its own. */
+.hero{gap:6%;grid-template-columns:1.05fr 1fr;padding-block:clamp(40px,5vw,76px)}
+#heroTitle{font-size:clamp(2.7rem,5vw,4.25rem);line-height:1.07;text-wrap:balance}
+html:lang(ja) #heroTitle{font-size:clamp(1.9rem,3.82vw,3.38rem);line-height:1.3;letter-spacing:-.04em}
+.pitch #intro{max-width:31em;font-size:1.05rem;line-height:1.72}
+.entrances{display:flex;flex-wrap:wrap;gap:9px;margin-top:21px}
+.entrances a,.entrances #buildLink{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 13px;border-radius:7px;border:1px solid #425a78;line-height:1.35;color:#dce7fa;font-weight:600;font-size:.925rem;margin:0;text-decoration:none;background:#101d30}
+.entrances #buildLink{background:var(--aqua);border-color:var(--aqua);color:#081627}
+.entrances a::after{content:'↘';font-size:1rem;font-weight:400}
+.entrances a:hover,.entrances #buildLink:hover{background:#cfe5ff;border-color:#cfe5ff;color:#071425}
+.pitch #how{margin:18px 0 0;display:inline-block;font-size:.92rem}
+.launchCase{padding:clamp(16px,2.4vw,30px);border:1px solid #2b415e;border-radius:15px;background:#0d192a}
+.launchCase #chartLabel{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+#rosterQuestion{font:500 clamp(1.45rem,2.36vw,1.94rem)/1.2 Georgia,"Yu Mincho",serif;color:#f6f8ff;letter-spacing:-.02em}
+html:lang(ja) #rosterQuestion{font-family:inherit;font-size:1.21rem;line-height:1.45;font-weight:600}
+#rosterBrief{font-size:.93rem;line-height:1.58;margin:10px 0 16px;color:#c4d5ec}
+.launchCase #dots{gap:clamp(3px,.4vw,6px)}
+.launchCase #legend{font-size:.84rem;gap:6px 14px}
+.launchCase #reveal{text-align:left}
+.paiRun .waitStudy{margin:18px 0 10px;padding:16px 0 4px;border-top:1px solid #32445f}
+.paiRun .waitStudy h4{margin:0 0 6px;font-size:1.13rem;line-height:1.45;letter-spacing:0;color:var(--ink);text-transform:none}
+.paiRun .waitStudy .waitChart{margin:14px 0 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px 16px;align-items:center}
+.paiRun .waitChart b{font:600 .92rem var(--mono);text-align:right;color:var(--aqua)}
+.paiRun .waitChart small{font-size:.82rem;color:var(--dim)}
+.paiRun .waitChart .waitRail{position:relative;height:19px;background:linear-gradient(to right,transparent calc(50% - .5px),#52637b calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px))}
+.paiRun .waitChart .waitRail:before{content:'';height:1px;width:100%;background:#455673;position:absolute;top:9px}
+.paiRun .waitRail i{position:absolute;left:var(--x);height:14px;width:3px;transform:translateX(-50%);border-radius:1px;top:2px;background:#82baffb0}
+.paiRun .waitRail .mid{height:10px;width:10px;border:2px solid #0f1b2c;transform:translateX(-50%) rotate(45deg);top:4px;background:var(--aqua)}
+.paiRun .waitAxis{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.paiRun .waitStudy details{margin:14px 0 0;border:0;padding:0}
+.paiRun .waitStudy summary{font-size:.97rem;color:var(--aqua)}
+.paiRun .waitStudy .mini{margin:8px 0}
+@media(max-width:930px){.hero{gap:4%}.entrances a,.entrances #buildLink{font-size:.89rem;padding:9px 10px}}
+@media(max-width:780px){.hero{grid-template-columns:1fr;gap:28px}.pitch #intro{max-width:none}.launchCase{max-width:none}.launchCase #dots{max-width:470px}#heroTitle{font-size:clamp(2.2rem,8.6vw,3.8rem)}html:lang(ja) #heroTitle{font-size:clamp(1.63rem,6.7vw,2.72rem)}}
+@media(max-width:490px){.pitch #intro{font-size:.98rem}.entrances{gap:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.entrances a,.entrances #buildLink{font-size:.86rem;gap:5px;padding:10px 4px}.entrances #buildLink{grid-column:1/-1}.paiRun .waitStudy .waitChart{gap:9px 8px}.paiRun .waitChart small,.paiRun .waitChart b{font-size:.77rem}.paiRun .waitChart span{font-size:.86rem}.launchCase #legend{font-size:.82rem}}
 </style>
 </head>
 <body>
@@ -248,10 +283,11 @@ html:lang(ja) #heroTitle{font-size:clamp(2rem,4.38vw,4.1rem)}
 <main>
 <section class="wrap hero">
 <div class="pitch"><div class="eyebrow">AI/ML × Commercial Excellence</div>
-<h1 id="heroTitle">Where did 111<br>accounts go?</h1>
+<h1 id="heroTitle">The tools I wanted<br>in sales.</h1>
 <p id="intro"></p>
-<a class="cta" href="#work" id="crmLink"><span id="explore"></span></a><a id="buildLink" href="#pai"></a><a id="how" href="#about"></a></div>
-<figure class="ledger"><div id="chartLabel"></div><div id="dots" aria-hidden="true"></div><figcaption id="legend"></figcaption><button type="button" id="reveal" aria-expanded="false" aria-controls="lateNote"></button><p id="lateNote" hidden></p></figure>
+<div class="entrances"><a href="#pai" id="buildLink"></a><a href="#crm" id="crmLink"><span id="explore"></span></a><a href="#mmm" id="budgetLink"></a></div>
+<a id="how" href="#about"></a></div>
+<figure class="ledger launchCase"><div id="chartLabel"></div><h2 id="rosterQuestion"></h2><p id="rosterBrief"></p><div id="dots" aria-hidden="true"></div><figcaption id="legend"></figcaption><button type="button" id="reveal" aria-expanded="false" aria-controls="lateNote"></button><p id="lateNote" hidden></p></figure>
 </section>
 <section class="work" id="work"><div class="wrap">
 <div class="heading"><h2 id="worktitle">Interactive projects</h2><span class="note" id="note"></span></div>
@@ -264,7 +300,7 @@ html:lang(ja) #heroTitle{font-size:clamp(2rem,4.38vw,4.1rem)}
 <div id="out" aria-live="polite" aria-atomic="true"></div>
 <div id="evidence"></div><details id="methods"><summary id="more"></summary><div id="copy"></div></details>
 </article></div></div></section>
-<section id="about" class="wrap bio"><div><div class="eyebrow" id="author"></div><h2>Jiro Fujisawa</h2></div><div><p id="bio"></p><p id="disclosure"></p><p id="call"></p><div class="contacts"><a href="https://www.linkedin.com/in/jiro-fujisawa-09b748232/">LinkedIn</a><a href="https://github.com/Jiro227097" id="github">GitHub profile</a></div></div></section>
+<section id="about" class="wrap bio"><div><div class="eyebrow" id="author"></div><h2>Jiro Fujisawa</h2></div><div><p id="bio"></p><p id="disclosure"></p><p id="call"></p><div class="contacts"><a id="orderLink" href="#queue"></a><a href="https://www.linkedin.com/in/jiro-fujisawa-09b748232/">LinkedIn</a><a href="https://github.com/Jiro227097" id="github">GitHub profile</a></div></div></section>
 </main>
 <footer class="wrap"><span>© 2026 Jiro Fujisawa</span><a href="#top" id="back"></a></footer>
 <noscript>Enable JavaScript to try the interactive demos. JavaScriptを有効にすると、デモを操作できます。</noscript>
@@ -947,6 +983,33 @@ function deadlineTrial(){
  const times=[[l('応答確認','Response'),answer],[l('再検査完了','Recheck'),check],[l('差分表示','Review'),review]];
  return '<div class="caseStrip"><strong>DeepSeek · '+l('課題','Task ')+task+' · '+l('2分の締切に'+late+'ミリ秒遅れ',late+' ms past two minutes')+'</strong><div>'+times.map(([label,t])=>'<span>'+label+'<b>'+t.toFixed(3)+' s</b></span>').join('')+'</div></div>';
 }
+// Durations are defined only when a checked diff was displayed.
+// Use integer microseconds until the last formatting step.
+function displayWaits(){
+ const median=xs=>(xs[Math.floor((xs.length-1)/2)]+xs[Math.floor(xs.length/2)])/2;
+ const groups=repairRows.map(({model,trials})=>{
+  const values=trials.filter(r=>r[5]==='ready').map(r=>Math.round(r[4]*1e6)-Math.round(r[3]*1e6)).sort((a,b)=>a-b);
+  return {model,values,med:median(values)};
+ });
+ const all=groups.flatMap(g=>g.values).sort((a,b)=>a-b);
+ const left=Math.floor(all[0]/1e6*2)/2-.5,right=Math.ceil(all[all.length-1]/1e6*2)/2;
+ const centre=(left+right)/2;
+ const pos=x=>((x/1e6-left)/(right-left)*100).toFixed(3)+'%';
+ const seconds=x=>(x/1e6).toFixed(3);
+ const sec=l('秒',' s');
+ const rows=groups.map(({model,values,med})=>{
+  const marks=values.map(x=>'<i style="--x:'+pos(x)+'" title="'+seconds(x)+sec+'"></i>').join('');
+  return '<span>'+model+' <small>('+values.length+')</small></span><div class="waitRail" aria-hidden="true">'+marks+'<i class="mid" style="--x:'+pos(med)+'"></i></div><b>'+seconds(med)+sec+'</b>';
+ }).join('');
+ const axis=[left,centre,right].map(x=>'<span>'+x+'</span>').join('');
+ const intro=l('表示に届いた'+all.length+'件すべてで、再検査から表示までが'+seconds(all[0])+'〜'+seconds(all[all.length-1])+'秒。中央値は'+seconds(median(all))+'秒でした。','Across all '+all.length+' displayed patches, the wait from the last recheck to the screen ranged from '+seconds(all[0])+' to '+seconds(all[all.length-1])+' seconds. The median was '+seconds(median(all))+' seconds.');
+ const hint=l('縦線は1件、ひし形は中央値。表示されなかった7件は除外。上の締切を変えても、この集計の対象は同じです。','Each tick represents a patch. Diamonds mark medians. The seven attempts without a display time are excluded. This chart stays fixed as you move the deadline.');
+ const selected=l('2分時点で再検査済み・表示待ちの17件には、終了処理の記録もあります。この17件の待ち時間の合計512.43秒のうち496.27秒が、終了処理の開始から2回目の仮想マシン停止記録まででした。','For 17 patches that had passed the recheck but were still waiting at two minutes, I also have cleanup timestamps. Of their combined 512.43 seconds of waiting, 496.27 fell between the start of cleanup and the second virtual machine stop record.');
+ const decision=l('この区間には複数の処理が含まれます。まず停止要求、停止確認、ディスク検査を分けて計ります。検査を省けば何秒縮むかは、この記録からは分かりません。','Several steps share that interval. I’d time the stop request, shutdown confirmation and disk checks separately while keeping every check in place. These observations can’t tell me how much time I could save.');
+ return '<section class="waitStudy"><h4>'+l('テストの後、なぜ約30秒待つのか？','Why was I still waiting after the tests?')+'</h4><p class="mini">'+intro+
+  '</p><div class="waitChart"><small>'+l('構成（件数）','Setup (n)')+'</small><small class="waitAxis">'+axis+'</small><small style="text-align:right">'+l('中央値','Median')+'</small>'+rows+'</div><p class="mini">'+hint+
+  '</p><details><summary>'+l('次にどこを計るか','Where I’d look next')+'</summary><p class="mini">'+selected+'</p><p class="mini">'+decision+'</p></details></section>';
+}
 function wireDeadline(){
  const slider=el('studyCut');
  slider.oninput=()=>{
@@ -963,7 +1026,7 @@ function drawStudy(v,host){
  const note=l('この3構成の比較ではメモリ上限の見積もりによりGLMを実行対象から外しました。','I held GLM out of the answer and repair studies because projected memory use exceeded my limit.');
  if(v===0){
   title=l('AIの修正案、いつレビューできる？','When can I review the patch?');
-  lead=l('MacでPythonの合成課題20問を各構成で1回ずつ試しました。1件ごとに、受付から検査済みの差分が画面に出るまでを計測。締切を動かしてみてください。','I ran the same 20 synthetic Python tasks once per setup on my Mac. Move the deadline to see how many tested diffs I could inspect, timed from each request.');
+  lead=l('PAIは私のMacで動くAIアシスタントです。同じPythonの合成課題20問を3構成で1回ずつ試しました。締切を動かすと、受付から何秒で検査済みの差分を確認できたかが分かります。','PAI is the AI assistant I run on my Mac. I gave three local models the same 20 synthetic Python tasks, one try each. Move the deadline to see how many tested changes I could review in time.');
   const cut=state.studyTime;
   control='<label class="range" for="studyCut">'+l('1件あたりの締切','Time per request')+'<output id="cutValue" for="studyCut">'+cut+l('秒',' s')+'</output></label>'+
    '<input type="range" min="60" max="600" step="1" value="'+cut+'" id="studyCut">'+
@@ -1004,7 +1067,7 @@ function drawStudy(v,host){
  }
  txt('question',title);
  const summary=[l('最終的に53/60件がレビュー可能。原本は60/60件で不変。承認・保存は試験外です。','53 of 60 reached review. All originals stayed intact. The study ended before human approval.'),l('3構成の実測。GLMはメモリ基準で未実施。','Three measured setups. GLM was held for memory limits.'),l('引用は原文と照合して利用します。','I check the source before relying on a citation.')][v];
- host.innerHTML='<p class="studyIntro">'+lead+'</p>'+control+chart+'<p class="studyTake" id="cutNote">'+take+'</p>'+(v===0?deadlineTrial():'')+'<p class="mini">'+summary+'</p>';
+ host.innerHTML='<p class="studyIntro">'+lead+'</p>'+control+chart+'<p class="studyTake" id="cutNote">'+take+'</p>'+(v===0?deadlineTrial()+displayWaits():'')+'<p class="mini">'+summary+'</p>';
  if(v===0)wireDeadline();
  el('copy').innerHTML='<p>'+detail+'</p>';
  el('evidence').innerHTML='<div class="replicate"><a href="'+paiLab+'">'+l('検証方法とPython','Methods + Python')+'</a>'+(v===0?'<a href="https://github.com/Jiro227097/Jiro227097/blob/main/benchmarks/pai/deadlines.py">'+l('60件の計測値と検算コード','60 timings + Python')+'</a>':'')+'<a href="'+studyCsv[key]+'" download="pai-'+key+'.csv">'+l('集計表を保存 · CSV','Download counts · CSV')+'</a></div>';
@@ -1162,12 +1225,15 @@ function shell(){
  document.documentElement.lang=l('ja','en');
  for(const k of ['ja','en']) el(k).setAttribute('aria-pressed',document.documentElement.lang===k);
  txt('navwork',l('プロジェクト','Projects'));txt('navabout',l('自己紹介','About'));
- el('heroTitle').innerHTML=l('記録なしの111件。<br>本当に未訪問？','111 accounts.<br>No visits?');
- txt('intro',l('営業会議でカバー率100%と聞いたら、私はまず分母を見ます。この例では、訪問記録に載っているのは332件。顧客台帳には443件あります。','When I hear “100% coverage” in a sales meeting, I want to see the denominator. In this example, the visit log contains 332 accounts. The roster contains 443.'));
- txt('explore',l('訪問計画を試す','Try the visit planner'));
- txt('buildLink',l('AIの修正案、何分待つ？','How long would you wait for a patch?'));
+ el('heroTitle').innerHTML=l('営業の頃、<br>欲しかった道具。','The tools I wanted<br>in sales.');
+ txt('intro',l('藤澤二郎です。MRから営業責任者を経て、今は訪問計画や予算配分を考えるためのツールを作っています。自宅のMacで動くAIアシスタントも開発中です。気になるものから、触ってみてください。','I’m Jiro Fujisawa. I started as a medical rep and later led sales teams in Japan. Today I build tools for planning visits and allocating budgets. I’m also building an AI assistant that runs on my Mac.'));
+ txt('explore',l('訪問を計画する','Plan visits'));
+ txt('budgetLink',l('予算を配分する','Adjust a budget'));
+ txt('rosterQuestion',l('記録なしの111件。本当に未訪問？','111 accounts. No visits?'));
+ txt('rosterBrief',l('顧客台帳は443件。訪問記録には332件。記録が遅れて届いたら、営業会議で報告する数字はどう変わるでしょう。','I count 443 accounts on the roster and 332 in the visit log. What should I tell the sales team if some records arrive late?'));
+ txt('buildLink',l('AIの実測を見る','Explore my AI tests'));
  txt('navpai',l('PAIの検証','PAI lab'));
- txt('how',l('AIとどう作ったか','How I worked with AI'));
+ txt('how',l('私が決めたこと、AIに頼んだこと','What I decide and how I use AI'));
  txt('chartLabel',l('合成顧客台帳  ·  443件','Synthetic account roster  ·  443 accounts'));
  renderDots();
  names[7]=l('PAI · 出荷順のデモ','PAI · Shipping queue');
@@ -1176,10 +1242,11 @@ function shell(){
  txt('worktitle',l('開発と検証の記録','Projects and field notes'));
  txt('note',l('Mac実測記録と合成データ · AIと共同開発','Mac observations and synthetic data · Built with AI'));
  txt('more',l('計算方法と、結果を使える範囲','How it works and where it fails'));txt('reset',l('リセット','Reset'));
- txt('author',l('AIとの分担','Working with AI'));
- txt('bio',l('製薬・ヘルスケアで20年以上、営業責任者やデジタルマーケティングを経験してきました。今はCommercial Operationsで、営業会議で出てくる問いを分析や業務ツールの形にしています。','I’ve spent more than 20 years in pharma and healthcare, including roles leading sales teams and working in digital marketing. Today I work in Commercial Operations. Most of my project ideas start with a question I’d want answered in a sales meeting.'));
- txt('disclosure',l('自宅のMacで、ローカルAIアシスタントのPAIを開発しています。個人開発で何を作るか、何を確かめたいかは私が決めています。AIには設計案の比較から、コードの実装、テストの作成と実行、反例探し、このサイトの制作まで任せています。','I’m building PAI, a local assistant on my Mac. I choose the questions and decide what to build and test. I used AI agents to compare designs, write the code, run tests, look for counterexamples and build this site.'));
- txt('call',l('たとえば、訪問後に反応しそうな顧客を選べても、訪問しなくても反応したかどうかは別の話です。営業会議で「訪問のおかげで何件増えた？」と聞かれたら、この表からは「分かりません」と答えます。','If someone asked me how many extra responses those visits caused, I’d have to say I don’t know. The planner predicts responses after a visit. Some of those customers would have responded anyway.'));
+ txt('author',l('私とAIの役割','Working with AI'));
+ txt('bio',l('製薬・ヘルスケアで営業、営業組織のマネジメント、デジタルマーケティングを経験しました。今はCommercial Operationsで、数字を見て次の行動を決める人のために、分析や業務ツールを作っています。','I’ve worked in field sales, sales leadership and digital marketing in healthcare. In Commercial Operations, I build reports and planning tools for the people who have to act on the numbers.'));
+ txt('disclosure',l('AIには設計案の比較、実装、テスト、反例探し、サイト制作を手伝ってもらっています。何を解くか、どの条件を満たせば使うか、どこで止めるかは私が決めます。','I use AI to compare designs, write code, run tests, find counterexamples and build this site. I choose the problem, set the acceptance criteria and decide when to hold a change back.'));
+ txt('call',l('たとえば、出荷数の合計が合っていても、先に注文した人が後回しになれば困ります。PAIの修正案が公開テスト11件を通ったときも、別に用意した検査で順序の逆転が見つかり、レビューに進めませんでした。出荷の例では、同じ12個でも誰が先に受け取るかを比べられます。','A total can be right while the order is wrong. One PAI patch passed all 11 public tests, but a separate check caught two IDs in reverse order. I kept the patch out of review. In the shipping example, both versions allocate 12 units. See who gets served first.'));
+ txt('orderLink',l('出荷順の例を試す','Try the shipping example'));
  txt('github',l('GitHub プロフィール','GitHub profile'));txt('sourceHeading',l('GitHubで再現','Code on GitHub'));txt('matchSource',l('営業所の名寄せ ↗','Branch matching ↗'));txt('back',l('ページ上部へ','Back to top'));
  el('menu').innerHTML=names.map((n,i)=>'<button class="project" aria-controls="study" data-project="'+i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+icons[i]+'"/></svg><span><strong>'+n+'</strong><small>'+tags[i]+'</small></span></button>').join('');
  const items=Array.from(el("menu").children);
@@ -1290,8 +1357,17 @@ el('controls').oninput=e=>{if(e.target.type==='range'){state[e.target.id]=Number
 el('controls').onclick=e=>{const b=e.target.closest('[data-set]');if(!b)return;state[b.dataset.set]=+b.dataset.n;el('controls').querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed',x===b));result()};
 el('reset').onclick=()=>{let d=defaultState();for(const f of [['hour','restrict'],['scene'],['volume','bug'],['attempts','key'],['fault'],['wait','section'],['video','prior'],['ship'],['batch','penalty'],['promptCase','cutoff'],['paiView','studyTime','studyScore','studyArm','paiReveal','paiRoute','paiSelect']][idx])state[f]=d[f];draw()};
 for(const k of ['en','ja'])el(k).onclick=()=>{ja=k==='ja';const url=new URL(location.href);url.searchParams.set('lang',k);history.replaceState(null,'',url);shell()};
-el('crmLink').onclick=e=>{e.preventDefault();idx=0;el('methods').open=false;draw();history.replaceState(null,'','#crm');scrollStudy()};
-for(const id of ['navpai','buildLink'])el(id).onclick=e=>{e.preventDefault();idx=10;el('methods').open=false;draw();history.replaceState(null,'','#pai');scrollStudy()};
+for(const id of ['crmLink','budgetLink','orderLink','navpai','buildLink'])el(id).onclick=e=>{
+ e.preventDefault();
+ const key=e.currentTarget.hash.slice(1);
+ idx=keys.indexOf(key);
+ if(key==='pai')state.paiView=0;
+ el('methods').open=false;
+ draw();
+ history.replaceState(null,'','#'+key);
+ scrollStudy();
+};
+
 const scrollStudy=()=>el(window.innerWidth<=820?'study':'work').scrollIntoView({behavior:'instant'});
 shell();
 if(keys.includes(location.hash.slice(1))||['/pai','/pai.html','/pai/'].includes(location.pathname))scrollStudy();
