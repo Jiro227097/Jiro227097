@@ -14,7 +14,7 @@ python3 deadlines.py --test
 python3 deadlines.py --page ../../docs/index.html
 ```
 
-The checks reject missing or duplicate attempts, inverted clocks and inconsistent stop records. They also test the inclusive deadline and compare the embedded portfolio data with the Python table. Use `--json` to export the display data.
+The checks reject missing or duplicate attempts, inverted clocks and inconsistent stop records. They test the inclusive deadline and compare the embedded portfolio data with the Python table. The page check also verifies the Japanese and English cleanup totals. It sums the intervals before rounding to the precision shown. Use `--json` to export the display data.
 
 [results.py](results.py) covers the three studies below. All 42 aggregate rows are embedded in the file, grouped by task category, question domain or retrieval path.
 
@@ -27,6 +27,14 @@ python3 results.py --page ../../docs/index.html
 ```
 
 The last command checks the chart data in a repository checkout. The script validates task counts, cumulative deadlines and outcome partitions. With authorized access to the private study archive, passing its path as an argument recalculates the rows from three ledgers. Public counts alone cannot authenticate the original runs or repeat the private grading. The prompts, patches, hidden tests and raw logs remain private.
+
+### Check the numbers a reader sees
+
+Changing a number in a sentence leaves the chart data untouched. To catch that kind of mistake, run `python3 claims.py` here in a trusted checkout with Node.js 20+ installed. No package install, model or private archive is needed.
+
+[render.mjs](render.mjs) runs the portfolio’s study templates and slider handler in memory. [claims.py](claims.py) independently recalculates the figures from the public records and checks the text and chart labels in both languages at every whole second from 60 to 600. It also checks the answer and citation views and the corresponding comparisons in the profile and study READMEs.
+
+The checks cover selected claims in the three studies below. The bold-markup count and cross-language sample size are fixed study details checked for consistency. The tests cannot reconstruct the private grading or check the visual layout. When rewording a checked passage, update its text match and keep the expected calculation tied to the records.
 
 ## Where did the 30 seconds go?
 
