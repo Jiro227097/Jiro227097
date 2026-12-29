@@ -357,7 +357,7 @@ def cleanup_claims():
 
 def check_cleanup_text(lang, text):
     first, second = cleanup_claims()[lang]
-    if text.count(first) != 1 or text.count(second) != 1 or text.index(first) > text.index(second):
+    if not text.startswith(first) or text.count(first) != 1 or text.count(second) != 1:
         raise ValueError(f"docs/index.html [cleanup {lang}] expected '{first} … {second}', got {text!r}")
 
 
@@ -410,7 +410,7 @@ class Checks(unittest.TestCase):
         check_page(page(prose))
         for old, new in (("496.27秒", "996.27秒"), ("496.27 fell", "996.27 fell"),
                          ("512.43秒", "512.43分"), ("seconds of", "minutes of"),
-                         ("この17件", "この16件"), ("For 17", "For 18"),
+                         ("この17件", "この16件"), ("For 17", "For 18"), ("2分時点", "12分時点"),
                          ("two minutes", "three minutes"), ("second virtual", "first virtual")):
             with self.subTest(old=old):
                 self.assertIn(old, prose)
