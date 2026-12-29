@@ -24,7 +24,7 @@ I discarded the 53 changes that reached review. All 60 attempts left the origina
 
 Two other findings changed what I check before using an answer.
 
-- **1,020 local responses.** On 259 shared content questions, Mistral led Qwen4 by six. Requiring the requested format as well widened that gap to 55.
+- **1,020 local trials, including 75 empty answers.** On 259 shared questions, Mistral led Qwen4 by six correct answers (223 vs. 217). Requiring the requested format as well widened that gap to 55 (223 vs. 168).
 - **80 fresh retrieval questions.** BGE-M3 with the BGE reranker found the target in the top three on 60/60 answerable questions. The selected citation supported the answer on 50/60. It also offered a citation on seven of the 20 questions with no supporting text.
 
 <details>
