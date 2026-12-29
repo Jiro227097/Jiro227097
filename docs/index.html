@@ -929,7 +929,7 @@ function deadlineChart(s){
  const legend=l('各列は同じ課題。緑は表示済み、斜線は再検査済みで表示待ち、空欄はそれ以外です。','Each column is one task. Solid means ready, stripes mean rechecked but still waiting for display. Outlines cover all other attempts.');
  const [m,d]=stats;
  const both=m.stages.filter((t,i)=>t==='ready'&&d.stages[i]==='ready').length;
- const pair=l('両方が間に合った課題は'+both+'問。Mistralのみ'+(m.ready-both)+'問、DeepSeekのみ'+(d.ready-both)+'問。','Ready on the same tasks · Both '+both+' · Mistral only '+(m.ready-both)+' · DeepSeek only '+(d.ready-both));
+ const pair=l('MistralとDeepSeekの両方が間に合った課題は'+both+'問。Mistralのみ'+(m.ready-both)+'問、DeepSeekのみ'+(d.ready-both)+'問。','Same 20 tasks · Both '+both+' · Mistral only '+(m.ready-both)+' · DeepSeek only '+(d.ready-both));
  return '<div class="box timeMap">'+lines+'<p class="mini">'+legend+'</p></div><div class="mini">'+pair+'</div>';
 }
 function deadlineNote(s){
@@ -939,7 +939,7 @@ function deadlineNote(s){
  if(s===180)return l('2分からの1分間に、DeepSeekは13件、Mistralは3件増加。11件あった差が1件まで縮みました。','In the extra minute, DeepSeek added 13 patches and Mistral added three. An 11-patch gap fell to one.');
  if(s>=300)return l('5分から10分まで増加なし。提出一式のテストで4件、提案形式で2件、資源制限の証跡不足で1件が止まりました。','No further gains from five to ten minutes. Four proposals failed their submitted suites, two had invalid formats and one lacked evidence of resource limits.');
  const n=repairStats(s).reduce((n,r)=>n+r.ready,0);
- return l('60件中'+n+'件が締切までに表示されました。同じ記録を1秒単位で集計しています。',n+' of 60 diffs reached review by this cutoff. Move the slider to recount the same attempts one second at a time.');
+ return l('60試行中'+n+'件で、締切までに差分が表示されました。同じ記録を1秒単位で集計しています。',n+' of 60 attempts reached review by this cutoff. Move the slider to recount the same attempts one second at a time.');
 }
 function deadlineTrial(){
  const [,task,answer,check,review]=repairRows[1].trials[0];
@@ -973,7 +973,7 @@ function drawStudy(v,host){
   detail=l('PAIとCodex CLIで依頼を受け、Limaで隔離検査し、クリーンなコピーに再適用して再検査。終了処理と整合性確認を経て差分を表示しました。課題1は事後に選んだ例です。終了処理のどこで何秒短縮できるかは未測定です。機能判定できた57件は固定検査に合格。提出一式で失敗した4件の原因は特定できません。','PAI and Codex CLI ran isolated checks in Lima and reapplied each proposal to a clean copy. Cleanup and integrity checks preceded display. I selected task 1 after the run. The timings cannot tell me how much time any single cleanup step costs. All 57 proposals with a functional verdict passed fixed checks. The causes of the four submitted-suite failures remain unresolved.')+' '+note;
  }else if(v===1){
   title=l('正解なら、そのまま使える？','Can I use a correct answer as delivered?');
-  lead=l('340問ずつ、合計1,020応答。人が読める正解と、指定形式でそのまま処理できる正解を分けて数えました。','I compared 1,020 responses across three setups. A human reader and a strict parser can have very different acceptance criteria.');
+  lead=l('各構成340問、計1,020試行。本文が空の75件も含みます。人が読める正解と、指定形式でそのまま処理できる正解を分けて数えました。','I ran 340 prompts on each of three setups. The 1,020 attempts include 75 empty answers. A human reader and a strict parser can have very different acceptance criteria.');
   const n=state.studyScore;
   control=studyPick('studyScore',l(['内容','内容と形式','形式','30秒以内に本文'],['Content','Content + format','Format','Text by 30 s']));
   chart=studyChart(studyRows(key,['content_ok','both_ok','format_ok','text_by_30s'][n],['content_n','content_n','format_n','responses'][n]));
@@ -1011,7 +1011,7 @@ function drawStudy(v,host){
 }
 function paiDraw(){
  txt('kind',l('PAI · Macでの開発記録','PAI · Local trials on Mac'));
- el('controls').innerHTML=choose('paiView',l(['修正の待ち時間','1,020応答','引用の検証','修正の採否','4モデルの連携','過去の応答','モデル切替'],['Time to review','1,020 responses','Citations','Patch review','Four models','Earlier timings','Switching']));
+ el('controls').innerHTML=choose('paiView',l(['修正の待ち時間','1,020試行','引用の検証','修正の採否','4モデルの連携','過去の応答','モデル切替'],['Time to review','1,020 attempts','Citations','Patch review','Four models','Earlier timings','Switching']));
  el('out').innerHTML='<div class="paiRun" id="paiRun"></div>';
  paiOut();
 }
@@ -1138,7 +1138,7 @@ tags.push('Entity resolution · Review cost','Retrieval · Evidence coverage');
 icons.push('M4 4h6v6H4zM14 14h6v6h-6zM10 7h6v4m-2 6H7v-4','M3 3h13v7M3 3v17h7M6 7h6M6 11h4M20 15a5 5 0 1 1-10 0 5 5 0 1 1 10 0m-1 4 3 3');
 names.push('PAI · Local trials');
 keys.push('pai');
-tags.push('60 trials · 1,020 responses');
+tags.push('60 repairs · 1,020 QA trials');
 icons.push('M4 5h16v14H4zM8 9l3 3-3 3m5 0h4');
 let ja=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('ja');
 const l=(a,b)=>ja?a:b;
@@ -1171,7 +1171,7 @@ function shell(){
  txt('chartLabel',l('合成顧客台帳  ·  443件','Synthetic account roster  ·  443 accounts'));
  renderDots();
  names[7]=l('PAI · 出荷順のデモ','PAI · Shipping queue');
- names[10]=l('PAI · 実モデル検証','PAI · Local trials');tags[10]=l('修正60試行 · 1,020応答','60 repairs tried · 1,020 responses');
+ names[10]=l('PAI · 実モデル検証','PAI · Local trials');tags[10]=l('修正60件 · 応答評価1,020件','60 repairs · 1,020 QA trials');
  names[8]=l('営業所の名寄せ','Branch Matching');names[9]=l('契約検索 · Hybrid RAG','Hybrid RAG');
  txt('worktitle',l('開発と検証の記録','Projects and field notes'));
  txt('note',l('Mac実測記録と合成データ · AIと共同開発','Mac observations and synthetic data · Built with AI'));
