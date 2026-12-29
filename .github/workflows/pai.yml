@@ -3,12 +3,14 @@ name: PAI evidence
 on:
   push:
     paths:
+      - "README.md"
       - "benchmarks/pai/**"
       - "docs/index.html"
       - "pai_order_check.py"
       - ".github/workflows/pai.yml"
   pull_request:
     paths:
+      - "README.md"
       - "benchmarks/pai/**"
       - "docs/index.html"
       - "pai_order_check.py"
@@ -37,6 +39,10 @@ jobs:
         run: |
           python3 benchmarks/pai/deadlines.py --test
           python3 benchmarks/pai/deadlines.py --page docs/index.html
+      - name: Recalculate claims in both READMEs and the Japanese and English PAI views
+        run: |
+          node --version
+          python3 benchmarks/pai/claims.py
       - name: Compare the published data with the Python snapshot
         shell: python
         run: |
