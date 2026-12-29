@@ -33,6 +33,10 @@ jobs:
           python3 benchmarks/pai/verify.py
       - name: Check answer, repair and retrieval counts against the interactive portfolio
         run: python3 benchmarks/pai/results.py --page docs/index.html
+      - name: Check paired repair trials, deadline boundaries and display data
+        run: |
+          python3 benchmarks/pai/deadlines.py --test
+          python3 benchmarks/pai/deadlines.py --page docs/index.html
       - name: Compare the published data with the Python snapshot
         shell: python
         run: |
