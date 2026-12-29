@@ -4,9 +4,11 @@
 
 I led hematology sales teams in Japan. Now I work in Commercial Operations in healthcare, building the tools I wanted when I had to [plan field visits](https://jiro227097.github.io/Jiro227097/?lang=en#crm) and allocate a marketing budget.
 
-## How long would you wait for an AI patch?
+## A Python patch missed my deadline by 435 milliseconds
 
-I built **PAI**, a local AI assistant on my Mac. I gave three models the same 20 Python repairs, one attempt each. I stopped the clock when a tested diff was ready for me to review.
+I built **PAI**, a local assistant on my Mac, to propose changes I can review. On one DeepSeek run, the final test recheck finished at **89.884 s**. I couldn't see the verified diff until **120.435 s**.
+
+How much of that wait would a faster model fix? I timed the same 20 synthetic repairs on each setup, one attempt per task. The clock ran from request acceptance to a tested diff on screen.
 
 | Ready within | Mistral | DeepSeek | Qwen4 |
 |---|---:|---:|---:|
@@ -14,11 +16,11 @@ I built **PAI**, a local AI assistant on my Mac. I gave three models the same 20
 | 3 minutes | **19/20** | 18/20 | 14/20 |
 | 5 minutes | 19/20 | **20/20** | 14/20 |
 
-**One extra minute cut an 11-patch gap to one.** The last difference came down to a test Mistral wrote for its own patch. Both implementations passed the fixed checks. I’d inspect that test before picking a winner.
+At two minutes, **11 more DeepSeek patches had cleared the recheck** but were still on their way to the screen. A minute later the gap was down to one. I'd instrument the shutdown and integrity checks before switching models.
 
-[Change the deadline](https://jiro227097.github.io/Jiro227097/?lang=en#pai) · [日本語で試す](https://jiro227097.github.io/Jiro227097/?lang=ja#pai) · [Methods and limits](https://github.com/Jiro227097/Jiro227097/tree/main/benchmarks/pai) · [Recount the results in Python](https://github.com/Jiro227097/Jiro227097/blob/main/benchmarks/pai/results.py)
+[Move the deadline](https://jiro227097.github.io/Jiro227097/?lang=en#pai) · [日本語で試す](https://jiro227097.github.io/Jiro227097/?lang=ja#pai) · [Inspect all 60 timings in Python](https://github.com/Jiro227097/Jiro227097/blob/main/benchmarks/pai/deadlines.py) · [Methods and limits](https://github.com/Jiro227097/Jiro227097/tree/main/benchmarks/pai)
 
-Across 60 attempts on synthetic tasks, 53 reached review. All 60 left the originals unchanged. The study ended before approval. GLM stayed unloaded under my memory limit.
+I discarded the 53 changes that reached review. All 60 attempts left the originals intact. I left GLM out because its projected memory use exceeded my limit.
 
 Two other findings changed what I check before using an answer.
 
@@ -45,6 +47,9 @@ I then tested **four local models with Codex CLI and Claude Code** on one return
 From this repository’s root, with Python 3.9+ and the standard library, run
 
 ```sh
+python3 benchmarks/pai/deadlines.py
+python3 benchmarks/pai/deadlines.py --test
+python3 benchmarks/pai/deadlines.py --page docs/index.html
 python3 benchmarks/pai/results.py --page docs/index.html
 python3 pai_order_check.py
 python3 benchmarks/pai/verify.py
