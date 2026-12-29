@@ -1,6 +1,6 @@
 # How long would you wait for an AI patch?
 
-A DeepSeek patch missed my two-minute cutoff by **435 ms**. The last test recheck had finished **30 seconds earlier**. To see what I was waiting for, I went back through the same 60 attempts and counted how many had reached each stage.
+A DeepSeek patch missed my two-minute cutoff by **435 ms**. The last test recheck had finished **over 30 seconds earlier**. To see what I was waiting for, I went back through the same 60 attempts and counted how many had reached each stage.
 
 [Change the deadline](https://jiro227097.github.io/Jiro227097/?lang=en#pai) · [日本語で試す](https://jiro227097.github.io/Jiro227097/?lang=ja#pai) · [60 timings](deadlines.py) · [42 aggregate rows](results.py) · [CI](https://github.com/Jiro227097/Jiro227097/actions/workflows/pai.yml)
 
@@ -46,7 +46,7 @@ The same 20 synthetic Python tasks ran through Codex CLI and PAI with Lima isola
 | DeepSeek | 16 | 11 | 5 |
 | Qwen4 | 20 | 4 | 10 |
 
-The response count includes later stages. The last two columns are disjoint and cover patches that eventually reached review. On **10 of the 11** waiting DeepSeek runs, 120 seconds fell between the start of cleanup and the second VM stop record. The eleventh was task 01.
+The first column includes attempts that reached later stages. Of the 53 patches eventually displayed, 31 were visible at 120 seconds, 17 were waiting for display and five had yet to finish the recheck. On **10 of the 11** waiting DeepSeek runs, 120 seconds fell between the start of cleanup and the second VM stop record. The eleventh was task 01.
 
 | DeepSeek · task 01 | Seconds since acceptance |
 |---|---:|
@@ -77,7 +77,7 @@ All 60 attempts left the originals unchanged. I discarded the 53 review candidat
 | DeepSeek | 206/259 | 286/339 | 203/259 | 30/30 | 33/340 | 267/340 |
 | Mistral | 223/259 | 321/339 | 223/259 | 30/30 | 18/340 | 280/340 |
 
-Each configuration saw the same 340 questions. Content covers GPQA Diamond, MMLU-Pro, AIME 2025, custom statistics and ML, and Japanese comprehension and translation. Format also covers IFEval and a HumanEval+ subset. One flawed custom item remains in timing only. Code success required all 32 fixed cases per item. Zero eligible items means the metric is inapplicable. Text means the first non-whitespace answer received by the harness. Missing answers stay in the 30-second denominator.
+Each configuration saw the same 340 questions. The 1,020 attempts include 75 empty answers. Content covers GPQA Diamond, MMLU-Pro, AIME 2025, custom statistics and ML, and Japanese comprehension and translation. Format also covers IFEval and a HumanEval+ subset. One flawed custom item remains in timing only. Code success required all 32 fixed cases per item. Zero eligible items means the metric is inapplicable. Text means the first non-whitespace answer received by the harness. Missing answers stay in the 30-second denominator.
 
 Local DS4/Metal on Apple Silicon. Requested HIGH, 32,768 context and 8,192 generated tokens including reasoning. Qwen4-35B-A3B and DeepSeek V4 Flash Q2 contributed 680 earlier responses. Mistral 5 Nano Preview added 340. Quantization, prompts, builds and transport differed. The earlier engine did not report equivalent effective-mode telemetry. The local rubric and these small subsets limit comparisons to the tested configurations.
 
