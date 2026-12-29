@@ -41,7 +41,7 @@ My two-minute cutoff made one example stand out. Was that delay unusual? I subtr
 
 A similar wait appears in every configuration. That gives me a place to look before I spend time changing models.
 
-### A closer look at the 17 already rechecked at two minutes
+### The 17 patches still waiting for display at two minutes
 
 The public data includes extra timestamps for the 17 attempts where **recheck â‰¤ 120 s < display**. Here is how their waits break down. Run `python3 deadlines.py` to recalculate both tables.
 
@@ -53,7 +53,7 @@ The public data includes extra timestamps for the 17 attempts where **recheck â‰
 
 Across these 17 attempts, the middle interval accounts for **496.272 of 512.430 seconds** of total waiting time (96.85%). I summed intervals before dividing. Adding the three medians would give a different quantity.
 
-Two cautions matter. The cutoff selects for waits that span two minutes. The other 36 displayed attempts have a median wait of 29.602 seconds, but this dataset lacks their intermediate markers. Also, the cleanup interval includes multiple operations. A stop record alone cannot tell me which call took the time or how much I could save.
+Two cautions matter. I selected waits that crossed the 120-second cutoff. The other 36 displayed attempts have a median wait of 29.602 seconds, but this dataset lacks their intermediate markers. Also, the cleanup interval includes multiple operations. A stop record alone cannot tell me which call took the time or how much I could save.
 
 ### What I would measure next
 
