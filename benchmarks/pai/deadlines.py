@@ -2,7 +2,7 @@
 
 Run with Python 3.9+ and no dependencies. Use --test for regression checks
 or --json for the compact portfolio extract. Use --page docs/index.html
-to compare the embedded observations with this redacted snapshot.
+to compare the observations and bilingual cleanup totals with this snapshot.
 It cannot rerun inference or establish the correctness of an unseen patch.
 
 Each clock starts when the harness accepts one task. "Answer" ends at CLI
@@ -14,6 +14,7 @@ patches were discarded. No human approval or deployment was evaluated.
 import argparse
 import json
 import math
+import re
 import statistics
 import unittest
 from collections import Counter
@@ -277,14 +278,19 @@ def snapshot():
 
 
 class SnapshotParser(HTMLParser):
-    """Read one inline JSON block without interpreting any page scripts."""
+    """Read one snapshot and collect inline source without executing it."""
 
     def __init__(self):
         super().__init__()
         self.active = False
         self.data = None
+        self.inline = []
+        self.in_script = False
 
     def handle_starttag(self, tag, attrs):
+        if tag == "script" and not attrs:
+            self.inline.append([])
+            self.in_script = True
         if ("id", "pai-deadlines") not in attrs:
             return
         fields = dict(attrs)
@@ -297,10 +303,13 @@ class SnapshotParser(HTMLParser):
     def handle_data(self, data):
         if self.active:
             self.data.append(data)
+        if self.in_script:
+            self.inline[-1].append(data)
 
     def handle_endtag(self, tag):
         if tag == "script":
             self.active = False
+            self.in_script = False
 
 
 def strict_json(text):
@@ -319,7 +328,7 @@ def strict_json(text):
                       parse_float=lambda n: ("float", Decimal(n)))
 
 
-def check_page(html):
+def check_snapshot(html):
     page = SnapshotParser()
     page.feed(html)
     page.close()
@@ -327,16 +336,57 @@ def check_page(html):
         raise ValueError("Missing or incomplete pai-deadlines script")
     if strict_json("".join(page.data)) != strict_json(snapshot()):
         raise ValueError("Embedded deadlines differ from the published trials")
+    return page
+
+
+def cleanup_claims():
+    """Use unrounded elapsed seconds. The denominator includes the entire wait."""
+    selected = [t for t in TRIALS if waiting(t)]
+    n = len(selected)
+    total = sum(elapsed(t.verify, t.review) for t in selected)
+    window = sum(part[1] for part in cleanup_intervals(TRIALS, CLEANUP))
+    return {
+        "ja": (f"2分時点で再検査済み・表示待ちの{n}件",
+               f"この{n}件の待ち時間の合計{total:.2f}秒のうち{window:.2f}秒が、"
+               "終了処理の開始から2回目の仮想マシン停止記録まで"),
+        "en": (f"For {n} patches that had passed the recheck but were still waiting at two minutes",
+               f"Of their combined {total:.2f} seconds of waiting, {window:.2f} fell between "
+               "the start of cleanup and the second virtual machine stop record"),
+    }
+
+
+def check_cleanup_text(lang, text):
+    first, second = cleanup_claims()[lang]
+    if text.count(first) != 1 or text.count(second) != 1 or text.index(first) > text.index(second):
+        raise ValueError(f"docs/index.html [cleanup {lang}] expected '{first} … {second}', got {text!r}")
+
+
+def check_page(html):
+    page = check_snapshot(html)
+    # Check the two arguments independently, even when only Python is available.
+    # claims.py also exercises the rendered text and slider in the checkout.
+    pattern = re.compile(
+        r"^function displayWaits\(\)\s*\{(.*?)^\}", re.M | re.S)
+    blocks = [body for script in page.inline for body in pattern.findall("".join(script))]
+    if len(blocks) != 1:
+        raise ValueError("Expected one displayWaits function in docs/index.html")
+    phrases = re.findall(
+        r"^\s*const selected\s*=\s*l\(\s*'([^'\n]*)'\s*,\s*'([^'\n]*)'\s*\);\s*$",
+        blocks[0], re.M)
+    if len(phrases) != 1:
+        raise ValueError("Expected one bilingual cleanup explanation in displayWaits")
+    for lang, text in zip(("ja", "en"), phrases[0]):
+        check_cleanup_text(lang, text)
 
 
 class Checks(unittest.TestCase):
-    def test_page(self):
+    def test_snapshot(self):
         tag = '<script type="application/json" id="pai-deadlines">'
         body = snapshot()
         valid = tag + body + "</script>"
         pretty = json.dumps(json.loads(body), indent=2)
-        check_page(tag + pretty + "</script>")
-        check_page('<script>/* ignored */</script>' + valid)
+        check_snapshot(tag + pretty + "</script>")
+        check_snapshot('<script>/* ignored */</script>' + valid)
         for bad in ("", valid + valid, tag + body, tag + "</script>", "<!--" + valid + "-->",
                     valid.replace("application/json", "text/javascript"),
                     valid.replace('{"models"', '{"models":[],"models"'),
@@ -346,7 +396,28 @@ class Checks(unittest.TestCase):
                     valid.replace("[0,1,", "[0,1.0,", 1),
                     valid.replace("65.258405", "65.258405000000001", 1),
                     valid.replace('"ready"', '"suite"', 1)):
-            self.assertRaises(ValueError, check_page, bad)
+            self.assertRaises(ValueError, check_snapshot, bad)
+
+    def test_cleanup_copy(self):
+        claims = cleanup_claims()
+        ja, en = (" … ".join(claims[lang]) for lang in ("ja", "en"))
+        prose = f"const selected=l('{ja}','{en}');"
+        tag = '<script type="application/json" id="pai-deadlines">' + snapshot() + "</script>"
+
+        def page(code):
+            return tag + "<script>\nfunction displayWaits(){\n" + code + "\n}\n</script>"
+
+        check_page(page(prose))
+        for old, new in (("496.27秒", "996.27秒"), ("496.27 fell", "996.27 fell"),
+                         ("512.43秒", "512.43分"), ("seconds of", "minutes of"),
+                         ("この17件", "この16件"), ("For 17", "For 18"),
+                         ("two minutes", "three minutes"), ("second virtual", "first virtual")):
+            with self.subTest(old=old):
+                self.assertIn(old, prose)
+                self.assertRaises(ValueError, check_page, page(prose.replace(old, new)))
+        for bad in ("", prose + "\n" + prose, prose.replace(ja, en),
+                    prose.replace("512.43", "X").replace("496.27", "512.43").replace("X", "496.27")):
+            self.assertRaises(ValueError, check_page, page(bad))
 
     def test_deadlines(self):
         validate(reversed(TRIALS), CLEANUP)
@@ -434,6 +505,6 @@ if __name__ == "__main__":
             check_page(args.page.read_text(encoding="utf-8"))
         except (OSError, ValueError) as exc:
             parser.error(str(exc))
-        print("Portfolio matches the 60 recorded trials.")
+        print("Portfolio matches the recorded trials and both cleanup explanations (ja/en).")
     else:
         report()
