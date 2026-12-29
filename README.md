@@ -1,14 +1,22 @@
 # Jiro Fujisawa
 
-**Applied AI & Commercial Analytics** · [Interactive portfolio](https://jiro227097.github.io/Jiro227097/) · [日本語](https://jiro227097.github.io/Jiro227097/?lang=ja)
+I started as a medical rep and later led hematology sales teams in Japan. Today I work in Commercial Operations in healthcare. I build tools for decisions I used to make in the field, and a local AI assistant called **PAI** that helps me with code.
 
-I led hematology sales teams in Japan. Now I work in Commercial Operations in healthcare, building the tools I wanted when I had to [plan field visits](https://jiro227097.github.io/Jiro227097/?lang=en#crm) and allocate a marketing budget.
+[Try the demos](https://jiro227097.github.io/Jiro227097/?lang=en) · [日本語で見る](https://jiro227097.github.io/Jiro227097/?lang=ja) · [LinkedIn](https://www.linkedin.com/in/jiro-fujisawa-09b748232/)
 
-## A Python patch missed my deadline by 435 milliseconds
+| A question I wanted to answer | Try it | Inspect the work |
+|---|---|---|
+| Who gets left out of a sales visit report? | [Plan a day in the field](https://jiro227097.github.io/Jiro227097/?lang=en#crm) | [Why the denominator matters](https://jiro227097.github.io/Jiro227097/?lang=en) |
+| Would I move budget from social to video? | [Change the allocation](https://jiro227097.github.io/Jiro227097/?lang=en#mmm) | [PyMC model and backtests](https://github.com/Jiro227097/pymc-marketing-mix) |
+| When can I actually review an AI patch? | [Move the deadline](https://jiro227097.github.io/Jiro227097/?lang=en#pai) | [Recount 60 attempts](https://github.com/Jiro227097/Jiro227097/blob/main/benchmarks/pai/deadlines.py) |
 
-I built **PAI**, a local assistant on my Mac, to propose changes I can review. On one DeepSeek run, the final test recheck finished at **89.884 s**. I couldn't see the verified diff until **120.435 s**.
+## The tests were done. Why was I still waiting?
 
-How much of that wait would a faster model fix? I timed the same 20 synthetic repairs on each setup, one attempt per task. The clock ran from request acceptance to a tested diff on screen.
+One DeepSeek patch passed its final recheck at **89.884 seconds**. I saw the verified change at **120.435 seconds**, just outside my two-minute cutoff. I went back through the other attempts to see how often that happened.
+
+Across **all 53 patches** that reached the screen, the wait after the recheck was **29.08 to 31.08 seconds**. It showed up with all three models. My next measurement would be inside PAI’s cleanup and verification steps. I don’t yet know how much of that wait I can remove safely.
+
+Each setup had one attempt at the same 20 synthetic Python tasks on my Mac. The clock ran from request acceptance to a tested change on screen.
 
 | Ready within | Mistral | DeepSeek | Qwen4 |
 |---|---:|---:|---:|
@@ -16,13 +24,13 @@ How much of that wait would a faster model fix? I timed the same 20 synthetic re
 | 3 minutes | **19/20** | 18/20 | 14/20 |
 | 5 minutes | 19/20 | **20/20** | 14/20 |
 
-At two minutes, **11 more DeepSeek patches had cleared the recheck** but were still on their way to the screen. A minute later the gap was down to one. I'd instrument the shutdown and integrity checks before switching models.
+At two minutes, another **11 DeepSeek patches** had already cleared the recheck. By three minutes the gap between Mistral and DeepSeek was down to one. They made the deadline on 17 of the same tasks.
 
-[Move the deadline](https://jiro227097.github.io/Jiro227097/?lang=en#pai) · [日本語で試す](https://jiro227097.github.io/Jiro227097/?lang=ja#pai) · [Inspect all 60 timings in Python](https://github.com/Jiro227097/Jiro227097/blob/main/benchmarks/pai/deadlines.py) · [Methods and limits](https://github.com/Jiro227097/Jiro227097/tree/main/benchmarks/pai)
+[Follow the timing analysis](https://github.com/Jiro227097/Jiro227097/tree/main/benchmarks/pai#where-did-the-30-seconds-go) · [Run the checks](https://github.com/Jiro227097/Jiro227097/tree/main/benchmarks/pai#recount-the-results) · [CI](https://github.com/Jiro227097/Jiro227097/actions/workflows/pai.yml)
 
 I discarded the 53 changes that reached review. All 60 attempts left the originals intact. I left GLM out because its projected memory use exceeded my limit.
 
-Two other findings changed what I check before using an answer.
+### Two more checks I care about
 
 - **1,020 local trials, including 75 empty answers.** On 259 shared questions, Mistral led Qwen4 by six correct answers (223 vs. 217). Requiring the requested format as well widened that gap to 55 (223 vs. 168).
 - **80 fresh retrieval questions.** BGE-M3 with the BGE reranker found the target in the top three on 60/60 answerable questions. The selected citation supported the answer on 50/60. It also offered a citation on seven of the 20 questions with no supporting text.
@@ -74,4 +82,8 @@ The [Jev adapter](https://github.com/Jiro227097/branch-match-lab/blob/main/jev.p
 
 ---
 
-I choose the problems, write the acceptance criteria and decide what to ship. AI assistants help me compare designs, implement them and look for counterexamples. The three studies above are public. Five other repositories, including PAI itself, remain private.
+### What I decide and where I use AI
+
+I set the review rules. For example, a patch can pass every public test and still put the wrong customer first. I keep a separate ordering check and hold the change if it fails. [Try the two implementations](https://jiro227097.github.io/Jiro227097/?lang=en#queue).
+
+I use AI assistants to compare designs, implement code, run tests and look for counterexamples. The three studies above include runnable code and synthetic data. The public PAI tools let you check the recorded results. PAI itself and four other repositories are private.
