@@ -7,21 +7,65 @@ from pathlib import Path
 import random
 import re
 
-import generate as g
-import field
-import mix
+if __package__:
+    from . import field, mix, sequence
+    from . import generate as g
+else:
+    import field
+    import generate as g
+    import mix
+    import sequence
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "docs" / "commercial" / "index.html"
 BLOCK = re.compile(r'(<script id="study-data" type="application/json">)(.*?)(</script>)', re.S)
 SEED = 2027
+VISIT_START = g.CUTOFF - 12
+
+
+def coverage(data):
+    """Pool by summing stratum counts, not by averaging percentages.
+
+    The denominator includes sites with no activity. Reach means any recorded
+    contact, including webinar attendance, not permission to contact a site.
+    """
+    obs = g.snapshot(data, g.CUTOFF)
+    buyers = {o["facility_id"] for o in obs["orders"] if o["quantity"] > 0}
+    reached, visits = set(), collections.Counter()
+    for event in obs["contacts"]:
+        if event["week"] >= VISIT_START:
+            fid = event["facility_id"]
+            reached.add(fid)
+            if event["kind"] == "visit":
+                visits[fid] += 1
+
+    def tally(sites):
+        bins = [0, 0, 0, 0]
+        for fid in sites:
+            bins[min(3, visits[fid])] += 1
+        return dict(n=len(sites), visits=bins, reachable=len(sites & reached))
+
+    groups = {(r, k): set() for r in g.REGIONS for k in ("hospital", "clinic")}
+    roster = set()
+    for site in obs["facilities"]:
+        fid = site["facility_id"]
+        if fid in roster:
+            raise ValueError("Duplicate facility in coverage roster")
+        roster.add(fid)
+        groups[site["region"], site["kind"]].add(fid)
+    if (buyers | reached) - roster:
+        raise ValueError("Unlisted facility in coverage records")
+    return dict(start=VISIT_START, end=g.CUTOFF, rows=[
+        dict(region=r, kind=k, all=tally(sites), eligible=tally(sites - buyers))
+        for (r, k), sites in groups.items()
+    ])
 
 
 def pools(obs):
     """Disjoint scenario pools, not a prediction of who will attend a future event."""
     rng = random.Random(9041)
     counts = collections.Counter(e["facility_id"] for e in obs["contacts"]
-                                 if e["kind"] == "visit" and 144 <= e["week"] <= 156)
+                                 if e["kind"] == "visit" and VISIT_START <= e["week"] <= g.CUTOFF)
     facilities = obs["facilities"]
     has_order = {o["facility_id"] for o in obs["orders"] if o["quantity"] > 0}
     regions = []
@@ -43,7 +87,7 @@ def pools(obs):
 
 def report(export=None):
     base = g.generate(seed=SEED, world="base")
-    obs = g.snapshot(base, 156)
+    obs = g.snapshot(base, g.CUTOFF)
     if export is not None:
         export.mkdir(parents=True, exist_ok=True)
         for key in ("facilities", "hcps", "orders", "contacts", "marketing"):
@@ -56,6 +100,8 @@ def report(export=None):
         "product": "AM-01", "seed": SEED, "cut": 156, "end": 169,
         "counts": {k: len(obs[k]) for k in ("facilities", "hcps", "contacts", "orders", "marketing")},
         "regions": pools(obs),
+        "coverage": coverage(base),
+        "sequence": sequence.analyze(base),
         "mix": mix.analyze(base),
         "field": field.analyze(base, g.generate(seed=SEED, world="null"))
     }
