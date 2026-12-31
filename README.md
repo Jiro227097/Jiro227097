@@ -2,15 +2,26 @@
 
 I started as a medical rep in Japan and went on to lead hematology sales teams. I now build AI and analytics tools in healthcare Commercial Operations.
 
-When a team adds a new campaign, my first question is **which visits will we give up to make time for it?**
+Every new campaign used to leave me with the same question. **Which visits will we give up to make time for it?**
 
 [Portfolio](https://jiro227097.github.io/Jiro227097/?lang=en) · [日本語](https://jiro227097.github.io/Jiro227097/?lang=ja) · [LinkedIn](https://www.linkedin.com/in/jiro-fujisawa-09b748232/)
 
-## Aomisaki Pharma · A quarterly planning exercise
+## Aomisaki Pharma · Plan the next quarter
 
-**Nine hours left, yet 14 sites still need a call.** In this fictional company, four regional teams share 100 extra hours. One team runs out of time while three have hours to spare. Try letting another region help. Then look at the visits the teams gave up to make this plan work.
+**Nine hours to spare, yet 14 sites still need a call.** One region runs out of time after a webinar. Let another team help and all 120 requests fit. The catch is what the plan has already displaced. First and third visits fall from 80 to 44.
 
-[Try the 14-site gap](https://jiro227097.github.io/Jiro227097/commercial/?lang=en&plan=regional) · [日本語で試す](https://jiro227097.github.io/Jiro227097/commercial/?lang=ja&plan=regional) · [Rebuild the synthetic case](commercial/README.md) · [CI](https://github.com/Jiro227097/Jiro227097/actions/workflows/commercial.yml)
+[Run the meeting](https://jiro227097.github.io/Jiro227097/commercial/board.html?lang=en&case=gap) · [日本語で試す](https://jiro227097.github.io/Jiro227097/commercial/board.html?lang=ja&case=gap) · [Reproduce the case](commercial/README.md) · [CI](https://github.com/Jiro227097/Jiro227097/actions/workflows/commercial.yml)
+
+I built one fictional company so sales, marketing and finance could challenge the same plan. All records are synthetic. The model estimates marketing outcomes separately from the value we might assign to a visit.
+
+| At the meeting | What I would check |
+| --- | --- |
+| [Can we fund five hires?](https://jiro227097.github.io/Jiro227097/commercial/board.html?lang=en&case=expand#review) | A 20% webinar cut frees ¥6m. Five more reps cost ¥12.5m in quarterly salary alone. [Redraw territories](https://jiro227097.github.io/Jiro227097/commercial/board.html?lang=en&case=expand#field) and check the [bonus pool](https://jiro227097.github.io/Jiro227097/commercial/board.html?lang=en&case=expand#ic). |
+| [Where should the ¥6m go?](https://jiro227097.github.io/Jiro227097/commercial/board.html?lang=en&case=trim#mix) | Compare five channels, downside risk and whether a new mix resembles anything we have observed. |
+| [Is contact history useful?](https://jiro227097.github.io/Jiro227097/commercial/board.html?lang=en#activity) | Adding one more week improved held-out log loss in 20 of 20 simulations overall, but only 3 of 20 after a visit followed by a webinar. |
+| [Can an assistant check my numbers?](https://jiro227097.github.io/Jiro227097/commercial/board.html?lang=en#ask) | Try a supported question in English or Japanese. The [read-only MCP tools](commercial/pai.mjs) call the same engine. The browser runs locally without a language model. |
+
+### Inside the field plan
 
 | Decision | What I tested |
 | --- | --- |
