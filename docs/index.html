@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI/ML × Commercial Excellence | Jiro Fujisawa</title>
-<meta name="description" content="Explore Jiro Fujisawa’s work in commercial operations, from branch matching and contract retrieval to Bayesian marketing mix models and local AI.">
+<meta name="description" content="Jiro Fujisawa builds AI and analytics tools for healthcare sales and marketing. Try a field planning case or inspect the code and local AI tests.">
 <meta property="og:title" content="AI/ML × Commercial Excellence">
-<meta property="og:description" content="Plan a day of field visits, move a marketing budget or explore the tests I run on my local AI assistant. Demos in English and Japanese.">
+<meta property="og:description" content="A regional team runs out of time while nine hours go unused. Explore a synthetic pharma case, contact sequences, budget decisions and local AI trials.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jiro227097.github.io/Jiro227097/">
 <link rel="canonical" href="https://jiro227097.github.io/Jiro227097/">
@@ -236,19 +236,6 @@ html:lang(ja) #heroTitle{font-size:clamp(2rem,4.38vw,4.1rem)}
  .paiRun .grid span,.paiRun .grid .label{font-size:.8rem}.paiRun .trial::before{width:6px;height:6px}
  .paiRun .switcher{gap:6px}.paiRun .switcher button{font-size:.85rem}
 }
-/* Three ways into the portfolio. Keep the live roster example usable on its own. */
-.hero{gap:6%;grid-template-columns:1.05fr 1fr;padding-block:clamp(40px,5vw,76px)}
-#heroTitle{font-size:clamp(2.7rem,5vw,4.25rem);line-height:1.07;text-wrap:balance}
-html:lang(ja) #heroTitle{font-size:clamp(1.9rem,3.82vw,3.38rem);line-height:1.3;letter-spacing:-.04em}
-.pitch #intro{max-width:31em;font-size:1.05rem;line-height:1.72}
-.caseLink{margin-top:20px;background:#6be6df;color:#071527;font-weight:650;line-height:1.45;border-radius:7px;padding:13px 16px;display:inline-flex;align-items:center;gap:12px}
-.caseLink::after{content:'→';margin-left:auto}.caseLink:hover{background:#cfe5ff;color:#071425}
-.entrances{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
-.entrances a,.entrances #buildLink{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 13px;border-radius:7px;border:1px solid #425a78;line-height:1.35;color:#dce7fa;font-weight:600;font-size:.925rem;margin:0;text-decoration:none;background:#101d30}
-.entrances #buildLink{border-color:#4d7b87;color:var(--aqua)}
-.entrances a::after{content:'↘';font-size:1rem;font-weight:400}
-.entrances a:hover,.entrances #buildLink:hover{background:#cfe5ff;border-color:#cfe5ff;color:#071425}
-.pitch #how{margin:18px 0 0;display:inline-block;font-size:.92rem}
 .launchCase{padding:clamp(16px,2.4vw,30px);border:1px solid #2b415e;border-radius:15px;background:#0d192a}
 .launchCase #chartLabel{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
 #rosterQuestion{font:500 clamp(1.45rem,2.36vw,1.94rem)/1.2 Georgia,"Yu Mincho",serif;color:#f6f8ff;letter-spacing:-.02em}
@@ -270,15 +257,94 @@ html:lang(ja) #rosterQuestion{font-family:inherit;font-size:1.21rem;line-height:
 .paiRun .waitStudy details{margin:14px 0 0;border:0;padding:0}
 .paiRun .waitStudy summary{font-size:.97rem;color:var(--aqua)}
 .paiRun .waitStudy .mini{margin:8px 0}
-@media(max-width:930px){.hero{gap:4%}.entrances a,.entrances #buildLink{font-size:.89rem;padding:9px 10px}}
-@media(max-width:780px){.hero{grid-template-columns:1fr;gap:28px}.pitch #intro{max-width:none}.launchCase{max-width:none}.launchCase #dots{max-width:470px}#heroTitle{font-size:clamp(2.2rem,8.6vw,3.8rem)}html:lang(ja) #heroTitle{font-size:clamp(1.63rem,6.7vw,2.72rem)}}
-@media(max-width:490px){.pitch #intro{font-size:.98rem}.entrances{gap:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.entrances a,.entrances #buildLink{font-size:.86rem;gap:5px;padding:10px 4px}.entrances #buildLink{grid-column:1/-1}.paiRun .waitStudy .waitChart{gap:9px 8px}.paiRun .waitChart small,.paiRun .waitChart b{font-size:.77rem}.paiRun .waitChart span{font-size:.86rem}.launchCase #legend{font-size:.82rem}}
+
+/* A single planning case, with independent studies one level below. */
+[hidden]{display:none!important}
+body{background:#0a1924;--aqua:#8ce6cd;--blue:#9fcbf8}
+header{border-color:#244051;background:#0c2330}
+.wrap{width:min(90%,1140px)}
+.nav{min-height:72px;gap:28px}.nav nav{display:flex;gap:28px}.brand{font-size:1.16rem}
+header nav a{font-weight:550}.langs{padding-left:20px}.social{font-size:.92rem}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7%;align-items:center;padding-block:clamp(44px,5vw,76px)}
+.pitch{width:auto;max-width:none}.eyebrow{color:var(--aqua);font-size:.8rem;letter-spacing:.11em}.eyebrow:before{background:currentColor}
+#heroTitle{margin:22px 0 18px;font-size:clamp(2.6rem,5vw,4.1rem);line-height:1.06;font-family:Georgia,serif;text-wrap:balance}
+html:lang(ja) #heroTitle{font-family:"Yu Mincho","Noto Serif CJK JP",serif;font-size:clamp(2rem,3.65vw,3.15rem);line-height:1.32;letter-spacing:-.03em}
+.pitch #intro{font-size:1.05rem;color:#d0e0e9;line-height:1.75;max-width:32em}
+.caseLink{display:inline-flex;align-items:center;gap:14px;line-height:1.45;margin-top:22px;background:var(--aqua);color:#0b2735;font-weight:650;padding:13px 17px;border-radius:7px}
+.caseLink:hover{background:#c6f9ec;color:#132e3e}
+.caseLink:after{content:'→';font-size:1.2rem}
+#feature{margin:0;padding:clamp(22px,2.4vw,34px);background:#f2f8f6;color:#102d3a;border-radius:16px;font-variant-numeric:tabular-nums}
+#feature small{font-size:.79rem;font-weight:650;color:#086e68;letter-spacing:.06em}
+#feature h2{font-size:clamp(1.4rem,2.1vw,1.79rem);margin:10px 0;line-height:1.33;letter-spacing:-.026em;text-wrap:balance}
+#feature p{color:#425f66;font-size:.94rem;line-height:1.55;margin-bottom:15px}
+.capacity{display:grid;grid-template-columns:5.2em 1fr 4.7em;gap:10px;align-items:center;font-size:.88rem;margin:8px 0}
+.capacity div{display:flex;height:13px;border-radius:3px;overflow:hidden;background:#e1eae8}
+.capacity i{background:#0b7b74}.capacity .unmet{background:repeating-linear-gradient(120deg,#ffd3ac 0 4px,#cc622e 4px 7px)}
+.capacity b{text-align:right}
+#feature figcaption{display:flex;justify-content:space-between;align-items:center;gap:9px 15px;flex-wrap:wrap;padding-top:14px;border-top:1px solid #c8d9d6;margin-top:18px;font-size:.93rem}
+#feature button{font-weight:650;font-size:.9rem;text-decoration:underline;text-underline-offset:4px;color:#00645d;padding:4px 0}
+#capStatus{font-weight:650}#feature button:focus-visible{outline-color:#125559}
+#topics{border-top:1px solid #29404b;padding:27px 0 38px}
+#paths{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+#paths a{display:block;position:relative;min-width:0;padding:0 12px 5px 0}
+#paths a span{display:block;color:var(--aqua);font-size:.83rem;font-weight:570;margin-bottom:7px}
+#paths a b{font-size:1.05rem;line-height:1.48;font-weight:600;display:block}
+#paths a b:after{content:' ↗';color:#8edac6}
+#topicsTitle{font-size:.94rem;font-weight:500;color:#c2d2dd;letter-spacing:.01em;margin-bottom:21px}
+.work{background:#0c2130;border-block:1px solid #243e4f;padding:41px 0}
+.work h2,.bio h2{font-size:1.75rem}
+#note{font-size:.97rem;color:#b8c9d2;margin:7px 0 20px}
+#menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+#menu .area{background:#102b3b;display:block;min-width:0;margin:0;border:1px solid #355064;padding:0;border-radius:10px}
+.area summary{display:block;position:relative;padding:18px 36px 18px 18px;list-style:none;font-weight:630;color:#edf9ff;font-size:1.08rem}
+.area summary::-webkit-details-marker{display:none}.area summary:hover,.area[open] summary{color:var(--aqua)}
+.area summary:after{content:'+';position:absolute;right:16px;top:14px;color:var(--aqua);font-size:1.35rem;font-weight:400}
+.area[open] summary:after{content:'−'}
+.area summary small{display:block;color:#bed1dc;font-size:.86rem;font-weight:400;line-height:1.55;margin-top:5px}
+.area .project{width:100%;padding:12px 15px;border-radius:4px;gap:10px;justify-content:flex-start}
+.area .project svg{width:19px;display:block}.area .project strong{font-size:.95rem}.area .project small{display:block;font-size:.79rem;color:#c0d2e4;margin-top:3px}
+#study{margin:18px auto 0;max-width:900px;padding:clamp(17px,3.2vw,38px)}
+#study a{overflow-wrap:anywhere}.studyTools{display:flex;gap:14px;flex-wrap:wrap;letter-spacing:0}
+#closeCase{color:var(--aqua);font-size:.9rem}
+#roster{margin:24px 0 0}#roster .ledger{margin:12px auto 0;max-width:540px}
+#note,#author{line-height:1.6}.bio{padding:56px 0;grid-template-columns:28% 1fr;gap:6%}
+.bio p,.bio #call,.bio #disclosure{font-size:1.025rem;line-height:1.8;color:#d1dfe9}
+.bio p+p{margin-top:17px}.bio details{margin-top:23px}.bio details p{margin-top:12px}
+.contacts{margin-top:24px}
+#work,#about,#study{scroll-margin-top:12px}
+@media(max-width:1000px){.hero{gap:4%}.nav{gap:18px}.nav nav{gap:17px}.brand{font-size:1.06rem}.langs{padding-left:12px}.capacity{gap:6px}#paths{gap:16px}#paths a b{font-size:1rem}}
+@media(max-width:850px){
+ .hero{grid-template-columns:1fr;padding:33px 0;gap:27px}
+ .pitch #intro{max-width:none}.wrap{width:min(91%,700px)}
+ #heroTitle br{display:none}#heroTitle br:after{content:' '}
+ html:lang(ja) #heroTitle{font-size:clamp(1.73rem,5vw,2.68rem)}
+ #heroTitle{font-size:clamp(2rem,6vw,3.05rem);margin-block:16px}
+ .caseLink{margin-top:16px}.social{display:none}
+ #paths{grid-template-columns:1fr 1fr;gap:21px 16px}
+ #menu{grid-template-columns:1fr;gap:9px}.area summary{padding:12px 34px 12px 15px}
+ .bio{grid-template-columns:1fr;gap:16px;padding-block:38px}#feature{width:100%}
+}
+@media(max-width:600px){
+ .nav{display:grid;gap:6px 10px;grid-template-columns:auto 1fr;padding:12px 0 9px}
+ .nav nav{grid-column:1/3;grid-row:2;justify-content:start;gap:27px;font-size:.84rem}.brand{gap:6px}
+ .langs{border:none;justify-self:end;font-size:.88rem}.nav .langs button{font-size:.84rem}
+ .hero{gap:24px;padding:27px 0}.pitch #intro{font-size:.96rem}
+ #feature{padding:18px}#feature h2{font-size:1.36rem}
+ #feature p{font-size:.9rem}.capacity{font-size:.82rem;grid-template-columns:4.5em 1fr 4.5em}
+ .caseLink{font-size:.91rem;padding:11px 14px}.eyebrow{font-size:.73rem;letter-spacing:.06em}
+ #paths a b{font-size:.93rem}#paths a span{font-size:.77rem}#paths a{padding-right:0}
+ #topics{padding:22px 0}.work{padding:29px 0}.work h2,.bio h2{font-size:1.45rem}
+ .topline{align-items:flex-start;flex-wrap:wrap}.bio p,.bio #call,.bio #disclosure{font-size:.96rem}
+ .paiRun .waitStudy .waitChart{gap:9px 8px}.paiRun .waitChart small,.paiRun .waitChart b{font-size:.77rem}
+}
+@media(max-width:380px){html:lang(ja) #heroTitle{font-size:1.54rem}.brand{font-size:1rem}.nav nav{gap:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header id="top"><div class="wrap nav">
 <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGcgc3Ryb2tlLXdpZHRoPSI0LjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSI+PHBhdGggc3Ryb2tlPSIjNzJlNmU1IiBkPSJNMyAxNUMxNSAxNSAxOSAyIDI1IDVTMzIgMTIgMzcgOSIvPjxwYXRoIHN0cm9rZT0iIzVlYjdmZiIgZD0iTTMgMjNDMTUgMjMgMTkgMTAgMjUgMTNTMzIgMjAgMzcgMTciLz48cGF0aCBzdHJva2U9IiM1NzgyZmYiIGQ9Ik0zIDMxQzE1IDMxIDE5IDE4IDI1IDIxUzMyIDI4IDM3IDI1Ii8+PC9nPjwvc3ZnPg==" alt="" width="36" height="36">Jiro Fujisawa</a>
-<nav><a href="#pai" id="navpai">PAI lab</a><a href="#work" id="navwork">Projects</a><a href="#about" id="navabout">About</a></nav>
+<nav><a href="#about" id="navabout">About</a><a href="#work" id="navwork">Engineering</a><a href="https://github.com/Jiro227097" id="navgit">GitHub ↗</a></nav>
 <div class="langs"><button lang="ja" id="ja">日本語</button><button lang="en" id="en">EN</button></div>
 <a class="social" href="https://www.linkedin.com/in/jiro-fujisawa-09b748232/" target="_blank" rel="noopener"><b aria-hidden="true">in</b>LinkedIn</a>
 </div></header>
@@ -288,24 +354,27 @@ html:lang(ja) #rosterQuestion{font-family:inherit;font-size:1.21rem;line-height:
 <h1 id="heroTitle">The tools I wanted<br>in sales.</h1>
 <p id="intro"></p>
 <a class="caseLink" id="caseLink" href="./commercial/?lang=en">Can the field team cover the webinar follow-up?</a>
-<div class="entrances"><a href="#pai" id="buildLink"></a><a href="#crm" id="crmLink"><span id="explore"></span></a><a href="#mmm" id="budgetLink"></a></div>
-<a id="how" href="#about"></a></div>
-<figure class="ledger launchCase"><div id="chartLabel"></div><h2 id="rosterQuestion"></h2><p id="rosterBrief"></p><div id="dots" aria-hidden="true"></div><figcaption id="legend"></figcaption><button type="button" id="reveal" aria-expanded="false" aria-controls="lateNote"></button><p id="lateNote" hidden></p></figure>
-</section>
+</div>
+<figure id="feature">
+<small id="caseLabel"></small><h2 id="challenge"></h2><p id="situation"></p>
+<div id="capacityPlot"></div>
+<figcaption><span id="capStatus" aria-live="polite"></span><button id="helpToggle" type="button" aria-pressed="false"></button></figcaption>
+</figure></section>
+<section id="topics" class="wrap"><h2 id="topicsTitle"></h2><div id="paths"></div></section>
 <section class="work" id="work"><div class="wrap">
-<div class="heading"><h2 id="worktitle">Interactive projects</h2><span class="note" id="note"></span></div>
-<div class="sourceNav"><span id="sourceHeading">Code on GitHub</span><a target="_blank" rel="noopener" href="https://github.com/Jiro227097/Jiro227097/tree/main/benchmarks/pai">PAI ↗</a><a target="_blank" rel="noopener" href="https://github.com/Jiro227097/pymc-marketing-mix" id="modelSource">PyMC ↗</a><a target="_blank" rel="noopener" href="https://github.com/Jiro227097/branch-match-lab" id="matchSource">Branch matching ↗</a><a target="_blank" rel="noopener" href="https://github.com/Jiro227097/hybrid-rag-lab">Hybrid RAG ↗</a></div>
-<div class="layout">
-<div id="menu"></div>
-<article id="study" aria-labelledby="question" tabindex="-1">
-<div class="topline"><span id="kind"></span><button id="reset"></button></div>
+<h2 id="worktitle"></h2><p id="note"></p><div id="menu"></div>
+<article hidden id="study" aria-labelledby="question" tabindex="-1">
+<div class="topline"><span id="kind"></span><div class="studyTools"><button id="reset"></button><a id="closeCase" href="#work"></a></div></div>
 <h3 id="question"></h3><div id="controls"></div>
 <div id="out" aria-live="polite" aria-atomic="true"></div>
 <div id="evidence"></div><details id="methods"><summary id="more"></summary><div id="copy"></div></details>
-</article></div></div></section>
-<section id="about" class="wrap bio"><div><div class="eyebrow" id="author"></div><h2>Jiro Fujisawa</h2></div><div><p id="bio"></p><p id="disclosure"></p><p id="call"></p><div class="contacts"><a id="orderLink" href="#queue"></a><a href="https://www.linkedin.com/in/jiro-fujisawa-09b748232/">LinkedIn</a><a href="https://github.com/Jiro227097" id="github">GitHub profile</a></div></div></section>
+<details id="roster"><summary id="logTitle"></summary><figure class="ledger launchCase"><div id="chartLabel"></div><h4 id="rosterQuestion"></h4><p id="rosterBrief"></p><div id="dots" aria-hidden="true"></div><figcaption id="legend"></figcaption><button type="button" id="reveal" aria-expanded="false" aria-controls="lateNote"></button><p id="lateNote" hidden></p></figure></details>
+</article></div></section>
+<section id="about" class="wrap bio">
+<div><div class="eyebrow" id="author"></div><h2>Jiro Fujisawa</h2><div class="contacts"><a href="https://www.linkedin.com/in/jiro-fujisawa-09b748232/">LinkedIn</a><a href="https://github.com/Jiro227097">GitHub</a></div></div>
+<div><p id="bio"></p><p id="story"></p><p id="call"></p><details><summary id="aiRole"></summary><p id="disclosure"></p></details></div></section>
 </main>
-<footer class="wrap"><span>© 2026 Jiro Fujisawa</span><a href="#top" id="back"></a></footer>
+<footer class="wrap"><span>© Jiro Fujisawa</span><a href="#top" id="back"></a></footer>
 <noscript>Enable JavaScript to try the interactive demos. JavaScriptを有効にすると、デモを操作できます。</noscript>
 <script>
 // Static exports for the MMM, PAI and repeated-trial downloads.
@@ -1223,48 +1292,62 @@ function renderDots(){
  txt('lateNote',l('6件は訪問済みでした。記録が届いたのは締め切りの1〜6日後。残り105件についても、この期間の記録がないとしか言えません。','Six had already been visited. Their records arrived one to six days after the cutoff. For the other 105, all we know is that this window has no recorded visit.'));
 }
 el('reveal').onclick=()=>{showLate=!showLate;renderDots()};
-let state=defaultState(),idx=keys.includes(location.hash.slice(1))?keys.indexOf(location.hash.slice(1)):10;
+const selectedLab=()=>keys.indexOf(location.hash.slice(1));
+let state=defaultState(),idx=selectedLab(),help=false;
+if(idx<0&&['/pai','/pai.html','/pai/'].includes(location.pathname))idx=10;
+
+// Fixed example shared with commercial/check.mjs. Coverage belongs to the requesting region.
+function feature(){
+ const requests=[45,25,25,25],covered=help?requests:[31,25,25,25];
+ const reached=covered.reduce((a,b)=>a+b,0),remaining=100-20-24*.75-reached*.5;
+ txt('caseLabel',l('蒼岬ファーマ　/　架空の製薬会社','AOMISAKI PHARMA  /  FICTIONAL CASE'));
+ txt('challenge',help?l('他地域の応援で、120施設すべてに対応。','Shared calls reach all 120 sites.') : l('全国で9時間余るのに、なぜ14施設に連絡できない？','Nine hours to spare. Why would 14 sites miss a call?'));
+ txt('situation',help?l('他の3地域がオンラインで14件を分担。100時間の枠のうち98時間を使います。','The other three regions share 14 calls remotely. Together the teams use 98 of 100 hours.') : l('講演会後のフォロー依頼は120件。地域ごとに営業の時間を割り当てると、地域1だけが足りません。','After a webinar, 120 sites ask for a call. Each region has the same time budget. Only Region 1 runs out.'));
+ el('capacityPlot').innerHTML=covered.map((n,i)=>'<div class="capacity"><span>'+l('地域','Region ')+(i+1)+'</span><div aria-hidden="true"><i style="width:'+100*n/45+'%"></i><i class="unmet" style="width:'+100*(requests[i]-n)/45+'%"></i></div><b>'+n+' / '+requests[i]+'</b></div>').join('');
+ txt('capStatus',l('対応 '+reached+'件　残り'+remaining+'時間',reached+' calls · '+remaining+' hours left'));
+ txt('helpToggle',help?l('応援をやめる','Use local teams only'):l('他地域から応援する','Share calls across regions'));
+ el('helpToggle').setAttribute('aria-pressed',String(help));
+ el('caseLink').href='./commercial/?lang='+document.documentElement.lang+'&plan=regional'+(help?'&help=1':'');
+}
+el('helpToggle').onclick=()=>{help=!help;feature()};
 function shell(){
  document.documentElement.lang=l('ja','en');
- for(const k of ['ja','en']) el(k).setAttribute('aria-pressed',document.documentElement.lang===k);
- txt('navwork',l('プロジェクト','Projects'));txt('navabout',l('自己紹介','About'));
- el('heroTitle').innerHTML=l('営業の頃、<br>欲しかった道具。','The tools I wanted<br>in sales.');
- txt('intro',l('藤澤二郎です。MRから営業責任者を経て、今は訪問計画や予算配分を考えるためのツールを作っています。自宅のMacで動くAIアシスタントも開発中です。気になるものから、触ってみてください。','I’m Jiro Fujisawa. I started as a medical rep and later led sales teams in Japan. Today I build tools for planning visits and allocating budgets. I’m also building an AI assistant that runs on my Mac.'));
- el('caseLink').href='./commercial/?lang='+document.documentElement.lang;
- txt('caseLink',l('講演会を増やしたら、営業は追いつく？','More webinars. Can the field team keep up?'));
- txt('explore',l('訪問を計画する','Plan visits'));
- txt('budgetLink',l('予算を配分する','Adjust a budget'));
+ for(const k of ['ja','en'])el(k).setAttribute('aria-pressed',document.documentElement.lang===k);
+ txt('navwork',l('技術ノート','Engineering'));txt('navabout',l('自己紹介','About'));
+ el('heroTitle').innerHTML=l('営業の頃、<br>欲しかった道具。','The tools I wanted <br>in sales.');
+ txt('intro',l('藤澤二郎です。MRとして病院を訪ね、やがて営業チームを率いるようになりました。今はAIと統計を使って、営業とマーケティングが時間と予算の使い方を一緒に考えられる道具を作っています。','I’m Jiro Fujisawa. I started as a medical rep and later led sales teams in Japan. Now I build AI and analytics tools to help sales and marketing decide where to spend their time and money.'));
+ txt('caseLink',l('蒼岬ファーマの営業計画を試す','Try the Aomisaki field plan'));
+ feature();
+ txt('topicsTitle',l('同じ会社のデータで、もう一歩掘り下げる','Four questions about the same company'));
+ const chapters=[
+  ['coverage',l('訪問対象','Coverage'),l('どの施設が訪問から漏れている？','Which sites are we missing?')],
+  ['visits',l('面談回数','Visit frequency'),l('3回目の訪問に意味はある？','Is a third visit worth it?')],
+  ['sequence',l('接触の順序 · マルコフ連鎖','Sequence · Markov chain'),l('面談から講演会、その後は？','What follows a webinar?')],
+  ['budget',l('予算配分','Marketing mix'),l('講演会にもっと予算を振る？','Would I fund more webinars?')]];
+ el('paths').innerHTML=chapters.map(([key,name,q])=>'<a href="./commercial/?lang='+document.documentElement.lang+'#'+key+'"><span>'+name+'</span><b>'+q+'</b></a>').join('');
+ txt('logTitle',l('記録なしの111件を、1週間後に照合する','Recheck the 111 missing records a week later'));
  txt('rosterQuestion',l('記録なしの111件。本当に未訪問？','111 accounts. No visits?'));
  txt('rosterBrief',l('顧客台帳は443件。訪問記録には332件。記録が遅れて届いたら、営業会議で報告する数字はどう変わるでしょう。','I count 443 accounts on the roster and 332 in the visit log. What should I tell the sales team if some records arrive late?'));
- txt('buildLink',l('AIの実測を見る','Explore my AI tests'));
- txt('navpai',l('PAIの検証','PAI lab'));
- txt('how',l('私が決めたこと、AIに頼んだこと','What I decide and how I use AI'));
  txt('chartLabel',l('合成顧客台帳  ·  443件','Synthetic account roster  ·  443 accounts'));
  renderDots();
- names[7]=l('PAI · 出荷順のデモ','PAI · Shipping queue');
- names[10]=l('PAI · 実モデル検証','PAI · Local trials');tags[10]=l('修正60件 · 応答評価1,020件','60 repairs · 1,020 QA trials');
- names[8]=l('営業所の名寄せ','Branch Matching');names[9]=l('契約検索 · Hybrid RAG','Hybrid RAG');
- txt('worktitle',l('開発と検証の記録','Projects and field notes'));
- txt('note',l('Mac実測記録と合成データ · AIと共同開発','Mac observations and synthetic data · Built with AI'));
+ txt('worktitle',l('技術ノート','Engineering notes'));
+ txt('note',l('ここからは独立した実験です。テーマを選ぶと、デモやコード、検証結果を見られます。','These are separate studies. Choose a topic to explore demos, code and results.'));
  txt('more',l('計算方法と、結果を使える範囲','How it works and where it fails'));txt('reset',l('リセット','Reset'));
- txt('author',l('私とAIの役割','Working with AI'));
- txt('bio',l('製薬・ヘルスケアで営業、営業組織のマネジメント、デジタルマーケティングを経験しました。今はCommercial Operationsで、数字を見て次の行動を決める人のために、分析や業務ツールを作っています。','I’ve worked in field sales, sales leadership and digital marketing in healthcare. In Commercial Operations, I build reports and planning tools for the people who have to act on the numbers.'));
- txt('disclosure',l('AIには設計案の比較、実装、テスト、反例探し、サイト制作を手伝ってもらっています。何を解くか、どの条件を満たせば使うか、どこで止めるかは私が決めます。','I use AI to compare designs, write code, run tests, find counterexamples and build this site. I choose the problem, set the acceptance criteria and decide when to hold a change back.'));
- txt('call',l('たとえば、出荷数の合計が合っていても、先に注文した人が後回しになれば困ります。PAIの修正案が公開テスト11件を通ったときも、別に用意した検査で順序の逆転が見つかり、レビューに進めませんでした。出荷の例では、同じ12個でも誰が先に受け取るかを比べられます。','A total can be right while the order is wrong. One PAI patch passed all 11 public tests, but a separate check caught two IDs in reverse order. I kept the patch out of review. In the shipping example, both versions allocate 12 units. See who gets served first.'));
- txt('orderLink',l('出荷順の例を試す','Try the shipping example'));
- txt('github',l('GitHub プロフィール','GitHub profile'));txt('sourceHeading',l('GitHubで再現','Code on GitHub'));txt('matchSource',l('営業所の名寄せ ↗','Branch matching ↗'));txt('back',l('ページ上部へ','Back to top'));
- el('menu').innerHTML=names.map((n,i)=>'<button class="project" aria-controls="study" data-project="'+i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+icons[i]+'"/></svg><span><strong>'+n+'</strong><small>'+tags[i]+'</small></span></button>').join('');
- const items=Array.from(el("menu").children);
- const sets=[['AI Systems',[10,7,9,5,3,4]],['Commercial Analytics',[0,1,6]],['Data Engineering',[8,2]]];
- el('menu').replaceChildren();
- for(const [name,ids] of sets){
-  const group=document.createElement('div');
-  group.className='area';
-  const title=document.createElement('h4');
-  title.textContent=name;
-  group.append(title,...ids.map(i=>items[i]));
-  el('menu').append(group);
- }
+ txt('closeCase',l('一覧に戻る ↑','Back to topics ↑'));
+ txt('author',l('自己紹介','About'));
+ txt('bio',l('製薬業界でMRとしてキャリアを始め、血液領域の営業チームを率いました。営業戦略やメディカルプランニング、デジタルマーケティングにも携わってきました。','I started out as a medical rep in Japan and went on to lead hematology sales teams. My work has also taken me into commercial strategy, medical planning and digital marketing.'));
+ txt('story',l('営業責任者の立場で新しい施策を考えるとき、いつも気になったのは「その時間をつくるために、どの訪問を減らすのか」でした。','When I led a sales team, every new campaign raised a question for me. Which visits would we give up to make time for it?'));
+ txt('call',l('今はヘルスケアのCommercial Operationsで、AIや機械学習を使った分析とツール開発をしています。作ったものを評価するときは、それを見た人が翌週の予定をどう変えられるかを考えます。','Today I work in healthcare Commercial Operations, where I build tools with AI and machine learning. My test for a useful analysis is simple. Could someone use it to plan next week differently?'));
+ txt('aiRole',l('開発でAIに任せること、私が決めること','How I use AI and what I decide'));
+ txt('disclosure',l('設計案の比較、実装、テスト、反例探しにAIを使います。このサイトもそうです。私が決めるのは、何を解くか、何と比べるか、どんな結果なら提案を見送るかです。','I use AI to compare designs, write code, run tests and find counterexamples, including on this site. I choose the problem, the baseline and the conditions that would make me hold back a recommendation.'));
+ txt('back',l('ページ上部へ','Back to top'));
+ const subjects=l(['訪問先の選定','施策の効果と配信の偏り','地域別集計の検算','再送時の二重保存','評価記録の欠落','応答までの時間','マーケティング予算','出荷順の検査','営業所の名寄せ','契約書の検索と根拠','ローカルモデルの比較'],['Visit planning','Campaign selection bias','Regional totals','Retry safety','Missing evaluations','Response latency','Marketing budgets','Shipping order checks','Branch matching','Contract retrieval','Local model comparisons']);
+ const sets=[
+  [l('営業・マーケティング分析','Commercial analytics'),l('訪問計画、施策効果、PyMC','Planning, campaign lift, PyMC'),[0,1,6]],
+  [l('AIアシスタントの開発','Building a local AI assistant'),l('PAIの実測、失敗例、回帰試験','PAI benchmarks, failures and tests'),[10,5,3,4,7]],
+  [l('データ品質と検索','Data quality and retrieval'),l('名寄せ、BI、ハイブリッドRAG','Entity matching, BI and hybrid RAG'),[8,2,9]]];
+ const wasOpen=el('menu').querySelector('details[open]')?.dataset.group;
+ el('menu').innerHTML=sets.map(([title,desc,list],g)=>'<details class="area" name="topic" data-group="'+g+'" '+(String(g)===wasOpen||(!wasOpen&&list.includes(idx))?'open':'')+'><summary>'+title+'<small>'+desc+'</small></summary>'+list.map(i=>'<button class="project" aria-controls="study" data-project="'+i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+icons[i]+'"/></svg><span><strong>'+subjects[i]+'</strong><small>'+tags[i]+'</small></span></button>').join('')+'</details>').join('');
  draw();
 }
 const range=(key,min,max,label)=>'<label class="range" for="'+key+'">'+label+'<output id="amount" for="'+key+'"></output></label><input type="range" id="'+key+'" min="'+min+'" max="'+max+'" value="'+state[key]+'">';
@@ -1274,7 +1357,10 @@ const row=(a,b,c='')=>'<div class="row"><span>'+a+'</span><b class="'+c+'">'+b+'
 const flag=b=>b?'greenText':'warn';
 const show=(viz,desc,meta)=>el('out').innerHTML='<div class="viz">'+viz+'</div><p>'+desc+'</p><p class="meta">'+meta+'</p>';
 function draw(){
+ el('study').hidden=idx<0;
+ el('roster').hidden=idx!==0;
  document.querySelectorAll('.project').forEach((b,i)=>b.setAttribute('aria-pressed',Number(b.dataset.project)===idx));
+ if(idx<0)return;
  if(idx===10)return paiDraw();
  if(idx>=8)return labDraw();
  if(idx===7)return queueDraw();
@@ -1357,34 +1443,32 @@ function result(){
   l('各マスは実行前に決めた試験ID。模擬応答を使用。','Each cell is a scheduled test ID. Simulated responses only.'));
  }
 }
-el('menu').onclick=e=>{const b=e.target.closest('[data-project]');if(!b)return;idx=+b.dataset.project;el('methods').open=false;draw();history.replaceState(null,'','#'+keys[idx]);if(window.innerWidth<=820)el('study').scrollIntoView()};
+el('menu').onclick=e=>{
+ const b=e.target.closest('[data-project]');if(!b)return;
+ const hash='#'+keys[Number(b.dataset.project)];
+ if(location.hash===hash)gotoStudy();else location.hash=hash;
+};
 el('controls').oninput=e=>{if(e.target.type==='range'){state[e.target.id]=Number(e.target.value);result()}};
 el('controls').onclick=e=>{const b=e.target.closest('[data-set]');if(!b)return;state[b.dataset.set]=+b.dataset.n;el('controls').querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed',x===b));result()};
 el('reset').onclick=()=>{let d=defaultState();for(const f of [['hour','restrict'],['scene'],['volume','bug'],['attempts','key'],['fault'],['wait','section'],['video','prior'],['ship'],['batch','penalty'],['promptCase','cutoff'],['paiView','studyTime','studyScore','studyArm','paiReveal','paiRoute','paiSelect']][idx])state[f]=d[f];draw()};
 for(const k of ['en','ja'])el(k).onclick=()=>{ja=k==='ja';const url=new URL(location.href);url.searchParams.set('lang',k);history.replaceState(null,'',url);shell()};
-for(const id of ['crmLink','budgetLink','orderLink','navpai','buildLink'])el(id).onclick=e=>{
- e.preventDefault();
- const key=e.currentTarget.hash.slice(1);
- idx=keys.indexOf(key);
- if(key==='pai')state.paiView=0;
- el('methods').open=false;
- draw();
- history.replaceState(null,'','#'+key);
- scrollStudy();
-};
-
-const scrollStudy=()=>el(window.innerWidth<=820?'study':'work').scrollIntoView({behavior:'instant'});
+function gotoStudy(){
+ const next=selectedLab();
+ if(next!==idx){el('methods').open=false;el('roster').open=false}
+ idx=next;draw();
+ if(idx>=0){
+  const btn=el('menu').querySelector('[data-project="'+idx+'"]');
+  btn.closest('details').open=true;
+  el('study').focus({preventScroll:true});
+  el('study').scrollIntoView({behavior:'instant'});
+ }else{
+  const node=el(location.hash.slice(1)||'top');
+  if(node)node.scrollIntoView({behavior:'instant'});
+ }
+}
 shell();
-if(keys.includes(location.hash.slice(1))||['/pai','/pai.html','/pai/'].includes(location.pathname))scrollStudy();
-window.addEventListener('hashchange',()=>{
- const next=keys.indexOf(location.hash.slice(1));
- if(next<0)return;
- idx=next;
- el('methods').open=false;
- draw();
- scrollStudy();
-});
-
+if(idx>=0)el('study').scrollIntoView({behavior:'instant'});
+window.addEventListener('hashchange',gotoStudy);
 </script>
 
 </body></html>
