@@ -13,6 +13,8 @@ else:
     import generate as g
 
 AS_OF, LAG, WARMUP, HORIZON = 156, 4, 52, 13
+REFERENCE_DECAY = 0.50
+DECAYS = (0.25, REFERENCE_DECAY, 0.75)
 CHANNELS = ("webinar", "regional", "media", "email", "ondemand")
 REGIONS = tuple(g.REGIONS)
 PLANS = np.array([[30 + i, 25 - i / 2, 20 - i / 2, 5, 20] for i in range(11)])
@@ -43,11 +45,12 @@ def _panel(data):
     return spend, orders
 
 
-def _adstock(spend, initial=0.0):
+def _adstock(spend, initial=0.0, *, decay=REFERENCE_DECAY):
+    """Carry a fixed fraction of last week's stock into each new week."""
     carry = initial
     out = np.empty_like(spend, dtype=float)
     for i, current in enumerate(spend):
-        carry = current + 0.5 * carry
+        carry = current + decay * carry
         out[i] = carry
     return out
 
@@ -124,14 +127,9 @@ def _support(spend, scenarios):
     return scores, limit, flags
 
 
-def analyze(data):
-    """Return JSON-ready diagnostics and paired contrasts vs the first plan.
-
-    Spend input is in yen. Slider amounts are millions of yen per quarter,
-    spread equally over weeks and regions. Holdouts condition on actual spend.
-    """
-    spend, orders = _panel(data)
-    stock = _adstock(spend)
+def _fit_decay(spend, orders, weekly, decay):
+    """Refit every fold with the same history, controls and saturation rule."""
+    stock = _adstock(spend, decay=decay)
     controls = _controls(AS_OF).reshape(AS_OF, len(REGIONS), -1)
     folds = []
     for cutoff in (113, 126, 139, AS_OF):
@@ -153,23 +151,42 @@ def analyze(data):
                           test_end=cutoff + HORIZON, mae=mae(design, fit[0]),
                           baseline_mae=mae(controls, baseline[0])))
 
-    weekly = PLANS[:, None, :] * 1e6 / (HORIZON * len(REGIONS))
-    scores, limit, flags = _support(spend, weekly)
-    future = np.broadcast_to(weekly, (HORIZON, len(PLANS), len(REGIONS), len(CHANNELS)))
-    exposures = transform(_adstock(future, stock[-1])).sum(axis=(0, 2))
+    future = np.broadcast_to(weekly, (HORIZON, len(weekly), len(REGIONS), len(CHANNELS)))
+    exposures = transform(_adstock(future, stock[-1], decay=decay)).sum(axis=(0, 2))
     # Identical controls cancel in the contrast. All scenarios share each draw.
     diff = exposures - exposures[0]
     delta = diff @ fit[0][-len(CHANNELS):]
     lo, hi = np.quantile(diff @ _draws(fit)[-len(CHANNELS):], [0.05, 0.95], axis=1)
-    plans = [dict(step=i, spend=p.tolist(), delta=round(float(delta[i]), 2),
-                  lo=round(float(lo[i]), 2), hi=round(float(hi[i]), 2),
-                  supported=bool(scores[i] <= limit and not flags[i]),
-                  outside=flags[i], distance=round(float(scores[i]), 4))
-             for i, p in enumerate(PLANS)]
+    plans = [dict(step=i, delta=round(float(delta[i]), 2),
+                  lo=round(float(lo[i]), 2), hi=round(float(hi[i]), 2))
+             for i in range(len(weekly))]
     errors = {k: round(float(np.mean([f[k] for f in folds])), 3)
               for k in ("mae", "baseline_mae")}
     for fold in folds:
         for k in errors:
             fold[k] = round(fold[k], 3)
-    return dict(channels=list(CHANNELS), plans=plans, folds=folds, weeks=HORIZON,
-                support_limit=round(float(limit), 4), **errors)
+    return dict(decay=decay, plans=plans, folds=folds, **errors)
+
+
+def analyze(data):
+    """Compare prespecified carryover assumptions, retaining the 50% reference.
+
+    Spend input is in yen. Slider amounts are millions of yen per quarter,
+    spread equally over weeks and regions. Holdouts condition on actual spend.
+    Each interval is conditional on its own decay. The scenarios do not form
+    a posterior distribution over decay, and MAE does not select the reference.
+    """
+    spend, orders = _panel(data)
+    weekly = PLANS[:, None, :] * 1e6 / (HORIZON * len(REGIONS))
+    scores, limit, flags = _support(spend, weekly)
+    fits = {d: _fit_decay(spend, orders, weekly, d) for d in DECAYS}
+    ref = fits[REFERENCE_DECAY]
+    plans = [dict(ref["plans"][i], spend=p.tolist(),
+                  supported=bool(scores[i] <= limit and not flags[i]),
+                  outside=flags[i], distance=round(float(scores[i]), 4))
+             for i, p in enumerate(PLANS)]
+    sensitivity = [{key: fit[key] for key in ("decay", "mae", "plans")}
+                   for fit in fits.values()]
+    return dict(channels=list(CHANNELS), plans=plans, folds=ref["folds"], weeks=HORIZON,
+                support_limit=round(float(limit), 4), mae=ref["mae"],
+                baseline_mae=ref["baseline_mae"], sensitivity=sensitivity)

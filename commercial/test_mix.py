@@ -29,12 +29,35 @@ class TestMix(unittest.TestCase):
             self.assertEqual(sum(p["spend"]), 100)
             self.assertLessEqual(p["lo"], p["delta"])
             self.assertLessEqual(p["delta"], p["hi"])
+
+    def test_carryover_sensitivity_reuses_the_reference(self):
+        runs = self.result["sensitivity"]
+        self.assertEqual([r["decay"] for r in runs], [0.25, 0.5, 0.75])
+        self.assertEqual(runs[1]["mae"], self.result["mae"])
+        self.assertEqual(runs[1]["plans"], [
+            {key: p[key] for key in ("step", "delta", "lo", "hi")}
+            for p in self.result["plans"]])
+        for run, error, contrast in zip(runs, [124.27, 118.34, 134.07], [-934, -1376, -1806]):
+            self.assertAlmostEqual(run["mae"], error, delta=0.01)
+            self.assertAlmostEqual(run["plans"][5]["delta"], contrast, delta=0.5)
+            self.assertEqual(len(run["plans"]), 11)
+            for i, p in enumerate(run["plans"]):
+                self.assertEqual(p["step"], i)
+                self.assertLessEqual(p["lo"], p["delta"])
+                self.assertLessEqual(p["delta"], p["hi"])
+
+    def test_each_decay_refits_and_carries_history_across_the_cutoff(self):
+        for run in self.result["sensitivity"]:
+            with self.subTest(decay=run["decay"]):
+                self.check_contrast(run)
+
+    def check_contrast(self, run):
         # Recount the end-to-end contrast independently. Use a triangular
         # lag matrix instead of recursion and solve an augmented least squares
         # problem instead of normal equations. This also checks yen conversion.
         spend, orders = mix._panel(self.data)
         lag = np.arange(169)
-        weights = np.tril(2.0 ** (lag[None, :] - lag[:, None]))
+        weights = np.tril(run["decay"] ** (lag[:, None] - lag[None, :]))
         half = 2 * spend[52:152].mean(axis=(0, 1))
 
         def exposure(plan):
@@ -54,7 +77,17 @@ class TestMix(unittest.TestCase):
         target = np.r_[orders[52:152].ravel(), np.zeros(5)]
         beta = np.linalg.lstsq(augmented, target, rcond=None)[0][-5:]
         independent = ((actual[156:] - base[156:]) @ (beta / sd)).sum()
-        self.assertAlmostEqual(plans[-1]["delta"], independent, delta=0.005)
+        self.assertAlmostEqual(run["plans"][-1]["delta"], independent, delta=0.005)
+
+    def test_pairing_preserved_for_duplicate_scenarios(self):
+        spend, orders = mix._panel(self.data)
+        weekly = mix.PLANS[[0, 5, 0, 5], None, :] * 1e6 / 52
+        for decay in mix.DECAYS:
+            run = mix._fit_decay(spend, orders, weekly, decay)
+            for key in ("delta", "lo", "hi"):
+                a, b, c, d = [p[key] for p in run["plans"]]
+                self.assertEqual((a, c), (0, 0))
+                self.assertEqual(b, d)
 
     def test_no_unclosed_labels_future_spend_or_oracle(self):
         # Even orders already visible from W153 on are not closed at W156.
@@ -90,11 +123,15 @@ class TestMix(unittest.TestCase):
             avg = sum(f[field] for f in folds) / 3
             self.assertAlmostEqual(self.result[field], avg, delta=0.001)
         # Extreme later spend must not leak into scaling or first-fold adstock.
-        later = [dict(r, spend=r["spend"] * 3) if r["week"] > 126 else r
-                 for r in self.data["marketing"]]
-        changed = mix.analyze(dict(self.data, marketing=later))
-        self.assertEqual(changed["folds"][0], folds[0])
-        self.assertNotEqual(changed["folds"][1], folds[1])
+        spend, orders = mix._panel(self.data)
+        later = spend.copy()
+        later[126:] *= 3
+        weekly = mix.PLANS[:, None, :] * 1e6 / 52
+        for decay in mix.DECAYS:
+            before = mix._fit_decay(spend, orders, weekly, decay)["folds"]
+            changed = mix._fit_decay(later, orders, weekly, decay)["folds"]
+            self.assertEqual(changed[0], before[0])
+            self.assertNotEqual(changed[1], before[1])
 
     def test_support_catches_univariate_and_joint_extrapolation(self):
         spend, _ = mix._panel(self.data)
