@@ -209,6 +209,18 @@ for(const lang of ['ja','en']){
     const panel=view==='plan'?nodes.result:nodes.reading;
     assert(!screens.has(panel.innerHTML),'Duplicate view: '+view);
     screens.add(panel.innerHTML);
+    if(view==='sequence'){
+      const labels=lang==='ja'?['接触なし','面談','講演会','フォロー']:['No contact','Visit','Webinar','Follow-up'];
+      for(const [prior,a] of labels.entries())for(const [now,b] of labels.entries()){
+        Object.assign(state,{prior,now});
+        render();
+        assert(nodes.title.textContent.startsWith(a+' → '+b+' → '), 'Stale sequence heading');
+        const record=q.pairs.find(r=>r.key===q.states[prior]+q.states[now]);
+        const values=[...panel.innerHTML.matchAll(/--share:([0-9.]+)%/g)].map(v=>v[1]);
+        const expected=q.matrix[now].flatMap((p,i)=>record.n?[p,record.p[i]]:[p]);
+        assert.deepEqual(values,Array.from(expected,p=>(100*p).toFixed(2)));
+      }
+    }
     for(const step of [0,5,10])for(const zero of flags){
       Object.assign(state,{step,zero});
       render();
