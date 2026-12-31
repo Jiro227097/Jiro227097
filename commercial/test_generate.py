@@ -5,8 +5,10 @@ import unittest
 
 if __package__:
     from . import generate as g
+    from .report import coverage
 else:
     import generate as g
+    from report import coverage
 
 
 class PanelTest(unittest.TestCase):
@@ -51,6 +53,42 @@ class PanelTest(unittest.TestCase):
                 self.assertEqual((prior["kind"], prior["hcp_id"]), ("webinar", e["hcp_id"]))
                 gaps.add(week - prior["week"])
         self.assertEqual(gaps, {1, 2})
+
+    def test_coverage_partitions_and_unique_reach(self):
+        study = coverage(self.panel)
+        self.assertEqual((study["start"], study["end"]), (144, 156))
+        rows = study["rows"]
+        self.assertEqual([(r["region"], r["kind"]) for r in rows],
+                         [(r, k) for r in g.REGIONS for k in ("hospital", "clinic")])
+        self.assertEqual(study, coverage(g.snapshot(self.panel, 156)))
+        for group, bins, reached in [("all", [144, 158, 121, 297], 657),
+                                     ("eligible", [77, 72, 49, 50], 212)]:
+            for r in rows:
+                s = r[group]
+                self.assertEqual(s["n"], sum(s["visits"]))
+                self.assertLessEqual(s["reachable"], s["n"])
+                self.assertGreaterEqual(s["reachable"], s["n"] - s["visits"][0])
+            self.assertEqual([sum(r[group]["visits"][i] for r in rows) for i in range(4)], bins)
+            self.assertEqual(sum(r[group]["reachable"] for r in rows), reached)
+
+    def test_coverage_clocks_and_activity_types(self):
+        sites = [dict(facility_id=f, region="R1", kind="hospital") for f in "ABCDE"]
+        contacts = [dict(facility_id=f, week=w, kind=k) for f, w, k in [
+            ("A", 143, "visit"), ("A", 157, "visit"), ("B", 144, "webinar"),
+            ("B", 145, "followup"), ("C", 156, "visit"), ("D", 144, "visit"),
+            ("D", 155, "visit"), *(("E", w, "visit") for w in range(144, 148))
+        ]]
+        panel = dict(self.panel, facilities=sites, contacts=contacts, orders=[
+            dict(facility_id="A", week=156, as_of=157, quantity=7),
+            dict(facility_id="B", week=153, as_of=156, quantity=0),
+            dict(facility_id="C", week=4, as_of=5, quantity=5)])
+        row = coverage(panel)["rows"][0]
+        self.assertEqual(row["all"], dict(n=5, visits=[2, 1, 1, 1], reachable=4))
+        self.assertEqual(row["eligible"], dict(n=4, visits=[2, 0, 1, 1], reachable=3))
+        with self.assertRaises(ValueError):
+            coverage(dict(panel, facilities=sites + sites[:1]))
+        with self.assertRaises(ValueError):
+            coverage(dict(panel, facilities=sites[:-1]))
 
     def test_spend_panel_and_scale(self):
         rows = self.panel["marketing"]
