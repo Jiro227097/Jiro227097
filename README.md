@@ -4,6 +4,12 @@ I started as a medical rep and later led hematology sales teams in Japan. Today 
 
 [Try the demos](https://jiro227097.github.io/Jiro227097/?lang=en) · [日本語で見る](https://jiro227097.github.io/Jiro227097/?lang=ja) · [LinkedIn](https://www.linkedin.com/in/jiro-fujisawa-09b748232/)
 
+### Can the field team keep up if we run more webinars?
+
+As a sales manager, I wanted to know which visits we would have to give up. In this fictional pharma case, you have **100 extra field hours** and **¥100 million** to spend next quarter. Move the budget, change the visit plan and see which regions run out of time. Then check how a third visit can look useful even when I switch off its effect in the simulator.
+
+[Try the decision](https://jiro227097.github.io/Jiro227097/commercial/?lang=en) · [日本語で試す](https://jiro227097.github.io/Jiro227097/commercial/?lang=ja) · [Rebuild the synthetic case](commercial/README.md)
+
 | A question I wanted to answer | Try it | Inspect the work |
 |---|---|---|
 | Who gets left out of a sales visit report? | [Plan a day in the field](https://jiro227097.github.io/Jiro227097/?lang=en#crm) | [Why the denominator matters](https://jiro227097.github.io/Jiro227097/?lang=en) |

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蒼岬ファーマ | Jiro Fujisawa</title>
+<meta name="description" content="Can a sales team cover the follow-up after a bigger webinar campaign? A synthetic pharma case with 100 hours, five channels and 720 sites.">
+<meta name="theme-color" content="#102d3a">
+<link rel="icon" href="data:,">
+<style>
+:root{--navy:#102d3a;--teal:#08766f;--blue:#2659a5;--light:#d7f0e8;--orange:#a6411a;--faint:#f0f4f3;--gray:#48606b;--rule:#cfdcdb}
+*{box-sizing:border-box}body{font:16px/1.63 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:var(--navy);background:#f6f8f6;margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header{color:white;background:#102d3a}.wrap{width:min(1140px,91%);margin:auto}.flex,.nav,.h,.tools,.switch,.pair,.key,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.nav,.h,.pair{justify-content:space-between}.nav{min-height:68px;border-bottom:1px solid #ffffff30}.nav a{color:#f6ffff;font-weight:650;border:none}
+button,a,select,input,summary{cursor:pointer}button,select{font:inherit;color:inherit;background:none;border:none;padding:0}button,a{touch-action:manipulation}a{color:var(--blue);text-decoration:none;border-bottom:1px solid #8cacca}a:hover{border-color:currentColor}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d58d27;outline-offset:3px}
+.nav button{font-size:.91rem;color:#b5cbd2;padding:3px 5px}.nav button[aria-pressed=true]{color:white;border-bottom:2px solid #90e8cb}
+.hero{display:grid;grid-template-columns:1fr 252px;gap:7%;align-items:center;padding:38px 0 36px}.hero p{color:#c9dee4;margin:14px 0 0;max-width:48em}.over{color:#8fe5ce;font-weight:600;letter-spacing:.09em;font-size:.79rem;text-transform:uppercase}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(2rem,3.6vw,3.5rem);letter-spacing:-.043em;line-height:1.13;margin-top:12px;font-weight:650;text-wrap:balance}html:lang(ja) h1{font-size:clamp(1.85rem,3vw,2.85rem);line-height:1.32}h2{font-size:clamp(1.28rem,2.1vw,1.89rem);letter-spacing:-.025em;line-height:1.38;text-wrap:balance}h3{font-size:1.04rem;margin:22px 0 10px}
+.meta{border-left:1px solid #ffffff4a;padding-left:30px}.meta .pair{font-size:.91rem;color:#c6dbe0;margin-bottom:6px}.meta b{color:white;font-size:1.12rem}.tabs{gap:32px;flex-wrap:nowrap;overflow:auto}.tabs a{font-size:.96rem;border-bottom:3px solid transparent;color:#bbd5da;white-space:nowrap;padding:10px 0}.tabs a[aria-current=page]{border-color:#84e4c9;color:white;font-weight:650}
+main{padding:26px 0 0}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:20px;align-items:start}.grid>*{min-width:0}.card{background:white;border:1px solid var(--rule);border-radius:15px;padding:clamp(17px,2.3vw,30px)}.card+.card{margin-top:18px}
+.step{color:var(--teal);font-weight:650;font-size:.84rem;margin-bottom:7px;letter-spacing:.05em}
+.sub,p.sub{font-size:.91rem;color:var(--gray);margin-top:10px}.muted,small{color:var(--gray);font-size:.84rem;line-height:1.6}.strong{font-weight:680;color:var(--navy)}.switch{gap:6px}.switch button,.tool{padding:7px 12px;border:1px solid #bccfcc;border-radius:7px;font-weight:600;font-size:.9rem;line-height:1.5;transition:background .12s}.switch button:hover,.tool:hover{background:var(--faint)}.switch button[aria-pressed=true],button.primary{background:var(--navy);color:white;border-color:var(--navy)}button.primary:hover{background:#254a56}.sline{margin-top:20px;padding-top:20px;border-top:1px solid var(--rule)}
+input[type=range]{width:100%;margin:9px 0 0;height:24px;accent-color:var(--teal)}.big{color:var(--teal);font-size:1.55rem;letter-spacing:-.03em}.bar{height:10px;background:#e7efed;display:flex;overflow:hidden;border-radius:4px}.bar i{background:var(--teal);height:100%}.bar.large{height:24px;margin:10px 0}
+.key{font-size:.82rem;gap:7px 13px;color:var(--gray)}.key span:before{display:inline-block;content:"";width:9px;height:9px;margin-right:6px;border-radius:2px;background:var(--swatch)}
+.kpi{font-size:clamp(2rem,3.4vw,3rem);line-height:1.15;letter-spacing:-.04em;font-weight:670;margin:12px 0 8px}.kpi span{color:var(--gray);font-size:1.12rem;letter-spacing:-.01em;font-weight:500}.good{color:var(--teal)}.warn{color:var(--orange)}.call{padding:14px 16px;background:#e6f5ef;border-left:4px solid var(--teal);margin-top:18px;border-radius:0 7px 7px 0;font-size:.95rem}.caution{background:#fff1e4;border-color:#bc561b}.call p{margin-top:6px;font-size:.9rem}.call strong{display:block}
+table{width:100%;border-spacing:0;border-collapse:collapse;text-align:right;line-height:1.42;font-size:.89rem}th{color:var(--gray);font-weight:600;font-size:.8rem}td,th{padding:10px 5px;border-bottom:1px solid #e2eae8}th:first-child,td:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}tfoot tr{font-weight:700}td .bar{margin:5px 0}.rows{display:grid;gap:9px;margin:13px 0}.r{display:grid;grid-template-columns:1.5fr 1.6fr 86px;gap:9px;align-items:center;font-size:.9rem}.r b{text-align:right}.r .bar{height:11px}.r:nth-child(1) .bar i{background:var(--blue)}
+.tools{margin-top:16px}.inline{color:var(--blue);font-weight:600;font-size:.92rem;border-bottom:1px solid #b4cadc}details{margin:17px 0 0;font-size:.9rem}summary{font-weight:640;color:var(--blue)}details p{margin-top:10px;color:var(--gray)}
+footer{padding:20px 0 38px}.foot{display:flex;gap:6px 28px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:19px;font-size:.86rem;color:var(--gray)}.foot div{flex:1}.foot a{white-space:nowrap}
+[hidden]{display:none!important}.legend{display:flex;gap:12px;justify-content:space-between;font-size:.84rem;color:var(--gray)}.note{font-size:.88rem;padding-top:12px;color:var(--gray)}
+.risk{height:32px}.risk rect{fill:var(--teal)}.risk path{stroke:var(--navy);stroke-width:2;fill:none}.plot{display:block;width:100%;margin:12px 0 0}.plot text{font:13px Arial,sans-serif;fill:var(--gray)}
+@media(max-width:895px){.grid{grid-template-columns:1fr;gap:16px}.hero{grid-template-columns:1fr;gap:16px;padding:26px 0 19px}.meta{display:flex;flex-wrap:wrap;gap:3px 20px;border:none;padding:0}.meta .pair{gap:8px;margin:0;font-size:.81rem}.meta b{font-size:.95rem}.tabs{gap:20px}.nav{min-height:54px}.wrap{width:91%}.r{grid-template-columns:1.3fr 2fr 95px}.hero p{font-size:.95rem}}
+@media(max-width:520px){.nav,.nav button,.tabs a{font-size:.83rem}.tabs{gap:15px}.tabs a{white-space:normal;font-size:.82rem}.pair{gap:5px}.hero{padding-top:20px}.hero p{font-size:.89rem}.wrap{width:93%}.switch button,.tool{font-size:.84rem;padding:7px 9px}body{font-size:15px}main{padding-top:15px}table{font-size:.78rem}th{font-size:.73rem}.r{grid-template-columns:1.7fr 1fr 80px;font-size:.82rem}.foot div{flex-basis:100%}.card{padding:16px}.over{font-size:.71rem}.meta{gap:3px 12px}.meta .pair{font-size:.77rem}.meta b{font-size:.85rem}td,th{padding:9px 3px}.call{padding:12px}.key{font-size:.77rem}.kpi span{font-size:1rem}}
+@media print{header{background:white;color:var(--navy)}.nav,.tools,.tabs,button{display:none}.card{break-inside:avoid}.hero p,.over,.meta .pair,.meta b{color:var(--navy)}.hero{padding:6px 0}.grid{display:block}.card{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="nav"><a id="home" href="https://jiro227097.github.io/Jiro227097/">← Jiro Fujisawa</a><div class="flex"><button id="ja" lang="ja">日本語</button><button id="en" lang="en">English</button></div></div>
+<div class="hero"><div><div class="over" id="brand"></div><h1 id="title"></h1><p id="story"></p></div><div id="meta" class="meta"></div></div>
+<nav class="tabs" id="tabs"></nav></div></header>
+<main class="wrap" id="main">
+<noscript>JavaScript を有効にしてください。 Enable JavaScript to use this study.</noscript>
+<section id="planView" class="grid">
+<div class="card">
+<div id="slab"></div>
+<div class="pair"><label for="slider" id="budgetName"></label><b class="big" id="budgetValue"></b></div>
+<input type="range" min="0" max="10" value="10" step="1" id="slider">
+<div class="legend" id="limits"></div>
+<div id="spend"></div>
+<div id="policy"></div>
+</div>
+<div><div class="card" id="result" aria-live="polite"></div><div class="card" id="quick"></div></div>
+</section>
+<section id="reading" hidden></section>
+</main>
+<footer class="wrap"><div class="foot" id="foot"></div></footer>
+<script id="study-data" type="application/json">{"counts":{"contacts":34818,"facilities":720,"hcps":1440,"marketing":3120,"orders":44196},"cut":156,"end":169,"field":{"close":156,"cut":139,"cuts":[22,35,48,61,74,87,100,113,126,139],"end":152,"main":{"contrasts":{"follow":{"diff":0.004031,"hi":0.039447,"lo":-0.03183},"third":{"diff":0.01538,"hi":0.047165,"lo":-0.01735}},"dose":[{"first":43,"hi":0.055616,"k":310,"key":"0","lo":0.030875,"n":1011,"rate":0.042532},{"first":56,"hi":0.067051,"k":360,"key":"1","lo":0.039958,"n":1050,"rate":0.053333},{"first":51,"hi":0.096775,"k":342,"key":"2","lo":0.056658,"n":677,"rate":0.075332},{"first":42,"hi":0.117506,"k":261,"key":"3","lo":0.065405,"n":463,"rate":0.090713},{"first":100,"hi":0.167152,"k":244,"key":"4+","lo":0.119403,"n":698,"rate":0.143266}],"facilities":545,"first":292,"late":14,"n":3899,"paths":[{"first":54,"hi":0.13334,"k":313,"key":"VWF","lo":0.078943,"n":514,"rate":0.105058},{"first":59,"hi":0.124555,"k":329,"key":"VW","lo":0.078196,"n":584,"rate":0.101027},{"first":28,"hi":0.091955,"k":275,"key":"WF","lo":0.041361,"n":422,"rate":0.066351},{"first":28,"hi":0.08142,"k":292,"key":"W","lo":0.039045,"n":473,"rate":0.059197},{"first":123,"hi":0.075688,"k":477,"key":"other","lo":0.053615,"n":1906,"rate":0.064533}],"transitions":[{"hi":0.528639,"k":545,"key":"webinar","lo":0.492618,"n":3899,"rate":0.511157,"to":1993},{"hi":0.577111,"k":516,"key":"prior","lo":0.523881,"n":1993,"rate":0.550928,"to":1098},{"hi":0.497171,"k":444,"key":"afterV","lo":0.438645,"n":1098,"rate":0.468124,"to":514},{"hi":0.504124,"k":395,"key":"noV","lo":0.438969,"n":895,"rate":0.471508,"to":422}]},"start":127,"zero":{"contrasts":{"follow":{"diff":0.01212,"hi":0.044537,"lo":-0.019971},"third":{"diff":0.016237,"hi":0.046606,"lo":-0.010869}},"dose":[{"first":34,"hi":0.044151,"k":319,"key":"0","lo":0.022281,"n":1047,"rate":0.032474},{"first":51,"hi":0.059687,"k":373,"key":"1","lo":0.034574,"n":1096,"rate":0.046533},{"first":47,"hi":0.082101,"k":362,"key":"2","lo":0.046915,"n":729,"rate":0.064472},{"first":41,"hi":0.104934,"k":278,"key":"3","lo":0.058712,"n":508,"rate":0.080709},{"first":98,"hi":0.149173,"k":258,"key":"4+","lo":0.103942,"n":772,"rate":0.126943}],"facilities":558,"first":271,"late":12,"n":4152,"paths":[{"first":53,"hi":0.120482,"k":335,"key":"VWF","lo":0.071047,"n":553,"rate":0.095841},{"first":54,"hi":0.105705,"k":352,"key":"VW","lo":0.062893,"n":645,"rate":0.083721},{"first":24,"hi":0.074953,"k":293,"key":"WF","lo":0.033783,"n":451,"rate":0.053215},{"first":27,"hi":0.075103,"k":306,"key":"W","lo":0.035342,"n":492,"rate":0.054878},{"first":113,"hi":0.066634,"k":494,"key":"other","lo":0.046765,"n":2011,"rate":0.056191}],"transitions":[{"hi":0.534644,"k":558,"key":"webinar","lo":0.497496,"n":4152,"rate":0.515655,"to":2141},{"hi":0.584484,"k":532,"key":"prior","lo":0.533929,"n":2141,"rate":0.559552,"to":1198},{"hi":0.489267,"k":466,"key":"afterV","lo":0.433549,"n":1198,"rate":0.461603,"to":553},{"hi":0.510708,"k":416,"key":"noV","lo":0.447361,"n":943,"rate":0.478261,"to":451}]}},"mix":{"baseline_mae":175.29,"channels":["webinar","regional","media","email","ondemand"],"folds":[{"as_of":113,"baseline_mae":180.044,"mae":125.364,"test_end":126,"test_start":114,"train_end":109},{"as_of":126,"baseline_mae":183.333,"mae":126.653,"test_end":139,"test_start":127,"train_end":122},{"as_of":139,"baseline_mae":162.494,"mae":102.992,"test_end":152,"test_start":140,"train_end":135}],"mae":118.336,"plans":[{"delta":0.0,"distance":1.1045,"hi":0.0,"lo":0.0,"outside":[],"spend":[30.0,25.0,20.0,5.0,20.0],"step":0,"supported":true},{"delta":-221.68,"distance":1.0308,"hi":-140.45,"lo":-302.02,"outside":[],"spend":[31.0,24.5,19.5,5.0,20.0],"step":1,"supported":true},{"delta":-470.2,"distance":1.0164,"hi":-307.65,"lo":-631.18,"outside":[],"spend":[32.0,24.0,19.0,5.0,20.0],"step":2,"supported":true},{"delta":-745.49,"distance":0.8611,"hi":-502.51,"lo":-987.02,"outside":[],"spend":[33.0,23.5,18.5,5.0,20.0],"step":3,"supported":true},{"delta":-1047.56,"distance":1.0021,"hi":-723.64,"lo":-1369.86,"outside":[],"spend":[34.0,23.0,18.0,5.0,20.0],"step":4,"supported":true},{"delta":-1376.47,"distance":1.1335,"hi":-971.55,"lo":-1780.28,"outside":[],"spend":[35.0,22.5,17.5,5.0,20.0],"step":5,"supported":true},{"delta":-1732.32,"distance":1.2666,"hi":-1245.76,"lo":-2217.9,"outside":[],"spend":[36.0,22.0,17.0,5.0,20.0],"step":6,"supported":true},{"delta":-2115.3,"distance":1.4297,"hi":-1545.76,"lo":-2682.77,"outside":[],"spend":[37.0,21.5,16.5,5.0,20.0],"step":7,"supported":true},{"delta":-2525.61,"distance":1.6161,"hi":-1872.0,"lo":-3175.99,"outside":[],"spend":[38.0,21.0,16.0,5.0,20.0],"step":8,"supported":true},{"delta":-2963.53,"distance":1.8185,"hi":-2227.52,"lo":-3697.92,"outside":["R1/webinar"],"spend":[39.0,20.5,15.5,5.0,20.0],"step":9,"supported":false},{"delta":-3429.4,"distance":2.0323,"hi":-2607.39,"lo":-4248.08,"outside":["R1/webinar"],"spend":[40.0,20.0,15.0,5.0,20.0],"step":10,"supported":false}],"support_limit":2.7833,"weeks":13},"product":"AM-01","regions":[{"follow":["F0176","F0149","F0044","F0013","F0156","F0089","F0152","F0137","F0053","F0130","F0066","F0162","F0161","F0084","F0046","F0133","F0143","F0109","F0083","F0037","F0020","F0010","F0071","F0148","F0150","F0068","F0004","F0164","F0136","F0158","F0128","F0026","F0024","F0045","F0099","F0097","F0169","F0146","F0141","F0085","F0088","F0120","F0069","F0001","F0021"],"new":["F0051","F0105","F0116","F0127","F0163","F0108","F0111","F0123","F0077","F0090"],"region":"R1","third":["F0042","F0002","F0121","F0049","F0014","F0076","F0147","F0062","F0165","F0035"],"without_order":62},{"follow":["F0330","F0194","F0263","F0233","F0334","F0287","F0184","F0216","F0310","F0256","F0313","F0269","F0261","F0245","F0257","F0344","F0357","F0306","F0265","F0209","F0191","F0259","F0320","F0195","F0303","F0267","F0206","F0295","F0329","F0197","F0222","F0353","F0296","F0351","F0220","F0312","F0342","F0327","F0205","F0230","F0229","F0354","F0291","F0359","F0214"],"new":["F0276","F0201","F0213","F0237","F0308","F0352","F0274","F0360","F0294","F0309"],"region":"R2","third":["F0332","F0226","F0293","F0286","F0192","F0228","F0266","F0246","F0200","F0264"],"without_order":69},{"follow":["F0528","F0474","F0497","F0446","F0519","F0503","F0515","F0419","F0383","F0488","F0479","F0432","F0363","F0464","F0433","F0442","F0520","F0460","F0397","F0388","F0489","F0403","F0504","F0421","F0481","F0413","F0456","F0379","F0420","F0376","F0427","F0426","F0516","F0452","F0475","F0411","F0385","F0522","F0431","F0449","F0478","F0417","F0406","F0499","F0443"],"new":["F0423","F0483","F0405","F0480","F0487","F0448","F0444","F0398","F0453","F0536"],"region":"R3","third":["F0416","F0467","F0513","F0367","F0482","F0410","F0473","F0470","F0371","F0486"],"without_order":56},{"follow":["F0653","F0636","F0622","F0685","F0626","F0563","F0612","F0592","F0607","F0712","F0582","F0666","F0608","F0668","F0548","F0583","F0605","F0667","F0587","F0627","F0695","F0703","F0552","F0571","F0681","F0602","F0656","F0606","F0692","F0573","F0675","F0601","F0574","F0593","F0584","F0713","F0598","F0565","F0570","F0698","F0704","F0661","F0542","F0544","F0575"],"new":["F0679","F0558","F0633","F0637","F0645","F0654","F0564","F0634","F0567","F0660"],"region":"R4","third":["F0701","F0595","F0578","F0631","F0585","F0702","F0649","F0688","F0644","F0658"],"without_order":61}],"seed":2027}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('study-data').textContent);
+const regions=data.regions;
+const budgets=data.mix.plans;
+const ids=['plan','visits','budget','audit'];
+const options=[[10,10],[5,10],[4,8],[5,6]];
+const portal='https://jiro227097.github.io/Jiro227097/';
+const repo='https://github.com/Jiro227097/';
+const code=repo+'Jiro227097/tree/main/commercial';
+const total=values=>values.reduce((a,b)=>a+b,0);
+const cap=1500;
+function solve(s) {
+  const [initial,third]=options[s.plan], need=60+s.step*(s.slow?3:6);
+  const target=Math.floor((cap-initial*60-third*45)/30);
+  // Largest remainders apportion unique opt-in sites while preserving the national total.
+  const w=s.skew?[9,5,5,5]:[6,6,6,6], quota=w.map(v=>Math.floor(need*v/24));
+  const order=w.map((v,i)=>[i,(need*v)%24]).sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
+  for(const [i] of order.slice(0,need-total(quota)))quota[i]++;
+  const rows=regions.map((r,i)=>({r:r.region,want:quota[i],done:Math.min(quota[i],target),
+    sent:0,received:0,initial:r.new.slice(0,initial),third:r.third.slice(0,third),pool:r.follow}));
+  if(s.pool)for(const dest of rows)for(const src of rows){
+    const help=Math.min(dest.want-dest.done,target-src.done+src.received-src.sent);
+    if(help>0){src.sent+=help;dest.received+=help;dest.done+=help}
+  }
+  for(const row of rows){
+    row.minutes=initial*60+third*45+(row.done-row.received+row.sent)*30;
+    row.follow=row.pool.slice(0,row.done);
+    row.unmet=row.want-row.done;
+  }
+  const done=total(rows.map(r=>r.done)), left=need-done;
+  const hours=total(rows.map(r=>r.minutes))/60;
+  const moved=total(rows.map(r=>r.sent));
+  return {rows,done,need,left,initial:initial*4,third:third*4,hours,moved,below:initial<5};
+}
+const state={plan:0,step:10,slow:false,skew:false,pool:false,zero:false};
+const params=new URLSearchParams(location.search);
+let ja=params.get('lang')!=='en';
+let view=ids.includes(location.hash.slice(1))?location.hash.slice(1):'plan';
+const t=(a,b)=>ja?a:b;
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+const signed=n=>(n>0?'+':'')+fmt(n);
+const pct=n=>n==null?'—':(100*n).toFixed(1)+'%';
+const cash=m=>ja?fmt(m*100)+'万円':'¥'+fmt(m)+'m';
+const html=(id,v)=>$(id).innerHTML=v;
+const text=(id,v)=>$(id).textContent=v;
+const sub=v=>'<p class="sub">'+v+'</p>';
+const h=v=>'<h2>'+v+'</h2>';
+const title=v=>'<h3>'+v+'</h3>';
+const lead=(n,v)=>'<div class="step">'+n+'</div>'+h(v);
+const call=(head,body,warn=false)=>'<div class="call '+(warn?'caution':'')+'"><strong>'+head+'</strong><p>'+body+'</p></div>';
+const pair=(a,b)=>'<div class="pair"><span>'+a+'</span><b>'+b+'</b></div>';
+const link=(url,v)=>'<a href="'+url+'">'+v+'</a>';
+const details=(name,body)=>'<details><summary>'+name+'</summary>'+body+'</details>';
+const bar=(n,m)=>'<div class="bar"><i style="width:'+Math.max(0,Math.min(100,n*100/m))+'%"></i></div>';
+const jump=(id,v)=>'<a class="inline" href="#'+id+'">'+v+' →</a>';
+const tile=v=>'<div class="card">'+v+'</div>';
+const table=(cols,rows)=>'<table><thead><tr>'+cols.map(v=>'<th scope="col">'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+function sw(key,labels){
+ return '<div class="switch">'+labels.map((v,i)=>'<button data-key="'+key+'" data-val="'+i+'" aria-pressed="'+(+state[key]===i)+'">'+v+'</button>').join('')+'</div>';
+}
+const names=()=>t(['Web講演会','地域勉強会','専門メディア','許諾メール','オンデマンド'],['Webinars','Local events','Trade media','Opt-in email','On demand']);
+const policies=()=>t(['A　現行','B　初回を減らす','C　フォロー優先','D　初回を確保'],['A · Current','B · Fewer first visits','C · Follow-up first','D · Protect reach']);
+function amounts(plan){
+ return '<div class="rows">'+plan.spend.map((v,i)=>'<div class="r"><span>'+names()[i]+'</span>'+bar(v,40)+'<b>'+cash(v)+'</b></div>').join('')+'</div>';
+}
+function rule(r) {
+ if(r.below)return t('初回の面談が各地域の最低5件に届きません。','Each region misses the five-visit floor for new outreach.');
+ if(r.left)return t('あと'+r.left+'施設に対応が必要です。','The team still needs to reach '+r.left+' sites.');
+ return t('全施設をフォローでき、初回の面談枠も確保できます。','Every follow-up fits and first visits meet the coverage floor.');
+}
+function renderPlan(){
+ const s=state,r=solve(s),p=budgets[s.step];
+ html('slab',lead(t('01　来期の予算  ·  総額1億円','01　Quarterly budget  ·  ¥100m'),t('講演会にいくら振る？','How much goes to webinars?'))+
+ sub(t('増額分は地域勉強会と専門メディアから半分ずつ移します。','Take equal amounts from local events and trade media.'))+'<br>');
+ text('budgetName',names()[0]);text('budgetValue',cash(p.spend[0]));
+ $('slider').value=s.step;$('slider').setAttribute('aria-valuetext',cash(p.spend[0]));
+ html('limits','<span>'+cash(30)+t('（現行）',' today')+'</span><span>'+cash(40)+'</span>');
+ html('spend',amounts(p));
+ html('policy','<div class="sline">'+lead(t('02　営業の追加枠  ·  全国100時間','02　Field capacity  ·  100 extra hours'),t('どの面談枠を残す？','Which visits do you protect?'))+
+ sub(t('各地域25時間。初回面談は地域ごとに最低5件を確保します。','25 hours per region. Keep at least five first visits per region.'))+'<div class="tools">'+sw('plan',policies())+'</div>'+
+ title(t('講演後のフォロー依頼数を仮定','Assume a follow-up workload'))+sw('slow',t(['標準','少なめ'],['Standard','Lower']))+
+ sub(t('現行60施設。100万円の増額で'+(s.slow?3:6)+'施設増えると仮定します。受注モデルとは独立の試算です。','Start at 60 sites. Assume '+(s.slow?3:6)+' more per extra ¥1m. This is a workload assumption, independent of the order model.'))+
+ title(t('依頼が集中したら？','What if requests cluster?'))+sw('skew',t(['均等','地域1に集中'],['Even','Cluster in R1']))+
+ '<div class="tools">'+sw('pool',t(['自地域のみ','他地域から応援可'],['Local teams only','Allow remote help']))+'</div></div>');
+ const batches=[r.initial,r.third,r.done],mins=[60,45,30],color=['#275da9','#6c60a5','#078074'];
+ const category=t(['初回面談','3回目','フォロー'],['First visits','Third visits','Follow-ups']);
+ const hours=batches.map((n,i)=>n*mins[i]/60);
+ const first=rule(r);
+ const help=r.moved?t(' 他地域の担当者がオンラインで'+r.moved+'件を応援します。',' Other regions cover '+r.moved+' by remote follow-up.'):'';
+ let note=r.left?(r.hours+r.left*.5>100?t('今の面談数を守るには、全国でさらに'+fmt(r.hours+r.left*.5-100)+'時間必要です。','Keeping these visits would take '+fmt(r.hours+r.left*.5-100)+' more hours nationally.'):t('合計時間は足ります。地域間の応援を試してください。','National capacity is sufficient. Try remote help.')):t('現行の面談計画に比べ、初回は'+(40-r.initial)+'件、3回目は'+(40-r.third)+'件減ります。','Compared with A, this gives up '+(40-r.initial)+' first and '+(40-r.third)+' third visits.');
+ html('result',lead(t('03　実行可能性','03　Feasibility'),t('講演後に何施設まで対応できる？','How many sites can we follow up?'))+
+ '<div class="kpi '+(r.left?'warn':'good')+'">'+r.done+' <span>/ '+r.need+t(' 施設',' sites')+'</span></div>'+
+ '<div class="bar large">'+hours.map((v,i)=>'<i style="width:'+v+'%;background:'+color[i]+'"></i>').join('')+'</div><div class="key">'+category.map((v,i)=>'<span style="--swatch:'+color[i]+'">'+v+' '+hours[i]+'h</span>').join('')+'</div>'+
+ call(first,note+help,!!(r.left||r.below))+
+ title(t('営業の時間配分','How field hours are used'))+table(t(['活動','件数','1件あたり','時間'],['Activity','Count','Minutes each','Hours']),category.map((v,i)=>[v,batches[i],mins[i]+t('分',''),hours[i]]).concat([[t('合計','Total'),total(batches),'',r.hours+' / 100']]))+
+ title(t('地域ごとのフォロー','Regional follow-up'))+
+ table(t(['地域','依頼','対応','未対応','稼働時間'],['Region','Asked','Covered','Gap','Hours']),r.rows.map(x=>[x.r,x.want,x.done,'<b class="'+(x.unmet?'warn':'good')+'">'+x.unmet+'</b>',fmt(x.minutes/60)]))+
+ sub(t('対応件数は依頼元、時間は実施側で集計。準備と移動を含みます。','Counts belong to requesting regions. Hours stay with the teams doing the work, including preparation and travel.'))+
+ details(t('対象の選び方と制約','Eligibility and limits'),sub(t('全720施設が対象。直近13週の通常面談が0件なら初回枠、2件なら3回目枠です。既受注先も含みます。各地域で各枠10施設を先に取り置き、別の施設から連絡許諾を仮定した候補を選びます。講演後の依頼は各施設最大1件。地域1に集中する場合の比率は9対5対5対5です。','All 720 sites are in scope, including prior customers. First and third mean zero or two regular visits in the last 13 weeks. Reserve ten sites per visit type in each region. Sample simulated opt-ins from other sites. One request per site. Clustered demand follows 9:5:5:5.'))+sub(t('全国一律の1件あたり時間を使う四半期の枠取りです。個人別の日程や受注の増分は未評価です。','Quarterly capacity with fixed service times. Individual schedules and incremental orders are untested.')))+
+ '<div class="tools"><button class="tool primary" id="memo">'+t('配分案を保存  ↓','Save decision  ↓')+'</button><button class="tool" id="reset">'+t('初期設定に戻す','Reset')+'</button></div>');
+ html('quick',h(t('時間が足りれば、増額する？','If it fits, should we spend more?'))+sub(conclusion(p))+'<div class="tools">'+jump('budget',t('受注の見通しを確認','Review expected volume'))+jump('visits',t('3回目の根拠を検証','Check the third visit'))+'</div>');
+}
+function conclusion(p){
+ if(!p.step)return t('現行の配分が比較の基準です。講演会の予算を動かすと、総受注数量の見通しも変わります。','The current split is the reference. Move webinar spending to compare expected units.');
+ if(!p.supported)return t('この予算案は一部で過去の支出範囲を超えます。全社展開は保留し、地域を絞って検証します。','This mix stretches beyond past spending. Hold a national rollout and test in a few regions.');
+ if(p.hi<0)return t('モデルでは現行配分のほうが総受注数量を見込めます。講演会を増やす根拠はまだ弱いです。','The model favors current spending on expected volume. The case for more webinars is weak.');
+ return t('地域を限定した検証で現行配分と比較します。','Compare against the current allocation in a regional test.');
+}
+function doseChart(rows) {
+ return table(t(['面談回数','受注率と95%区間','初回 / 対象','率'],['Visits','Rate and 95% interval','First / eligible','Rate']),rows.map(r=>{
+ const x=v=>Math.max(1,Math.min(199,1000*v));
+ const ix=r.lo==null?'':'<path d="M'+x(r.lo)+' 9v14m0 -7H'+x(r.hi)+'m0 -7v14"/>';
+ return [r.key,'<svg class="risk" style="display:block;width:100%" viewBox="0 0 200 32" aria-hidden="true"><rect x="0" y="13" width="'+x(r.rate)+'" height="6" opacity=".26"/>'+ix+'<circle cx="'+x(r.rate)+'" cy="16" r="5.7" fill="#08766f"/></svg>',r.first+' / '+fmt(r.n),'<b>'+pct(r.rate)+'</b>'];
+ }));
+}
+function pp(x){return x==null?'—':(x>0?'+':'')+(100*x).toFixed(2)+t('pt',' pp')}
+function contrast(c){return pp(c.diff)+t('（95%区間 ',' (95% interval ')+pp(c.lo)+' ～ '+pp(c.hi)+t('）',')')}
+function visits(){
+ const f=data.field,u=state.zero?f.zero:f.main;
+ const [VWF,VW,WF,W,other]=u.paths,[start,prior,via,without]=u.transitions;
+ const bits=t(['面談 → 講演 → フォロー','面談 → 講演','講演 → フォロー','講演のみ','対象期間に講演なし'],['Visit → webinar → follow-up','Visit → webinar','Webinar → follow-up','Webinar only','No index webinar']);
+ const ciTable=rows=>table(t(['区分','実施設数','95%区間'],['Group','Distinct sites','95% interval']),rows.map(r=>[r.key,r.k,pct(r.lo)+' – '+pct(r.hi)]));
+ return '<div class="grid">'+tile(lead(t('01　面談頻度','01　Visit frequency'),t('3回目の面談で、受注は増える？','Does the third visit make the sale?'))+
+ sub(t('直近13週の面談回数ごとに、未受注施設が翌13週で初めて注文した割合を比べます。','Group sites with no known orders by their visits in the last 13 weeks. How many place a first order in the next 13?'))+
+ '<div class="tools">'+sw('zero',t(['基本設定','接触効果をゼロにする'],['Base simulation','Turn off contact effects']))+'</div>'+
+ title(t('翌期の初回受注率　0〜20%','Next-quarter first orders · 0–20%'))+doseChart(u.dose)+
+ call(t('3回と2回の差　','Three visits minus two · ')+contrast(u.contrasts.third),
+ state.zero?t('面談・講演参加・フォローの効果を全てゼロにしても差が出ます。元々関心の高い施設に面談が集中するためです。','Visits, webinar attendance and follow-ups have zero direct effect here. Interested sites still get more visits and order more often.'):t('基本設定にも「3回目から効く」という仕組みはありません。接触効果をゼロに切り替えてみてください。','The simulator has no three-visit threshold. Switch off all contact effects and check the pattern again.'),true)+
+ sub(t('10期合計で延べ'+fmt(u.n)+'施設・期、実施設'+u.facilities+'件。初回受注'+u.first+'件。締め後に過去の受注が届いた'+u.late+'件は分母に残し、初回に数えません。','Across 10 quarters, '+fmt(u.n)+' site-quarters cover '+u.facilities+' distinct sites and '+u.first+' first orders. '+u.late+' late prior orders stay in the denominator and do not count as new.'))+
+ details(t('区間推定と観測時点','Intervals and timing'),sub(t('第22週から139週まで13週ごとに当時見えていた履歴で対象を固定。結果は次の13週を4週後に締めます。同じ施設の全期間をまとめて2,000回復元抽出し、差の95%区間を計算。対象となる施設は2つの設定で変わります。','At each of ten cutoffs from W22 to W139, use only orders visible then. Close next-quarter outcomes four weeks later. Resample entire sites 2,000 times for percentile intervals, preserving repeated quarters. Risk sets differ by simulation.'))+ciTable(u.dose))+
+ '<div class="tools">'+link(portal+'?lang='+(ja?'ja':'en')+'#lift',t('別の例で配信の偏りを見る','Explore selection in another study'))+'</div>')+
+ tile(lead(t('02　接触の順序','02　Sequence'),t('講演後のフォローに差はある？','What changes after the webinar?'))+
+ sub(t('期間の前後2週を除き、各施設で最初のWeb講演会を起点にします。同じ医療者に前1〜2週の面談、後1〜2週のフォローがあったかを追います。','Anchor on the first site webinar in weeks 3–11 of the lookback. Check for a visit 1–2 weeks before and a follow-up 1–2 weeks after with the same professional.'))+
+ title(t('講演後にフォローへ進んだ割合','Transition to follow-up'))+
+ table(t(['講演前の面談','実施 / 対象','移行率'],['Prior visit','Reached / eligible','Rate']),[via,without].map((r,i)=>[i?t('なし','No'):t('あり','Yes'),fmt(r.to)+' / '+fmt(r.n),pct(r.rate)]))+
+ title(t('接触順ごとの翌期初回受注率','First orders by sequence'))+
+ table(t(['同じ医療者への接触','初回 / 対象','率'],['Same professional','First / eligible','Rate']),u.paths.map((r,i)=>[bits[i],r.first+' / '+fmt(r.n),pct(r.rate)]))+
+ call(t('面談 → 講演の後にフォローありとなしの差','After a visit and webinar, with vs. without follow-up'),contrast(u.contrasts.follow))+
+ sub(t('講演に参加した人や、営業がフォローした人は元から違う可能性があります。次は対象施設を事前に無作為に分け、フォローの割付ごとに翌期の初回受注を比べます。','Who attends and who gets a call are both selected. Next test: randomize eligible sites to a follow-up offer in advance and compare next-quarter first orders by assignment.'))+
+ details(t('分母と区間を確認','Inspect the denominators'),sub(t('講演ありは延べ'+fmt(start.to)+'件、うち事前面談ありは'+fmt(prior.to)+'件。表の区分は指定した窓だけで判定します。','There are '+fmt(start.to)+' indexed webinars, including '+fmt(prior.to)+' with a prior visit. Groups apply only to the defined windows.'))+ciTable(u.paths))+
+ '<div class="tools">'+jump('plan',t('営業計画に戻る','Back to planning'))+'</div>')+'</div>';
+}
+function plot(m,p) {
+ const x=i=>54+i*39,y=v=>21-v/4550*172;
+ const points=seq=>seq.map(([i,v])=>x(i)+','+y(v)).join(' ');
+ const poly=points([...m.plans.map(v=>[v.step,v.lo]),...m.plans.slice().reverse().map(v=>[v.step,v.hi])]);
+ return '<svg class="plot" viewBox="0 0 480 230" role="img" aria-label="'+t('支出案ごとの受注数量差と90%信用区間','Order volume contrasts with 90% credible intervals')+'">'+[0,-1000,-2000,-3000,-4000].map(v=>'<path d="M54 '+y(v)+'H444" stroke="#c9d9d5"/><text text-anchor="end" x="46" y="'+(y(v)+4)+'">'+fmt(v)+'</text>').join('')+
+ '<polygon fill="#bce2d9" points="'+poly+'"/><polyline fill="none" stroke="#08766f" stroke-width="3" points="'+points(m.plans.map(v=>[v.step,v.delta]))+'"/>'+
+ m.plans.map(v=>'<circle cx="'+x(v.step)+'" cy="'+y(v.delta)+'" r="'+(v.step===p.step?7:3.3)+'" fill="'+(v.supported?'#0e564e':'#b74815')+'"><title>'+cash(v.spend[0])+' · '+signed(v.delta)+'</title></circle>').join('')+
+ [0,5,10].map(i=>'<text text-anchor="middle" x="'+x(i)+'" y="217">'+cash(m.plans[i].spend[0])+'</text>').join('')+'</svg>';
+}
+function budget(){
+ const m=data.mix,p=budgets[state.step];
+ return '<div class="grid">'+tile(lead(t('01　マーケティング予算','01　Marketing mix'),t('1億円の使い道を変えると？','What changes if we move the budget?'))+
+ sub(t('Web講演会の予算を選ぶと、営業計画にも反映します。','This selection also updates the field plan.'))+
+ '<div class="tools"><label for="selectBudget">'+names()[0]+'</label><select id="selectBudget" class="tool">'+budgets.map(v=>'<option value="'+v.step+'" '+(p.step===v.step?'selected':'')+'>'+cash(v.spend[0])+'</option>').join('')+'</select></div>'+
+ amounts(p)+'<div class="sline">'+t('翌13週の総受注数量の差（現行比）','Expected change in total units over 13 weeks')+'</div>'+
+ '<div class="kpi">'+signed(p.delta)+' <span>'+t('単位','units')+'</span></div>'+
+ sub(t('平均差の90%信用区間　','90% credible interval for the mean contrast · ')+signed(p.lo)+' ～ '+signed(p.hi))+
+ plot(m,p)+sub(t('横軸は講演会予算。帯は90%信用区間、橙色は過去の範囲を外れる案です。','Webinar budget on the x-axis. The band shows 90% credible intervals and orange marks extrapolation.'))+
+ '<div class="tools">'+jump('plan',t('この配分で営業枠を見る','Check field capacity'))+'</div>')+
+ tile(lead(t('02　判断の根拠','02　Evidence'),t('どこまで信じていい？','How far would I trust it?'))+
+ call(p.supported?t('過去の支出範囲の検査を通過','Within the historical screen'):t('外挿に注意　','Extrapolation · ')+p.outside.join(', '),conclusion(p),!p.supported)+
+ sub(t('地域別・施策別の13週平均支出が過去の範囲にあるか、5施策全体が過去の配分に近いかを確認します。最大距離 '+p.distance+'、判定基準 '+m.support_limit+'。','Check each regional 13-week channel average and the nearest five-channel mix. Worst regional distance '+p.distance+', threshold '+m.support_limit+'.'))+
+ title(t('過去に戻って予測を検証','Three time-based checks'))+
+ table(t(['評価期間','施策費なし','施策費あり'],['Test period','No spend inputs','With spend']),m.folds.map(v=>['W'+v.test_start+'–'+v.test_end,fmt(v.baseline_mae),fmt(v.mae)]).concat([[t('平均絶対誤差','Mean abs. error'),fmt(m.baseline_mae),fmt(m.mae)]]))+
+ sub(t('地域・週あたりの受注数量の誤差です。両方に地域、トレンド、季節性を使用。施策費ありのモデルは評価期間中の支出が既知という条件です。','Units per region-week. Both models use region, trend and seasonality. The spend model conditions on the observed spend during each test.'))+
+ title(t('営業計画と足し算しない理由','Why the two views stay separate'))+
+ sub(t('対象はリピートを含む総数量です。面談回数別の初回受注率とは単位が違います。両者を合算したり、営業の追加枠で受注が何件増えるかをここから推定したりはできません。','Total units include repeat orders. First-order rates use a different denominator. These estimates cannot be added or used to price the extra field hours.'))+
+ details(t('ベイズ回帰の前提','Bayesian model assumptions'),sub(t('地域・週単位の線形回帰。残存率0.5と飽和曲線を固定し、W1〜52の支出で初期化。W53〜152を学習し、W156までの残存効果を引き継ぎます。各案を同じ事後標本で比較。全地域・全週に均等配分。区間はモデル条件付き平均の不確実性で、将来のばらつきや因果効果は含みません。','Linear model with fixed 0.5 carryover and saturation. Warm up with W1–52 spend, fit W53–152 and carry spend through W156. Split budgets evenly over regions and weeks. Shared posterior draws give intervals for modeled mean contrasts, excluding future noise. No causal identification.')))+
+ '<div class="tools">'+link(repo+'pymc-marketing-mix',t('別の3媒体のPyMC実験','Separate three-channel PyMC study'))+'</div>')+'</div>';
+}
+function audit(){
+ const c=data.counts,a=total(regions.map(v=>v.without_order));
+ const work=(key,label)=>link(portal+'?lang='+(ja?'ja':'en')+'#'+key,label);
+ const marks=t(['施設','医療者','活動','受注','施策費'],['Sites','Professionals','Contacts','Orders','Spend']);
+ const grain=t(['固定の担当者と地域','所属施設は1つ','施設・週に最大1件','施設 × 週の最新報告','地域 × 週 × 施策'],['One rep and region','One site','At most one per site-week','Latest per site-week','Region × week × channel']);
+ const examples=t(['訪問記録が届かない先も含める','配信先の偏りを調べる','出力後に集計値を検算する','同名の別施設を切り分ける','運用文書が回答を裏付けるか調べる','AIによる修正をいつ採用するか'],['Keep sites without a visit log','Study selection in outreach','Recheck totals after export','Separate similar names','Verify evidence for a policy answer','Review AI-generated changes']);
+ return '<div class="grid">'+tile(lead(t('01　会社と共通データ','01　Company and data'),t('蒼岬ファーマの第4年度','Year four at Aomisaki Pharma'))+
+ sub(t('架空の国内製薬会社。外来向けの架空製品AM-01を発売して156週。4地域、12地区、営業担当24人で病院240施設と診療所480施設を担当します。患者・実在企業のデータは使っていません。','A fictional Japanese pharma team, 156 weeks after launching AM-01. Twenty-four reps cover 240 hospitals and 480 clinics across 12 territories in four regions. No real company or patient data.'))+
+ title(t('W156末のデータ','As of W156'))+
+ table(t(['入力','行数','粒度・条件'],['Input','Rows','Grain or rule']),['facilities','hcps','contacts','orders','marketing'].map((k,i)=>[marks[i],fmt(c[k]),grain[i]]))+
+ sub(t('受注記録なしは'+a+'施設。受注発生週と報告週を分け、締めまでに届いた最新版だけを使います。施策費は地域・週のまま集計し、医療者の人数で膨らまないようにします。','No known orders at '+a+' sites. Separate order and arrival weeks, taking the latest version visible at the cutoff. Aggregate spend once per region-week to avoid duplication across professionals.'))+
+ call(t('計画期間　W157〜169','Planning window · W157–169'),t('合成データの未来と潜在的な関心度は入力から除外。実績の締めはW173を想定。営業施策の成果は未確定です。','Future records and latent interest are excluded. The quarter would close at W173. No realized lift is claimed.'))+
+ '<div class="tools">'+link(code,t('生成コードとテストを見る','Inspect generator and tests'))+'</div>')+
+ tile(lead(t('02　技術の裏付け','02　Engineering evidence'),t('この判断を支える別の実験','Related engineering studies'))+
+ sub(t('各リンク先は独立したデモです。旧実験の数字を蒼岬ファーマの実績に流用していません。','These studies have their own data and tests. None of their results are company outcomes.'))+
+ ['crm','lift','bi','match','rag','pai'].map((v,i)=>'<div class="sline">'+work(v,examples[i]+' ↗')+'</div>').join('')+
+ title(t('私が決めたこと','What I decided'))+
+ sub(t('営業で気になるのは、計画を変えたときに誰に会えなくなるかです。そこで時間制約、初回面談の下限、比較対象を決めました。AIを使ってコードと反例を作り、計算を再現できるようにしました。','In the field, I wanted to know whose visit would drop off the calendar. I chose the time constraint, the outreach floor and the comparisons. I used AI to build and test the code, including cases where the obvious answer fails.'))+
+ '<div class="tools">'+jump('plan',t('営業計画に戻る','Return to the plan'))+'</div>')+'</div>';
+}
+function render(){
+ document.documentElement.lang=ja?'ja':'en';
+ document.title=t('蒼岬ファーマ','Aomisaki Pharma')+' | Jiro Fujisawa';
+ $('home').href=portal+'?lang='+(ja?'ja':'en');
+ for(const lang of ['ja','en'])$(lang).setAttribute('aria-pressed',lang===document.documentElement.lang);
+ text('brand',t('蒼岬ファーマ　/　架空の製薬会社','Aomisaki Pharma　/　Fictional company'));
+ html('title',t('講演会を増やしたら、<br>営業は追いつく？','More webinars.<br>Can the field team keep up?'));
+ text('story',t('来期の予算は1億円。営業が追加で使えるのは全国で100時間です。講演後のフォローに時間を回すなら、どの面談を減らしますか。','You have ¥100 million for next quarter and 100 extra field hours. Which visits would you give up to make room for follow-up calls?'));
+ html('meta',pair(t('営業担当','Field reps'),24)+pair(t('対象施設','Sites'),data.counts.facilities)+pair(t('計画期間','Next quarter'),t('13週','13 weeks')));
+ html('tabs',ids.map((v,i)=>'<a href="#'+v+'" '+(v===view?'aria-current="page"':'')+'>'+t(['営業計画','面談の効果','予算の検証','設計とコード'],['Field plan','Visit effects','Budget test','Methods'])[i]+'</a>').join(''));
+ $('planView').hidden=view!=='plan';$('reading').hidden=view==='plan';
+ if(view==='plan')renderPlan();else html('reading',view==='visits'?visits():view==='budget'?budget():audit());
+ html('foot','<div>'+t('合成データによる意思決定の演習です。実在企業の営業実績や医療上の効果を表すものではありません。','Synthetic decision exercise. No actual company performance or clinical outcomes.')+'</div>'+link(code,'GitHub ↗')+link($('home').href,t('ポートフォリオに戻る','Full portfolio')));
+}
+function saveMemo(){
+ const r=solve(state),p=budgets[state.step];
+ const body={company:'Aomisaki Pharma · synthetic',product:data.product,seed:data.seed,asOf:data.cut,end:data.end,
+ assumption:'Workload stress test. No individual scheduling, treatment effects or realized lift.',
+ policy:policies()[state.plan],scenario:state,decision:rule(r),review:conclusion(p),
+ channelOrder:data.mix.channels,spendUnit:'JPY million',volumeContrast:p,capacity:r};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(body,null,2)],{type:'application/json'}));
+ a.download='Aomisaki-W156-plan.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+$('slider').oninput=e=>{state.step=Number(e.target.value);renderPlan()};
+$('main').onchange=e=>{if(e.target.id==='selectBudget'){state.step=Number(e.target.value);render();$('selectBudget').focus({preventScroll:true})}};
+$('main').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='memo'){saveMemo();return}
+ if(b.id==='reset'){Object.assign(state,{plan:0,step:10,slow:false,skew:false,pool:false,zero:false});render();$('slider').focus();return}
+ if(!b.dataset.key)return;
+ const {key,val}=b.dataset;state[key]=key==='plan'?Number(val):Boolean(+val);render();
+ document.querySelector('[data-key="'+key+'"][data-val="'+val+'"]').focus({preventScroll:true});
+};
+for(const lang of ['ja','en'])$(lang).onclick=()=>{
+ ja=lang==='ja';const url=new URL(location.href);url.searchParams.set('lang',lang);
+ history.replaceState(null,'',url);render();
+};
+window.addEventListener('hashchange',()=>{
+ view=ids.includes(location.hash.slice(1))?location.hash.slice(1):'plan';render();$('tabs').scrollIntoView();
+});
+render();
+</script>
+</body></html>
