@@ -1,22 +1,39 @@
 # Jiro Fujisawa
 
-I started as a medical rep and later led hematology sales teams in Japan. Today I work in Commercial Operations in healthcare. I build tools for decisions I used to make in the field, and a local AI assistant called **PAI** that helps me with code.
+I started as a medical rep in Japan and went on to lead hematology sales teams. I now build AI and analytics tools in healthcare Commercial Operations.
 
-[Try the demos](https://jiro227097.github.io/Jiro227097/?lang=en) · [日本語で見る](https://jiro227097.github.io/Jiro227097/?lang=ja) · [LinkedIn](https://www.linkedin.com/in/jiro-fujisawa-09b748232/)
+When a team adds a new campaign, my first question is **which visits will we give up to make time for it?**
 
-### Can the field team keep up if we run more webinars?
+[Portfolio](https://jiro227097.github.io/Jiro227097/?lang=en) · [日本語](https://jiro227097.github.io/Jiro227097/?lang=ja) · [LinkedIn](https://www.linkedin.com/in/jiro-fujisawa-09b748232/)
 
-As a sales manager, I wanted to know which visits we would have to give up. In this fictional pharma case, you have **100 extra field hours** and **¥100 million** to spend next quarter. Move the budget, change the visit plan and see which regions run out of time. Then check how a third visit can look useful even when I switch off its effect in the simulator.
+## Aomisaki Pharma · A quarterly planning exercise
 
-[Try the decision](https://jiro227097.github.io/Jiro227097/commercial/?lang=en) · [日本語で試す](https://jiro227097.github.io/Jiro227097/commercial/?lang=ja) · [Rebuild the synthetic case](commercial/README.md)
+**Nine hours left, yet 14 sites still need a call.** In this fictional company, four regional teams share 100 extra hours. One team runs out of time while three have hours to spare. Try letting another region help. Then look at the visits the teams gave up to make this plan work.
 
-| A question I wanted to answer | Try it | Inspect the work |
-|---|---|---|
-| Who gets left out of a sales visit report? | [Plan a day in the field](https://jiro227097.github.io/Jiro227097/?lang=en#crm) | [Why the denominator matters](https://jiro227097.github.io/Jiro227097/?lang=en) |
-| Would I move budget from social to video? | [Change the allocation](https://jiro227097.github.io/Jiro227097/?lang=en#mmm) | [PyMC model and backtests](https://github.com/Jiro227097/pymc-marketing-mix) |
-| When can I actually review an AI patch? | [Move the deadline](https://jiro227097.github.io/Jiro227097/?lang=en#pai) | [Recount 60 attempts](https://github.com/Jiro227097/Jiro227097/blob/main/benchmarks/pai/deadlines.py) |
+[Try the 14-site gap](https://jiro227097.github.io/Jiro227097/commercial/?lang=en&plan=regional) · [日本語で試す](https://jiro227097.github.io/Jiro227097/commercial/?lang=ja&plan=regional) · [Rebuild the synthetic case](commercial/README.md) · [CI](https://github.com/Jiro227097/Jiro227097/actions/workflows/commercial.yml)
 
-## The tests were done. Why was I still waiting?
+| Decision | What I tested |
+| --- | --- |
+| [How do we free up time?](https://jiro227097.github.io/Jiro227097/commercial/?lang=en) · [日本語](https://jiro227097.github.io/Jiro227097/commercial/?lang=ja) | Compare four ways to divide the same hours between first visits, third visits and follow-ups. |
+| [Who gets overlooked?](https://jiro227097.github.io/Jiro227097/commercial/?lang=en#coverage) | Start from all sites, including those missing from visit logs. |
+| [Should we aim for three visits?](https://jiro227097.github.io/Jiro227097/commercial/?lang=en#visits) | Switch off the effect of contact. A third visit can still look better than a second. |
+| [What happens after a webinar?](https://jiro227097.github.io/Jiro227097/commercial/?lang=en#sequence) | Compare contact paths and test whether a second week of history helps a Markov model predict the next state. |
+| [Should we move the money?](https://jiro227097.github.io/Jiro227097/commercial/?lang=en#budget) | Backtest a five-channel model and vary the carryover assumption. I would keep the current split and test follow-up first. |
+
+## Engineering studies
+
+I also build **PAI**, a local AI assistant. I time how long it takes to see a patch I can review and check what happens when the model fails. [Move the deadline](https://jiro227097.github.io/Jiro227097/?lang=en#pai) · [Recount 60 attempts](https://github.com/Jiro227097/Jiro227097/blob/main/benchmarks/pai/deadlines.py)
+
+| Project | What I learned |
+| --- | --- |
+| **[Entity resolution](https://github.com/Jiro227097/branch-match-lab)**<br>[Demo](https://jiro227097.github.io/Jiro227097/?lang=en#match) · [CI](https://github.com/Jiro227097/branch-match-lab/actions/workflows/benchmark.yml) | In a stress test on 800 Japanese branch records, a stricter address rule prevented **7 false matches** but added **134 manual reviews**. Who has time to check them? |
+| **[Bayesian marketing mix](https://github.com/Jiro227097/pymc-marketing-mix)**<br>[Demo](https://jiro227097.github.io/Jiro227097/?lang=en#mmm) · [CI](https://github.com/Jiro227097/pymc-marketing-mix/actions/workflows/reproduce.yml) | Only **6 of 51** budget splits fell inside the convex hull of video and social spend in the PyMC training data. I’d pilot a shift in a few regions first. |
+| **[Hybrid RAG](https://github.com/Jiro227097/hybrid-rag-lab)**<br>[Demo](https://jiro227097.github.io/Jiro227097/?lang=en#rag) · [CI](https://github.com/Jiro227097/hybrid-rag-lab/actions/workflows/benchmark.yml) | I asked for a cancellation fee and got a **16-hour deadline**. I kept the ranking model and added a check for whether the clause supports the requested fact. |
+
+The [Jev adapter](https://github.com/Jiro227097/branch-match-lab/blob/main/jev.py) is experimental. All matching results use the local model. No live Jev requests were made.
+
+<details>
+<summary>PAI on my Mac · Timing, answer quality and citation checks</summary>
 
 One DeepSeek patch passed its final recheck at **89.884 seconds**. I saw the verified change at **120.435 seconds**, just outside my two-minute cutoff. I went back through the other attempts to see how often that happened.
 
@@ -36,13 +53,15 @@ At two minutes, another **11 DeepSeek patches** had already cleared the recheck.
 
 I discarded the 53 changes that reached review. All 60 attempts left the originals intact. I left GLM out because its projected memory use exceeded my limit.
 
-### Two more checks I care about
+**Answer and retrieval checks**
 
 - **1,020 local trials, including 75 empty answers.** On 259 shared questions, Mistral led Qwen4 by six correct answers (223 vs. 217). Requiring the requested format as well widened that gap to 55 (223 vs. 168).
 - **80 fresh retrieval questions.** BGE-M3 with the BGE reranker found the target in the top three on 60/60 answerable questions. The selected citation supported the answer on 50/60. It also offered a citation on seven of the 20 questions with no supporting text.
 
+</details>
+
 <details>
-<summary>Earlier experiments · A patch that passed all 11 public tests and still failed</summary>
+<summary>PAI · Why I held back a patch that passed every public test</summary>
 
 I asked Qwen4 on my Mac to fix a Python function. It had to preserve the order of IDs even when the first row had a missing value. **The patch passed all 11 public tests.** One of six separate checks caught two IDs in reverse order. PAI kept the patch out of review and left the originals unchanged.
 
@@ -74,22 +93,6 @@ The [queue example](https://github.com/Jiro227097/Jiro227097/blob/main/pai_order
 
 </details>
 
-## Selected engineering projects
+## How I work
 
-These three Python studies use synthetic data. Each repository includes the generator, tests and instructions to reproduce the results.
-
-| Project | What I learned |
-| --- | --- |
-| **[Entity resolution](https://github.com/Jiro227097/branch-match-lab)**<br>[Demo](https://jiro227097.github.io/Jiro227097/?lang=en#match) · [CI](https://github.com/Jiro227097/branch-match-lab/actions/workflows/benchmark.yml) | In a stress test on 800 Japanese branch records, a stricter address rule prevented **7 false matches** but added **134 manual reviews**. Who has time to check them? |
-| **[Bayesian marketing mix](https://github.com/Jiro227097/pymc-marketing-mix)**<br>[Demo](https://jiro227097.github.io/Jiro227097/?lang=en#mmm) · [CI](https://github.com/Jiro227097/pymc-marketing-mix/actions/workflows/reproduce.yml) | Only **6 of 51** budget splits fell inside the convex hull of video and social spend in the PyMC training data. I’d pilot a shift in a few regions first. |
-| **[Hybrid RAG](https://github.com/Jiro227097/hybrid-rag-lab)**<br>[Demo](https://jiro227097.github.io/Jiro227097/?lang=en#rag) · [CI](https://github.com/Jiro227097/hybrid-rag-lab/actions/workflows/benchmark.yml) | I asked for a cancellation fee and got a **16-hour deadline**. I kept the ranking model and added a check for whether the clause supports the requested fact. |
-
-The [Jev adapter](https://github.com/Jiro227097/branch-match-lab/blob/main/jev.py) is experimental. All matching results use the local model. No live Jev requests were made.
-
----
-
-### What I decide and where I use AI
-
-I set the review rules. For example, a patch can pass every public test and still put the wrong customer first. I keep a separate ordering check and hold the change if it fails. [Try the two implementations](https://jiro227097.github.io/Jiro227097/?lang=en#queue).
-
-I use AI assistants to compare designs, implement code, run tests and look for counterexamples. The three studies above include runnable code and synthetic data. The public PAI tools let you check the recorded results. PAI itself and four other repositories are private.
+I decide which question to ask and what would change my mind. I use AI to compare designs, write and test code, and look for counterexamples. The commercial studies use synthetic data. The PAI checks replay recorded results from my Mac. PAI and four other repositories remain private.
