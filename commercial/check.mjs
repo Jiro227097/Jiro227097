@@ -232,3 +232,256 @@ for(const lang of ['ja','en']){
   }
 }
 console.log(views,'bilingual view states, landing hand-offs and case metrics checked.');
+
+// Check the integrated decision board against the original experiment and
+// independent accounting identities. Only evaluate trusted repository code.
+{
+  const page = readFileSync(new URL('../docs/commercial/board.html',import.meta.url),'utf8');
+  const blocks = [...page.matchAll(/<script id="board-data" type="application\/json">([\s\S]*?)<\/script>/g)];
+  const engines = [...page.matchAll(/<script id="engine">([\s\S]*?)<\/script>/g)];
+  assert.equal(blocks.length,1);
+  assert.equal(engines.length,1);
+  const frame = JSON.parse(blocks[0][1]);
+  for (const lang of ['ja','en']) for (const help of [false,true]) {
+    const slots={},el=id=>slots[id]??={setAttribute(){}};
+    runInNewContext(feature+'\nfeature()', {el,txt(){},l:(j,e)=>lang==='ja'?j:e,help,document:{documentElement:{lang}}});
+    const toBoard=new URL(el('roomLink').href,base);
+    assert.equal(toBoard.pathname,'/Jiro227097/commercial/board.html');
+    assert.deepEqual(['lang','case','help'].map(k=>toBoard.searchParams.get(k)),[lang,'gap',help?'1':null]);
+    const legacy=openCase(new URL(el('caseLink').href,base));
+    const next=new URL(legacy.nodes.toBoard.href,new URL(el('caseLink').href,base));
+    assert.equal(next.pathname,toBoard.pathname);
+    assert.deepEqual(JSON.parse(next.searchParams.get('plan')),{budget:[40,20,15,5,20],policy:3,skew:true,slow:false,pool:help});
+  }
+  const before = JSON.stringify(frame);
+  const api = runInNewContext(engines[0][1] +
+    '\n({campaign,configure,marketCalc,marketBest,marketLoss,resourceCheck,runDecision,askPlan})',
+    {DATA:frame},{timeout:5000});
+  const {crm,pools,market,resources,journey} = frame;
+  const {campaign,configure,marketCalc,marketLoss,marketBest,runDecision,askPlan} = api;
+  const sum = a=>a.reduce((x,y)=>x+y,0);
+  const eq = (a,b,tol=1e-6)=>assert(Math.abs(a-b)<=tol, a+' != '+b);
+  const plain = x=>JSON.parse(JSON.stringify(x));
+  const prob = x=>Number.isFinite(x)&&x>=0&&x<=1;
+  const flags = [false,true];
+
+  // These are the *same* roster and campaign quotas, not a new sample.
+  assert.deepEqual([frame.product,frame.cut,frame.seed],['AM-01',156,2027]);
+  assert.equal(crm.length,720);
+  assert.deepEqual(pools,plain(data.regions));
+  for (const [i,[id,h,b,v,c]] of crm.entries()) {
+    assert.equal(id,i+1);
+    assert.equal(h,Number(i%60<20));
+    assert([0,1].includes(b)&&Number.isInteger(v)&&Number.isInteger(c)&&v>=0&&v<=c);
+  }
+  for (const [i,p] of pools.entries()) {
+    const group=crm.slice(i*180,i*180+180);
+    assert.equal(group.filter(row=>!row[2]).length,p.without_order);
+    const ids=[...p.new,...p.third,...p.follow];
+    assert.equal(new Set(ids).size,65);
+    assert(ids.every(k=>Math.floor((Number(k.slice(1))-1)/180)===i));
+    for (const [keys,v] of [[p.new,0],[p.third,2]]) {
+      assert(keys.every(k=>crm[Number(k.slice(1))-1][3]===v));
+    }
+  }
+  for (const [key,old] of [['base',data.field.main],['zero',data.field.zero]]) {
+    const rows=journey.dose[key].all.all.all;
+    assert.deepEqual(rows.map(([n,y])=>[n,y]),Array.from(old.dose,d=>[d.n,d.first]));
+  }
+  const byKey = Object.fromEntries(journey.audit.map(a=>[a.key,a]));
+  eq(byKey.All.first,data.sequence.loss.first);
+  eq(byKey.All.second,data.sequence.loss.second);
+  assert.deepEqual([byKey.All.wins,byKey.VW.n,byKey.VW.wins,byKey.WN.wins],[20,236,3,20]);
+  for (const a of journey.audit) {
+    eq(a.gain,a.first-a.second);
+    eq(a.share,(a.gain*a.n)/(byKey.All.gain*byKey.All.n));
+  }
+  let remaining = journey.wait[0].risk;
+  for (const row of journey.wait) {
+    assert.equal(row.risk,remaining);
+    remaining -= row.follow+row.order+row.repeat;
+    eq(row.survival,remaining/journey.wait[0].risk);
+    eq(row.survival+row.cifFollow+row.cifRepeat+row.cifOrder,1);
+  }
+  const t=journey.trial;
+  assert.equal(t.n,crm.filter(row=>!row[2]).length);
+  for (const g of [t,...t.segments]) {
+    assert.equal(g.n,g.nt+g.nc);
+    eq(g.itt,g.treated-g.control);
+    assert(g.lo<=g.itt&&g.itt<=g.hi);
+  }
+  assert(t.policies.every(p=>p.k===60&&p.lo<=p.gain&&p.gain<=p.hi));
+
+  // Reconcile 352 legacy plans plus tests beyond the old range. Odd steps
+  // round the two funding channels in opposite directions to preserve ¥100m.
+  let overlaps=0, extras=0;
+  for (const w of [0,18,24,...Array.from({length:11},(_,i)=>30+i),52,100])
+  for (const policy of [0,1,2,3]) for (const skew of flags)
+  for (const pool of flags) for (const slow of flags) {
+    const budget=w===100?[100,0,0,0,0]:[w,25-Math.floor((w-30)/2),20-Math.ceil((w-30)/2),5,20];
+    assert.equal(sum(budget),100);
+    const x=campaign(configure({policy,budget,skew,pool,slow}));
+    const ids=x.rows.flatMap(r=>[...r.initial,...r.third,...r.follow]);
+    assert.equal(new Set(ids).size,x.initial+x.third+x.done);
+    assert.equal(sum(x.rows.map(r=>r.asked)),x.need);
+    assert.equal(sum(x.rows.map(r=>r.sent)),x.moved);
+    assert.equal(sum(x.rows.map(r=>r.helped)),x.moved);
+    assert.equal(x.need,x.done+x.left);
+    assert.equal(x.need,Math.max(0,60+(w-30)*(slow?3:6)));
+    assert(x.spare>=0&&x.spare<=100);
+    eq(x.spare,100-x.initial-.75*x.third-.5*x.done);
+    for (const [i,r] of x.rows.entries()) {
+      assert(r.minutes<=1500&&r.done<=r.asked&&r.done<=pools[i].follow.length);
+      assert.equal(r.done,r.own+r.helped);
+      assert.equal(r.minutes,60*r.initial.length+45*r.third.length+30*(r.own+r.sent));
+      assert.equal(r.remote.length,r.helped);
+      assert.equal(r.unconfirmed,Math.max(0,r.asked-pools[i].follow.length));
+    }
+    if (w>=30&&w<=40) {
+      const z=solve({step:w-30,plan:policy,skew,pool,slow});
+      assert.deepEqual([x.initial,x.third,x.floor,x.need,x.done,x.moved,x.spare],
+        [z.initial,z.third,!z.below,z.need,z.done,z.moved,100-z.hours]);
+      const projection=r=>[r.minutes,...r.initial,...r.third,...r.follow];
+      assert.deepEqual(Array.from(x.rows,projection),Array.from(z.rows,projection));
+      overlaps++;
+    } else extras++;
+  }
+  assert.equal(overlaps,352);
+  const resourceTests=api.resourceCheck(resources);
+  assert(resourceTests>=100);
+
+  // Compare on allocations shared by both models. The original page uses
+  // Monte Carlo quantiles. The new analytic t limits need not be identical.
+  const value = b=>marketCalc(market,b);
+  const cdf = (m,y)=>marketLoss(market,m,y);
+  for (const p of data.mix.plans) if (p.spend.every(Number.isInteger)) {
+    const m=value([...p.spend]);
+    eq(m.delta,p.delta,.00501);
+    eq(m.distance,p.distance,.000051);
+    assert.equal(m.supported,p.supported);
+    if (p.step) {
+      eq(cdf(m,m.lo),.05); eq(cdf(m,m.delta),.5); eq(cdf(m,m.hi),.95);
+    } else assert.deepEqual([m.delta,m.sd,m.loss,m.hi,m.lo],[0,0,0,0,0]);
+  }
+  // Independent closed-form adstock response and a finite difference for
+  // every channel. Never treat a derivative as a causal return on investment.
+  function contribution(b) {
+    let y=0;
+    for (let k=0;k<5;k++) for (let r=0;r<4;r++) for (let week=1;week<=13;week++) {
+      const a=market.decay**week;
+      const z=market.stock[r][k]*a+b[k]*1e6/52*(1-a)/(1-market.decay);
+      y+=market.beta[k]/market.scale[k]*z/(z+market.half[k]);
+    }
+    return y;
+  }
+  const baseline=contribution(market.base);
+  for (const b of [market.base,[24,25,20,5,20],[30,25,15,5,15],[100,0,0,0,0]]) {
+    const m=value(b);
+    eq(m.delta,contribution(b)-baseline);
+    for (let i=0;i<5;i++) {
+      const bump=h=>contribution(b.map((v,j)=>v+(i===j?h:0)));
+      eq(m.marginal[i],(bump(.0001)-bump(-.0001))/.0002,.0001);
+    }
+  }
+  // Independently enumerate the complete supported budget lattice. Check
+  // the mean and 5th-percentile objectives, floors and infeasibility.
+  const best=marketBest(market,'mean'),guard=marketBest(market,'guard');
+  const floor=[16,13,10,1,10];
+  const low=floor.map((x,i)=>Math.max(x,...market.lower.map(r=>Math.ceil(r[i]/1e6))));
+  const high=floor.map((_,i)=>Math.min(...market.upper.map(r=>Math.floor(r[i]/1e6))));
+  let tested=0,feasible=0,maxMean=-Infinity,maxLower=-Infinity;
+  for(let a=low[0];a<=high[0];a++) for(let b=low[1];b<=high[1];b++)
+  for(let c=low[2];c<=high[2];c++) for(let d=low[3];d<=high[3];d++) {
+    const e=100-a-b-c-d;
+    if(e<low[4]||e>high[4])continue;
+    const pred=value([a,b,c,d,e]);
+    tested++;
+    if(!pred.supported)continue;
+    feasible++;
+    maxMean=Math.max(maxMean,contribution(pred.budget)-baseline);
+    maxLower=Math.max(maxLower,pred.lo);
+  }
+  for(const x of [best,guard]) {
+    assert.deepEqual([sum(x.budget),x.supported,x.examined,x.feasible],[100,true,tested,feasible]);
+    assert(x.budget.every((v,i)=>Number.isInteger(v)&&v>=floor[i]));
+    eq(x.delta,value(x.budget).delta);
+  }
+  eq(best.delta,maxMean); eq(guard.lo,maxLower);
+  const onlyBase=marketBest(market,'mean',[...market.base]);
+  assert.deepEqual([...onlyBase.budget],market.base);
+  assert.equal(marketBest(market,'mean',[100,1,1,1,1]),null);
+  assert.throws(()=>marketBest(market,'invalid'));
+  for (const bad of [null,[],[30,25,20,5,21],[30,25,20,5,9],[30,25,20,5,19.5],
+    [30,25,25,-1,20],[30,25,20,5,'20'],[30,25,20,5,NaN]]) assert.throws(()=>value(bad));
+
+  // Recreate the board's accounting without trusting a displayed subtotal.
+  function checkPlan(input) {
+    const z=runDecision(input);
+    const {marketing:m,field:f,inputs:s,finance:r,incentive:pay}=z;
+    assert.equal(z.synthetic,true);
+    assert.equal(z.asOfWeek,156);
+    assert.deepEqual([...z.weeks],[157,169]);
+    assert.deepEqual([f.sites,f.hoursReserved,sum(f.repAllocation)],[720,100,f.staff]);
+    eq(f.extraSalary,(s.staff-24)*resources.salary);
+    eq(r.savings,100-sum(m.spend));
+    eq(m.salesDelta,m.unitDelta*s.price/1e6);
+    eq(m.marginDeltaAfterSpend,m.salesDelta*s.margin+r.savings);
+    eq(r.compensationDelta,f.extraSalary+pay.mean-pay.baselineMean);
+    const cost=(80-f.firstVisits-f.thirdVisits)*s.displacedValueK/1000;
+    const net=m.marginDeltaAfterSpend-r.compensationDelta-cost;
+    eq(r.displacedCostAssumption,cost);
+    eq(r.changeBeforeExtraRoutineVisits,net);
+    eq(r.optionalNonoverlapSensitivity,net+f.extraRoutineVisits*s.visitValueK/1000);
+    assert([r.modelRiskAtMeanPay,m.lossProbability,pay.overBudget].every(prob));
+    const prediction=value(m.spend);
+    eq(r.modelRiskAtMeanPay,cdf(prediction,
+      (r.compensationDelta+cost-r.savings)*1e6/(s.price*s.margin)));
+    eq(m.lossProbability,cdf(prediction,-r.savings*1e6/(s.price*s.margin)));
+    assert.equal(pay.draws,resources.icTrials);
+    return z;
+  }
+  const ref=checkPlan({});
+  assert.deepEqual([ref.field.firstVisits,ref.field.thirdVisits,ref.field.followupDone,
+    ref.finance.changeBeforeExtraRoutineVisits],[40,40,60,0]);
+  const gap={budget:[40,20,15,5,20],policy:3,pool:false,skew:true};
+  const local=checkPlan(gap), shared=checkPlan({...gap,pool:true,opportunity:20});
+  assert.deepEqual([local.field.followupDone,local.field.spareHours,local.decision],[106,9,'capacity']);
+  assert.deepEqual([shared.field.followupDone,shared.field.spareHours,shared.decision],[120,2,'outside']);
+  eq(shared.finance.displacedCostAssumption,.72);
+  eq(shared.marketing.unitDelta,local.marketing.unitDelta);
+  const hire={staff:29,align:true,budget:[24,25,20,5,20]};
+  const funded=checkPlan(hire);
+  assert.deepEqual([funded.finance.savings,funded.field.extraSalary],[6,12.5]);
+  assert(funded.finance.compensationDelta>funded.finance.savings);
+  assert.equal(funded.field.hoursReserved,ref.field.hoursReserved);
+  assert.equal(checkPlan({staff:18,value:200}).decision,'service');
+  assert.equal(checkPlan({response:-.15}).decision,'behavior');
+  assert.deepEqual(plain(runDecision(shared.replay)),plain(shared));
+  const changed=checkPlan({...hire,value:0,bias:.14,entry:.8,slope:3,cap:1.5,icBudget:0});
+  eq(changed.marketing.unitDelta,funded.marketing.unitDelta);
+  eq(changed.finance.changeBeforeExtraRoutineVisits,changed.finance.optionalNonoverlapSensitivity);
+  assert.equal(changed.incentive.overBudget,1);
+  for(const bad of [{staff:41},{policy:4},{pool:1},{skew:'yes'},{price:0},{margin:1},
+    {entry:0},{cap:0},{bias:-.21},{response:.16},{opportunity:-1}])
+    assert.throws(()=>runDecision(bad));
+  const trim=askPlan('Web講演会を20%削減',{},'ja');
+  assert.deepEqual([...trim.comparison.marketing.spend],[24,28,23,5,20]);
+  eq(trim.comparison.finance.savings,0);
+  const hires=askPlan('Fund five hires',{},'en');
+  assert.deepEqual(plain(hires.comparison),plain(funded));
+  const activity=askPlan('Visit then webinar',{},'en');
+  assert(activity.answer.includes('236')&&activity.answer.includes('3 of 20'));
+  for (const q of ['Cut webinars by 21%','Add 8 reps','営業を15人増やす','',null])
+    assert.equal(askPlan(q).ok,false);
+  assert.equal(JSON.stringify(frame),before,'Mutated source data');
+  console.log('Decision board:',overlaps,'matching plans,',extras,'capacity boundary plans,',
+    resourceTests,'resource checks,',feasible,'supported budgets of',tested,'and integrated accounting verified.');
+}
+
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+const mainFolder=fileURLToPath(new URL('../',import.meta.url));
+for (const [command,args] of [
+  [process.execPath,['commercial/pai.mjs','--test']],
+  [process.platform==='win32'?'python':'python3',['-B','commercial/board.py']]
+]) execFileSync(command,args,{cwd:mainFolder,stdio:'inherit',timeout:210000});

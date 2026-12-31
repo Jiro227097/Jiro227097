@@ -49,6 +49,7 @@ select{background:white}.card details[open] summary{margin-bottom:12px}
 html:lang(ja) .grid h2{word-break:auto-phrase}
 #title{text-wrap:balance}
 body:has(.sequencePick) #title{word-break:keep-all;overflow-wrap:anywhere}
+.bridge{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin-bottom:18px;font-size:.92rem;color:var(--gray)}.bridge a{font-weight:700;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
 </style>
 </head>
 <body>
@@ -58,6 +59,7 @@ body:has(.sequencePick) #title{word-break:keep-all;overflow-wrap:anywhere}
 <nav class="tabs" id="tabs"></nav></div></header>
 <main class="wrap" id="main">
 <noscript>JavaScript を有効にしてください。 Enable JavaScript to use this study.</noscript>
+<div class="bridge"><a id="toBoard" href="./board.html?lang=en">Quarterly plan →</a><span id="handoff"></span></div>
 <section id="planView" class="grid">
 <div class="card">
 <button id="pulse" type="button" aria-controls="result"></button>
@@ -147,7 +149,16 @@ function rule(r) {
  if(r.left)return t('あと'+r.left+'施設に対応が必要です。','The team still needs to reach '+r.left+' sites.');
  return t('依頼のあった全施設に対応でき、初回の面談枠も確保できます。','Every follow-up fits and first visits meet the coverage floor.');
 }
+function toBoard(){
+ const k=state.step;
+ const plan={budget:[30+k,25-Math.floor(k/2),20-Math.ceil(k/2),5,20],policy:state.plan,skew:state.skew,slow:state.slow,pool:state.pool};
+ const dest={plan:'review',budget:'mix',sequence:'activity',coverage:'ops',visits:'activity',audit:'methods'}[view];
+ $('toBoard').href='./board.html?lang='+(ja?'ja':'en')+'&plan='+encodeURIComponent(JSON.stringify(plan))+'#'+dest;
+ text('toBoard',view==='sequence'?t('20設定でマルコフ連鎖を検証 →','Check the Markov model over 20 seeds →'):view==='budget'?t('5施策を自由に配分 →','Adjust all five channels →'):t('人員・予算・報酬を一緒に比較 →','Compare staffing, budget and incentives →'));
+ text('handoff',t('営業計画を引き継ぎます。','Carries over this field plan.')+(k%2?t(' 地域勉強会と専門メディアは合計を保ち、百万円単位に丸めます。',' Meetings and media are rounded to ¥1m with the same total.'):''));
+}
 function renderPlan(){
+ toBoard();
  const s=state,r=solve(s),p=budgets[s.step];
  html('slab',lead(t('01　来期の予算  ·  総額1億円','01　Quarterly budget  ·  ¥100m'),t('講演会にいくら振る？','How much goes to webinars?'))+
  sub(t('増額分は地域勉強会と専門メディアから半分ずつ移します。','Take equal amounts from local events and trade media.'))+'<br>');
@@ -354,6 +365,7 @@ function audit(){
 function render(){
  document.documentElement.lang=ja?'ja':'en';
  document.title=t('蒼岬ファーマ','Aomisaki Pharma')+' | Jiro Fujisawa';
+ toBoard();
  $('home').href=portal+'?lang='+(ja?'ja':'en');
  for(const lang of ['ja','en'])$(lang).setAttribute('aria-pressed',lang===document.documentElement.lang);
  text('brand',t('蒼岬ファーマ　/　架空の製薬会社','Aomisaki Pharma　/　Fictional company'));

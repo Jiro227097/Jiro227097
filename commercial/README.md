@@ -1,69 +1,117 @@
-# Who calls back after the webinar?
+# Aomisaki Pharma · Can a webinar cut fund five hires?
 
-[Try the quarterly plan](https://jiro227097.github.io/Jiro227097/commercial/?lang=en)
+[Open the quarterly decision board](https://jiro227097.github.io/Jiro227097/commercial/board.html?lang=en&case=expand) · [日本語](https://jiro227097.github.io/Jiro227097/commercial/board.html?lang=ja&case=expand) · [Original field study](https://jiro227097.github.io/Jiro227097/commercial/?lang=en)
 
-I gave four regional teams 25 hours each and a shared marketing budget of ¥100m for the quarter. At ¥40m for webinars, the default scenario calls for 120 follow-ups. The current visit plan leaves time for 60.
+Taking 20% out of a ¥30m webinar budget frees ¥6m. Moving from 24 to 29 reps and redrawing territories makes room for 286 more routine visits, but adds ¥14.65m in quarterly salary and expected incentives. **I would hold the hires.** The cut also takes one region below its historical webinar spending range, and I don't know how many extra orders those visits would generate.
 
-Try plan D. All 120 fit. Now concentrate demand in the first region. The national total still fits, but 14 sites lose their follow-up unless other regions help. That's the conversation I'd want to have before moving the money.
+This is a fictional launch of AM-01. I generated all records and assumptions. The board freezes information at week 156 to plan weeks 157–169. It needs no employer data, patient records or private repositories.
 
-[Recreate the 14-site gap](https://jiro227097.github.io/Jiro227097/commercial/?lang=en&plan=regional) · [Explore the contact sequence](https://jiro227097.github.io/Jiro227097/commercial/?lang=en#sequence) · [Test the budget](https://jiro227097.github.io/Jiro227097/commercial/?lang=en#budget)
+## Try three decisions
 
-This is a fictional pharma launch for one product, AM-01. I generated every record. No employer data, patient records or private repositories are needed.
+| Question | What to check |
+| --- | --- |
+| [Hire five reps?](https://jiro227097.github.io/Jiro227097/commercial/board.html?lang=en&case=expand#field) | Compare routine coverage, travel, workload and payroll. Change the bonus curve and check overrun risk. |
+| [Reinvest the cut?](https://jiro227097.github.io/Jiro227097/commercial/board.html?lang=en&case=trim#mix) | Adding ¥3m each to regional meetings and professional media leaves no cash for hires. Check historical support before trusting the forecast. |
+| [Who calls back?](https://jiro227097.github.io/Jiro227097/commercial/board.html?lang=en&case=gap#ops) | At ¥40m for webinars, plan D leaves 14 sites waiting despite nine unused hours nationally. Enable remote help and all 120 fit. |
 
-## Reproduce the case
+The board values the projected change in units at an assumed price and gross margin, adds unspent marketing cash and deducts incremental salary, mean incentives and any assumed cost of displaced campaign visits. Downside risk holds payroll at its mean. Extra routine visits have a separate sensitivity calculation. Counting their value requires an effect independent of the marketing forecast.
 
-Run from the repository root with Python 3.11 in a fresh environment and Node.js.
+A limited pilot requires at least five first visits per region, all requests served, spending within historical support, savings covering any expansion payroll, bonus overrun probability at most 50% and positive modeled contribution after costs. I also hold the decision if routine visits fall or a performance response is assumed, because those sales effects have not been estimated. These are decision rules for the exercise.
+
+## Field operations and incentives
+
+[resources.py](resources.py) groups 720 facilities into 72 blocks along four simulated corridors. Each region has three territories. Dynamic programming assigns 18–40 reps, one to five per territory, and optionally moves boundaries across four to eight contiguous blocks per territory. The objective combines potential-weighted unmet visits with a penalty for squared deviations from full workload. Each rep has 118 routine hours including travel. An exhaustive regional search checks the optimizer. The corridors approximate travel.
+
+Incentive estimates use 2,000 common simulations with national, regional and individual shocks. Quotas weight potential at 80% and headcount at 20%. Tilting the first region's target preserves the national total. Entry, slope and cap change payouts around a ¥0.5m target. Any behavioral response is assumed.
+
+[report.py](report.py) keeps a separate 25 campaign hours per region. First visits, third visits and follow-ups take 60, 45 and 30 minutes. Disjoint first and third visit pools require zero and two regular visits respectively in W144–156. Existing customers can qualify. Remote work costs the helping region time and credits the requesting region with coverage. Demand and opt-in are assumptions.
+
+At ¥40m the 120 requests exceed plan A's capacity of 60. Plan D cuts first and third visits from 40 each to 20 and 24. With uniform demand all 120 fit locally. [Concentrate requests in region one](https://jiro227097.github.io/Jiro227097/commercial/?lang=en&plan=regional) to see the gap.
+
+## Which sites would I contact?
+
+Of 248 sites without a known order at W156, 77 had no regular visit in W144–156. Only 36 had no activity at all. I'd check the logs and permission first.
+
+- **Frequency.** [field.py](field.py) freezes eligibility at ten quarterly cutoffs. A late earlier order leaves the site in the denominator but cannot count as a new order next quarter. [journey.py](journey.py) smooths first-order rates across zero to four-plus visits with a penalized logistic curve by site type, region and period. Turn off contact effects and interest still drives both targeting and orders.
+- **Timing.** The quarterly comparison anchors on the earliest eligible webinar and checks the same professional for a visit within two weeks before and follow-up within two weeks after. A separate six-week life table tracks competing first events after a webinar — same-person follow-up, site first order or repeat webinar. This avoids grouping sites by a future event. Neither analysis identifies the best day to call.
+- **Targeting.** A separate synthetic trial randomizes an extra remote offer with probability ½ across the 248 sites. Both arms keep routine service. Newly simulated 13-week outcomes give an intention-to-treat risk difference with a Newcombe interval. Four-fold cross-fitting and augmented inverse-probability weighting compare 60 offers allocated by estimated uplift, baseline risk or chance. Intervals omit ranking uncertainty. This exercise uses hypothetical response probabilities.
+
+### Does a second week of history help?
+
+[Explore the Markov chain](https://jiro227097.github.io/Jiro227097/commercial/?lang=en#sequence) · [Model](sequence.py) · [Independent expanded-chain test](test_sequence.py)
+
+The weekly facility state spans professionals. It records no contact, visit, webinar, follow-up or first order. First order takes priority and is absorbing. I fit zero-, one- and two-week memory models on W3–109, freeze at W113 and replay W114–152 after four weeks for corrections. First-order rows add half a count per destination. Second-order rows shrink toward the first-order row with weight ten. The demo withholds unseen pairs.
+
+On 11,015 held-out transitions, a second week lowers next-state log loss from 0.7404 to 0.6967. The 13-week first-order Brier score barely changes, from 0.07602 to 0.07586 across 881 site-quarters, integrating over future paths. Both scores favor lower values.
+
+**The overall gain is misleading for a visit followed by a webinar.** Across 20 simulator seeds the second-order model wins overall 20 times but only three times for that sequence. In seed 2027, contact-free current weeks account for 98.9% of the net gain. The subgroup audit is exploratory. Its 95% intervals use 2,000 paired facility resamples conditional on the fitted model and calendar.
+
+## Marketing investment
+
+[Original budget study](https://jiro227097.github.io/Jiro227097/commercial/?lang=en#budget) · [Weekly model](mix.py) · [Board forecasts and sampler check](invest.py)
+
+The reference allocation in ¥m is 30 webinars, 25 regional meetings, 20 professional media, 5 email and 20 on-demand. I fit regional units over W53–152 with region, trend, annual seasonality and five saturating spend terms at 50% weekly carryover. Three 13-week tests use observed spend and compare with controls alone.
+
+The original study tested 11 mixes from ¥30m to ¥40m in webinars. All ten increases projected fewer units. At ¥35m, refitting with 25%, 50% or 75% carryover gave −934, −1,376 or −1,806 units. These are sensitivity runs. The board adds cuts below ¥30m.
+
+The board accepts ¥90m–100m and searches whole-million allocations totaling ¥100m subject to channel floors. Rank by expected change in units or its posterior fifth percentile. A mix must stay within regional channel ranges and pass a nearest-window check on standardized 13-week spend vectors. The distance cutoff is the historical 95th percentile of regional maxima from non-overlapping comparisons.
+
+The original study uses paired posterior draws. The board uses analytic Student-t contrasts for the same conjugate model. The 90% intervals describe changes in expected volume conditional on fixed response shapes and independent Gaussian errors. They exclude future observation noise and model selection uncertainty. Marginal returns are associations.
+
+Before reallocating I would randomize an extra follow-up offer within region, serve existing requests in both arms, compare first orders by assignment at 13 weeks and track displaced visits against a prespecified break-even point.
+
+## Reproduce from the repository root
+
+Use a fresh Python 3.11 environment and Node.js 20+.
 
 ```sh
 python -m pip install numpy==2.3.5
 python -m unittest discover -s commercial
 python commercial/report.py
+python commercial/board.py
 node commercial/check.mjs
+node commercial/pai.mjs --test
 ```
 
-The Python report regenerates the case from seed 2027 and compares it with the JSON embedded in [the page](../docs/commercial/index.html). Node checks the page logic without a browser. For an audit, export to a new or empty directory. To intentionally refresh the embedded results, run the second command and review the diff.
+[generate.py](generate.py) builds the seed-2027 ledger. The Python checks regenerate the data embedded in the [field study](../docs/commercial/index.html) and [board](../docs/commercial/board.html). [Node checks](check.mjs) exercise their calculations without a browser.
+
+Export into a new or empty directory. The snapshot includes facilities, 1,440 professional IDs, contact events, regional weekly channel spending and the latest visible order version per facility-week with its `as_of` week. Rerun the generator for superseded versions. Latent interest and true first-order dates stay in a separate audit table.
 
 ```sh
 python commercial/report.py --export out/w156
-python commercial/report.py --write
 ```
 
-## What could I know at week 156?
+To intentionally refresh embedded results, run `python commercial/report.py --write` and `python commercial/board.py --write`, review both diffs and repeat the checks.
 
-[generate.py](generate.py) creates five observable tables. The export keeps the latest visible order version for each facility and week. To reconstruct earlier decisions, rerun the generator. The export has lost the superseded versions.
+For an independent PyMC check, use a separate environment.
 
-| CSV | Grain and fields |
-| --- | --- |
-| facilities | 720 facility IDs with region, territory, rep, type and size |
-| hcps | 1,440 simulated professional IDs, one facility each |
-| contacts | One event per ID, with week, facility, professional, activity and minutes |
-| marketing | Yen spent per region, week and channel |
-| orders | Units per facility and week, with the week each version became visible (`as_of`) |
+```sh
+python -m pip install numpy==2.3.5 pymc==5.26.1 arviz==0.22.0
+python commercial/invest.py --pymc
+```
 
-I keep underlying interest and first-order dates in a separate simulator table for audits. The application never reads it. The quarter to plan is weeks 157–169. Its realized outcomes stay out of the report.
+Four NUTS chains with 1,000 warmup and 1,200 retained draws each check coefficient, baseline and budget-contrast means and standard deviations against the analytic posterior. The script also checks divergences, R-hat and effective sample sizes. Sampling results can vary.
 
-## What changes my decision?
+## Local tools for PAI
 
-**Who is missing?** Of the 248 facilities without a known order at W156, 77 have no regular visit on record over W144–156. Only 36 have no recorded activity of any kind. I would check the logs with the regional teams before putting those sites on a new list. Neither count establishes permission to follow up.
+[pai.mjs](pai.mjs) runs the board's calculations locally. Test a supported question or configure a client for MCP over stdio using an absolute path.
 
-**Can we do the work?** [report.py](report.py) reserves disjoint groups for first visits, third visits and follow-ups. I assign first and third visits to sites with zero or two visits in the preceding 13 weeks, respectively. Existing customers can qualify. The page charges 60, 45 and 30 minutes respectively. A region doing remote work pays the time cost. The requesting region gets the coverage. Follow-up demand and opt-in are scenario assumptions.
+```sh
+node commercial/pai.mjs --ask 'Fund five hires' en
+node commercial/pai.mjs --ask '今の案' ja '{"staff":29}'
+```
 
-**Does a third visit earn its place?** [field.py](field.py) freezes the facilities with no known order at ten quarterly cutoffs. If an earlier order arrives late, I retain the facility in that denominator but exclude the order from next quarter's first orders. For sequences, I anchor on the earliest eligible webinar and check the same professional for a visit up to two weeks before and a follow-up up to two weeks after. I resample whole facilities 2,000 times for 95% intervals. Try turning off contact effects. Interest still drives targeting and ordering. A difference between groups cannot tell me what an extra visit would cause.
+```json
+{"mcpServers":{"aomisaki":{"command":"node","args":["/absolute/path/to/Jiro227097/commercial/pai.mjs"]}}}
+```
 
-**What does the sequence predict?** [sequence.py](sequence.py) compares models with zero, one or two weeks of memory. For a site with no previous order, the weekly state is no contact, visit, webinar, follow-up or first order. First order takes priority over contact in the same week and is absorbing. This weekly view follows the facility across professionals. The separate quarterly comparison above stays with the same person.
+- `aomisaki_compare` accepts structured settings such as `{"input":{"staff":29,"align":true,"budget":[24,25,20,5,20]}}`.
+- `aomisaki_ask` accepts `{"question":"Fund five hires","lang":"en"}` with optional `input`. It recognizes fixed English and Japanese prompts and declines unsupported questions.
 
-I fit transition counts on W3–109, freeze at W113 and score W114–152 with four weeks allowed for corrections. These are replays of closed weeks. A one-week prediction uses completed history only, so there is no claim of predicting an order before a late report arrives. Each first-order row adds half a count per destination. Each second-order row shrinks toward its first-order row with a weight of ten observations. The demo withholds unobserved pairs.
+The comparison JSON includes a `replay` object. Send it as `input` to repeat the calculation. I also tested tool discovery and replay with the Python MCP client (2.4.1) over stdio.
 
-The second week of history improves next-state log loss from 0.7404 to 0.6967 across 11,015 transitions. It barely moves the 13-week first-order Brier score from 0.07602 to 0.07586 on 881 site-quarters. Both errors are lower-is-better. The 13-week calculation sums over future paths without peeking at intervening events. For tests, [an independent expanded chain](test_sequence.py) recalculates the same probabilities. These scores do not establish incremental sales.
-
-**Would I shift the money?** [mix.py](mix.py) compares 11 allocations over 13 weeks with the same spending history. I fit weekly regional units on region, trend, annual seasonality and five saturating spend terms with fixed 50% weekly carryover. Orders close after four weeks, so the final fit uses weeks 53–152. Three 13-week tests use actual spend and compare against the same controls without spend.
-
-The 90% intervals use paired draws from a conjugate Bayesian linear model. They cover differences in expected volume, conditional on fixed response shapes and independent Gaussian errors. I compare each region's 13-week average spend vector with its nearest historical window. I flag plans if the largest standardized distance exceeds the 95th percentile of historical maxima from non-overlapping comparisons, or if any channel falls outside its regional range. Changing the visit plan only changes capacity. I have no estimate of incremental orders from those calls.
-
-**How fragile is that decision?** I would keep the current ¥30m webinar allocation for now. All ten increases project fewer units in the reference model. A move to ¥35m has a modeled mean change of −934, −1,376 or −1,806 units when I refit with 25%, 50% or 75% weekly carryover. The magnitude depends on the assumed persistence. These are separate sensitivity runs, not posterior probabilities over carryover. Cuts below ¥30m were not tested.
-
-Before moving money I would test an extra offer of follow-up within two weeks, randomizing eligible sites within region and serving existing requests in both groups. I would compare first orders after 13 weeks by assignment, record displaced visits and hold expansion until it clears a prespecified break-even point. No such trial has been run.
+Use only the trusted board shipped here. Node's VM executes its JavaScript. The adapter makes no model or network calls. Protocol and calculation tests do not verify live integration with PAI on a Mac.
 
 ## Separate experiments
 
-My [PyMC study](https://github.com/Jiro227097/pymc-marketing-mix) estimates response curves on another dataset. [Entity resolution](https://github.com/Jiro227097/branch-match-lab), [retrieval](https://github.com/Jiro227097/hybrid-rag-lab) and [PAI checks](../benchmarks/pai/) document how I test matching, citations and AI-assisted changes. Their results stay separate from this case.
+My [PyMC study](https://github.com/Jiro227097/pymc-marketing-mix) estimates response curves on another dataset. [Entity resolution](https://github.com/Jiro227097/branch-match-lab), [retrieval](https://github.com/Jiro227097/hybrid-rag-lab) and [PAI checks](../benchmarks/pai/) document matching, citations and AI-assisted changes. Their results stay separate from this case.
