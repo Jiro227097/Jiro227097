@@ -6,7 +6,7 @@
 <title>AI/ML × Commercial Excellence | Jiro Fujisawa</title>
 <meta name="description" content="Jiro Fujisawa builds AI and analytics tools for healthcare sales and marketing. Try a field planning case or inspect the code and local AI tests.">
 <meta property="og:title" content="AI/ML × Commercial Excellence">
-<meta property="og:description" content="A regional team runs out of time while nine hours go unused. Explore a synthetic pharma case, contact sequences, budget decisions and local AI trials.">
+<meta property="og:description" content="Plan a quarter at a fictional pharmaceutical company. Compare staffing, marketing spend and incentives, then inspect the models and their limits.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jiro227097.github.io/Jiro227097/">
 <link rel="canonical" href="https://jiro227097.github.io/Jiro227097/">
@@ -285,13 +285,13 @@ html:lang(ja) #heroTitle{font-family:"Yu Mincho","Noto Serif CJK JP",serif;font-
 #feature button{font-weight:650;font-size:.9rem;text-decoration:underline;text-underline-offset:4px;color:#00645d;padding:4px 0}
 #capStatus{font-weight:650}#feature button:focus-visible{outline-color:#125559}
 #topics{border-top:1px solid #29404b;padding:27px 0 38px}
-#paths{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-#paths a{display:block;position:relative;min-width:0;padding:0 12px 5px 0}
-#paths a span{display:block;color:var(--aqua);font-size:.83rem;font-weight:570;margin-bottom:7px}
-#paths a b{font-size:1.05rem;line-height:1.48;font-weight:600;display:block}
-#paths a b{display:flex;align-items:baseline;gap:5px;text-wrap:pretty}
-#paths a b:after{content:'↗';color:#8edac6;flex:none}
-html:lang(ja) #paths a b,html:lang(ja) .pitch #intro{word-break:auto-phrase}
+#roles{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+#roles a{display:block;position:relative;min-width:0;padding:0 12px 5px 0}
+#roles a span{display:block;color:var(--aqua);font-size:.83rem;font-weight:570;margin-bottom:7px}
+#roles a b{font-size:1.05rem;line-height:1.48;font-weight:600;display:block}
+#roles a b{display:flex;align-items:baseline;gap:5px;text-wrap:pretty}
+#roles a b:after{content:'↗';color:#8edac6;flex:none}
+html:lang(ja) #roles a b,html:lang(ja) .pitch #intro{word-break:auto-phrase}
 html:lang(ja) #feature h2{text-wrap:wrap}
 @media(max-width:820px){.bio .contacts{margin-bottom:20px}}
 @media(max-width:355px){html:lang(ja) #feature h2{font-size:5.7vw}}
@@ -317,7 +317,7 @@ html:lang(ja) #feature h2{text-wrap:wrap}
 .bio p+p{margin-top:17px}.bio details{margin-top:23px}.bio details p{margin-top:12px}
 .contacts{margin-top:24px}
 #work,#about,#study{scroll-margin-top:12px}
-@media(max-width:1000px){.hero{gap:4%}.nav{gap:18px}.nav nav{gap:17px}.brand{font-size:1.06rem}.langs{padding-left:12px}.capacity{gap:6px}#paths{gap:16px}#paths a b{font-size:1rem}}
+@media(max-width:1000px){.hero{gap:4%}.nav{gap:18px}.nav nav{gap:17px}.brand{font-size:1.06rem}.langs{padding-left:12px}.capacity{gap:6px}#roles{gap:16px}#roles a b{font-size:1rem}}
 @media(max-width:850px){
  .hero{grid-template-columns:1fr;padding:33px 0;gap:27px}
  .pitch #intro{max-width:none}.wrap{width:min(91%,700px)}
@@ -325,7 +325,7 @@ html:lang(ja) #feature h2{text-wrap:wrap}
  html:lang(ja) #heroTitle{font-size:clamp(1.73rem,5vw,2.68rem)}
  #heroTitle{font-size:clamp(2rem,6vw,3.05rem);margin-block:16px}
  .caseLink{margin-top:16px}.social{display:none}
- #paths{grid-template-columns:1fr 1fr;gap:21px 16px}
+ #roles{grid-template-columns:1fr 1fr;gap:21px 16px}
  #menu{grid-template-columns:1fr;gap:9px}.area summary{padding:12px 34px 12px 15px}
  .bio{grid-template-columns:1fr;gap:16px;padding-block:38px}#feature{width:100%}
 }
@@ -337,13 +337,18 @@ html:lang(ja) #feature h2{text-wrap:wrap}
  #feature{padding:18px}#feature h2{font-size:1.36rem}
  #feature p{font-size:.9rem}.capacity{font-size:.82rem;grid-template-columns:4.5em 1fr 4.5em}
  .caseLink{font-size:.91rem;padding:11px 14px}.eyebrow{font-size:.73rem;letter-spacing:.06em}
- #paths a b{font-size:.93rem}#paths a span{font-size:.77rem}#paths a{padding-right:0}
+ #roles a b{font-size:.93rem}#roles a span{font-size:.77rem}#roles a{padding-right:0}
  #topics{padding:22px 0}.work{padding:29px 0}.work h2,.bio h2{font-size:1.45rem}
  .topline{align-items:flex-start;flex-wrap:wrap}.bio p,.bio #call,.bio #disclosure{font-size:.96rem}
  .paiRun .waitStudy .waitChart{gap:9px 8px}.paiRun .waitChart small,.paiRun .waitChart b{font-size:.77rem}
 }
 @media(max-width:380px){html:lang(ja) #heroTitle{font-size:1.54rem}.brand{font-size:1rem}.nav nav{gap:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#caseLink{display:inline-block;margin:18px 0 0 15px;color:#c4dee2;font-size:.92rem;text-decoration:underline;text-underline-offset:5px}
+#paths{display:flex;flex-wrap:wrap;gap:9px 22px;margin-top:20px;padding-top:17px;border-top:1px solid #29404b}
+#paths a{color:#c1d6df;font-size:.88rem}#paths a:hover,#caseLink:hover{color:white}
+#paths a:after{content:" ↗";color:var(--aqua)}#paths b{display:none}
+@media(max-width:540px){#caseLink{display:block;margin-left:0}#paths{gap:9px 14px}}
 </style>
 </head>
 <body>
@@ -358,14 +363,15 @@ html:lang(ja) #feature h2{text-wrap:wrap}
 <div class="pitch"><div class="eyebrow">AI/ML × Commercial Excellence</div>
 <h1 id="heroTitle">The tools I wanted<br>in sales.</h1>
 <p id="intro"></p>
-<a class="caseLink" id="caseLink" href="./commercial/?lang=en">Can the field team cover the webinar follow-up?</a>
+<a class="caseLink" id="roomLink" href="./commercial/board.html?lang=en&amp;case=gap">Plan the next quarter</a>
+<a id="caseLink" href="./commercial/?lang=en">See the 100-hour plan</a>
 </div>
 <figure id="feature">
 <small id="caseLabel"></small><h2 id="challenge"></h2><p id="situation"></p>
 <div id="capacityPlot"></div>
 <figcaption><span id="capStatus" aria-live="polite"></span><button id="helpToggle" type="button" aria-pressed="false"></button></figcaption>
 </figure></section>
-<section id="topics" class="wrap"><h2 id="topicsTitle"></h2><div id="paths"></div></section>
+<section id="topics" class="wrap"><h2 id="topicsTitle"></h2><div id="roles"></div><div id="paths"></div></section>
 <section class="work" id="work"><div class="wrap">
 <h2 id="worktitle"></h2><p id="note"></p><div id="menu"></div>
 <article hidden id="study" aria-labelledby="question" tabindex="-1">
@@ -1312,6 +1318,7 @@ function feature(){
  txt('capStatus',l('対応 '+reached+'件　残り'+remaining+'時間',reached+' calls · '+remaining+' hours left'));
  txt('helpToggle',help?l('応援をやめる','Use local teams only'):l('他地域から応援する','Share calls across regions'));
  el('helpToggle').setAttribute('aria-pressed',String(help));
+ el('roomLink').href='./commercial/board.html?lang='+document.documentElement.lang+'&case=gap'+(help?'&help=1':'');
  el('caseLink').href='./commercial/?lang='+document.documentElement.lang+'&plan=regional'+(help?'&help=1':'');
 }
 el('helpToggle').onclick=()=>{help=!help;feature()};
@@ -1321,14 +1328,22 @@ function shell(){
  txt('navwork',l('技術ノート','Engineering'));txt('navabout',l('自己紹介','About'));
  el('heroTitle').innerHTML=l('営業の頃、<br>欲しかった道具。','The tools I wanted <br>in sales.');
  txt('intro',l('藤澤二郎です。MRとして病院を訪ね、やがて営業チームを率いるようになりました。今はAIと統計を使い、営業とマーケティングが時間と予算の配分を一緒に考える道具を作っています。','I’m Jiro Fujisawa. I started as a medical rep and later led sales teams in Japan. Now I build AI and analytics tools to help sales and marketing decide where to spend their time and money.'));
- txt('caseLink',l('蒼岬ファーマの営業計画を試す','Try the Aomisaki field plan'));
+ txt('roomLink',l('蒼岬ファーマで来期を計画する','Plan a quarter at Aomisaki'));
+ txt('caseLink',l('追加100時間の内訳を見る','See the 100-hour plan'));
  feature();
- txt('topicsTitle',l('同じ会社のデータで、もう一歩掘り下げる','Four questions about the same company'));
+ txt('topicsTitle',l('蒼岬ファーマの経営会議　／　どの立場で参加しますか？','Choose a seat at the Aomisaki planning meeting'));
+ const board='./commercial/board.html?lang='+document.documentElement.lang;
+ el('roles').innerHTML=[
+ ['&case=gap#ops',l('営業責任者','Sales'),l('どの面談を振り替える？','Which visits can we move?')],
+ ['&case=trim#mix',l('マーケティング','Marketing'),l('600万円の振り替え先は？','Where would you move ¥6m?')],
+ ['&case=expand#review',l('事業責任者','Commercial leadership'),l('講演会費を削って5人増やせる？','Can a webinar cut fund five hires?')],
+ ['#activity',l('エンジニア','Engineering'),l('全体で改善した予測が、なぜ外れる？','When does a better model fail?')]
+ ].map(([path,title,q])=>'<a href="'+board+path+'"><span>'+title+'</span><b>'+q+'</b></a>').join('');
  const chapters=[
   ['coverage',l('訪問対象','Coverage'),l('訪問から漏れた施設は？','Which sites are we missing?')],
   ['visits',l('面談回数','Visit frequency'),l('3回目の訪問に意味はある？','Is a third visit worth it?')],
   ['sequence',l('接触の順序 · マルコフ連鎖','Sequence · Markov chain'),l('面談から講演会、その後は？','What follows a webinar?')],
-  ['budget',l('予算配分','Marketing mix'),l('講演会にもっと予算を振る？','Would I fund more webinars?')]];
+  ['budget',l('講演会費の感度分析','Webinar sensitivity'),l('講演会にもっと予算を振る？','Would I fund more webinars?')]];
  el('paths').innerHTML=chapters.map(([key,name,q])=>'<a href="./commercial/?lang='+document.documentElement.lang+'#'+key+'"><span>'+name+'</span><b>'+q+'</b></a>').join('');
  txt('logTitle',l('記録なしの111件を、1週間後に照合する','Recheck the 111 missing records a week later'));
  txt('rosterQuestion',l('記録なしの111件。本当に未訪問？','111 accounts. No visits?'));
@@ -1340,7 +1355,7 @@ function shell(){
  txt('more',l('計算方法と、結果を使える範囲','How it works and where it fails'));txt('reset',l('リセット','Reset'));
  txt('closeCase',l('一覧に戻る ↑','Back to topics ↑'));
  txt('author',l('自己紹介','About'));
- txt('bio',l('製薬業界でMRとしてキャリアを始め、血液領域の営業チームを率いました。営業戦略やメディカルプランニング、デジタルマーケティングにも携わってきました。','I started out as a medical rep in Japan and went on to lead hematology sales teams. My work has also taken me into commercial strategy, medical planning and digital marketing.'));
+ txt('bio',l('製薬業界でMRとしてキャリアを始め、血液領域の営業チームを率いました。デジタルマーケティングや顧客体験の責任者を務め、営業戦略やメディカルプランニングにも携わりました。','I started out as a medical rep in Japan and went on to lead hematology sales teams. I’ve also led digital marketing and customer experience teams and worked in commercial strategy and medical planning.'));
  txt('story',l('営業責任者の立場で新しい施策を考えるとき、いつも気になったのは「その時間をつくるために、どの訪問を減らすのか」でした。','When I led a sales team, every new campaign raised a question for me. Which visits would we give up to make time for it?'));
  txt('call',l('今はヘルスケアのCommercial Operationsで、AIや機械学習を使った分析とツール開発をしています。作ったものを評価するときは、それを見た人が翌週の予定をどう変えられるかを考えます。','Today I work in healthcare Commercial Operations, where I build tools with AI and machine learning. My test for a useful analysis is simple. Could someone use it to plan next week differently?'));
  txt('aiRole',l('開発でAIに任せること、私が決めること','How I use AI and what I decide'));
