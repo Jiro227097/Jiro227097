@@ -44,6 +44,10 @@ footer{padding:20px 0 38px}.foot{display:flex;gap:6px 28px;flex-wrap:wrap;border
 .tabs{gap:clamp(15px,3.3vw,40px)}.tabs a{border-bottom-width:3px}
 select{background:white}.card details[open] summary{margin-bottom:12px}
 @media(max-width:760px){.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px 7px;padding-bottom:8px}.tabs a{font-size:.82rem;text-align:center;padding:8px 1px;line-height:1.35;border-bottom:2px solid #31505f}.tabs a[aria-current=page]{background:#1a4652;border-bottom-color:#84e4c9}.hero{gap:10px;padding:17px 0}.hero h1{font-size:1.95rem}.matrix td,.matrix th{font-size:.71rem;padding:8px 2px}.matrix td:first-child{min-width:3.5em}}
+.likelihood{display:block;font-variant-numeric:tabular-nums;white-space:nowrap}
+.likelihood:after{content:'';display:block;margin-top:5px;height:4px;background:linear-gradient(to right,var(--bar) var(--share),#e3ecec var(--share));border-radius:1px}
+html:lang(ja) .grid h2{word-break:auto-phrase}
+#title{text-wrap:balance}
 </style>
 </head>
 <body>
@@ -213,9 +217,10 @@ function coverage(){
  sub(t('この絞り込みは台帳の確認用です。営業計画の初回枠と3回目枠には、受注済み施設も含めます。','The filters audit the roster. The field plan can include existing customers for first and third visits.'))+
  '<div class="tools">'+jump('visits',t('面談回数と初回受注を見る','Check first orders by visit count'))+'</div>')+'</div>';
 }
+function weeklyStates(){return t(['接触なし','面談','講演会','フォロー','初回受注'],['No contact','Visit','Webinar','Follow-up','First order']);}
 function sequence(){
  const s=data.sequence, [a,b]=[state.prior,state.now];
- const labels=t(['接触なし','面談','講演会','フォロー','初回受注'],['No contact','Visit','Webinar','Follow-up','First order']);
+ const labels=weeklyStates();
  const pairRow=s.pairs.find(x=>x.key===s.states[a]+s.states[b]);
  const base=s.matrix[b],n=pairRow.n;
  const path=[labels[a],labels[b],labels[3]].join(' → ');
@@ -223,13 +228,14 @@ function sequence(){
  const d=v=>(v*100).toFixed(2)+'%';
  const p=pairRow.p, loss=s.loss,score=s.brier13;
  const idLink=repo+'Jiro227097/blob/main/commercial/sequence.py';
- const rows=labels.map((v,i)=>[v,d(base[i]),n?d(p[i]):'—',n?fmt(pairRow.counts[i]):'—']);
+ const bar=(v,color)=>'<span class="likelihood" style="--bar:'+color+';--share:'+d(v)+'">'+d(v)+'</span>';
+ const rows=labels.map((v,i)=>[v,bar(base[i],'#507090'),n?bar(p[i],'#087769'):'—',n?fmt(pairRow.counts[i]):'—']);
  const matrix=table(['',...t(['なし','面談','講演','フォロー','受注'],['None','Visit','Web','Call','Order'])],s.matrix.map((row,i)=>[labels[i],...row.map(v=>pct(v))]));
- return '<div class="grid">'+tile(lead(t('01　接触の順序  ·  マルコフ連鎖','01　Contact sequence  ·  Markov chain'),t('先週の接触で、次の行動は変わる？','What does last week tell us?'))+
+ return '<div class="grid">'+tile(lead(t('01　接触の順序  ·  マルコフ連鎖','01　Contact sequence  ·  Markov chain'),t('先週の履歴も使うと？','What does last week tell us?'))+
  sub(t('先週と今週の状態を選ぶと、翌週に何が起こるかを2つのモデルで比較できます。対象は初回受注前の施設です。','Choose the last two weeks at a site with no prior order. See what each model expects next week.'))+
  '<div class="sequencePick"><label>'+t('先週','Last week')+pick('prior',a)+'</label><span>→</span><label>'+t('今週','This week')+pick('now',b)+'</label></div>'+
  (n?'<div class="sline">'+t('翌週のフォロー確率','Chance of a follow-up next week')+'</div><div class="kpi good">'+d(p[3])+' <span>'+t('過去2週を使う場合','using both weeks')+'</span></div>'+
- sub(t(path+' は、過去の同じ並び '+fmt(n)+' 件のうち '+fmt(pairRow.counts[3])+' 件。下の確率は少数例の偏りを抑える補正後の値です。',path+' occurred in '+fmt(pairRow.counts[3])+' of '+fmt(n)+' observed transitions from this pair. Probabilities below include smoothing.')):
+ sub(t(path+' は、過去の同じ並び '+fmt(n)+' 件のうち '+fmt(pairRow.counts[3])+' 件。表示する確率には、少数例で極端な値が出にくいよう補正を加えています。',path+' occurred in '+fmt(pairRow.counts[3])+' of '+fmt(n)+' observed transitions from this pair. Probabilities below include smoothing.')):
  call(t('この並びの観測は0件です。','No observations for this pair.'),t('2週の推定値は表示せず、今週だけを使うモデルを参考にします。','Only the one-week model is shown. The two-week estimate lacks support.'),true))+
  title(t('翌週の状態と確率','Where does the site go next?'))+
  table(t(['状態','今週のみ','過去2週','観測件数¹'],['Next state','This week','Two weeks','Count¹']),rows)+
@@ -237,7 +243,7 @@ function sequence(){
  title(t('13週以内の初回受注確率','Probability of a first order within 13 weeks'))+
  pair(t('今週だけを使う一次モデル','First-order'),d(s.order13[b]))+pair(t('過去2週を使う二次モデル','Second-order'),n?d(pairRow.order13):'—')+
  sub(t('将来の接触は固定せず、起こり得る経路を合計しています。訪問を増やした場合の効果は表しません。','The model averages over possible future paths. These probabilities do not measure the effect of adding visits.')))+
- tile(lead(t('02　時期を分けた検証','02　Out-of-time test'),t('順序を覚えると、受注も当たる？','Does remembering the sequence help predict orders?'))+
+ tile(lead(t('02　時期を分けた検証','02　Out-of-time test'),t('受注も予測しやすくなる？','Does remembering the sequence help predict orders?'))+
  sub(t('マルコフ連鎖では、現在の状態から次の状態へ移る確率を使います。一次は今週だけ、二次は先週と今週の組で予測します。','A Markov chain uses probabilities of moving between states. The first-order model knows this week. The second-order model also remembers last week.'))+
  title(t('予測誤差はどちらも小さいほど良好','Lower scores are better'))+
  table(t(['使う履歴','翌週の状態','13週以内の受注'],['History','Next state','Order in 13 weeks']),['base','first','second'].map((k,i)=>[t(['なし','今週','先週と今週'],['None','This week','Both weeks'])[i],loss[k].toFixed(4),score[k].toFixed(5)]))+
@@ -356,7 +362,8 @@ function render(){
   const heads={
    coverage:t(['訪問先を決める前に','面談記録に出てこない施設にも、講演会やフォローの履歴があるかもしれません。'],['Who is missing from the log?','Cross-check the roster against three forms of activity before assigning a visit.']),
    visits:t(['面談回数と初回受注','面談の効果をゼロにしても、訪問回数の多い施設で受注率が高く見えるでしょうか。'],['Do frequent visits help?','Turn off contact effects and see what happens to first-order rates.']),
-   sequence:t(['面談 → 講演会 → フォロー','この順序は、次の行動と初回受注をどこまで予測できるか。マルコフ連鎖で確かめます。'],['Visit → Webinar → Follow-up','Use a Markov chain to test how much contact history tells us about the next action and a first order.']),
+   sequence:[[weeklyStates()[state.prior],weeklyStates()[state.now],t('次は？','What’s next?')].join(' → '),
+     t('翌週のフォローと13週以内の初回受注。接触の順序からどこまで予測できるか、マルコフ連鎖で確かめます。','Can contact history predict a follow-up next week or a first order within 13 weeks? Compare two Markov models.')],
    budget:t(['来期の1億円をどう配分する？','5施策の配分を変えて、受注数量の見通しと、その判断を左右する前提を確かめます。'],['Where should ¥100m go?','Compare five channels and check how much the result depends on carryover.']),
    audit:t(['計算を再現する','どの時点で何が分かったか。合成データの作り方と計算方法を公開しています。'],['Reproduce the results','Inspect how the synthetic records were created and what was knowable at each cutoff.'])};
   text('title',heads[view][0]);text('story',heads[view][1]);

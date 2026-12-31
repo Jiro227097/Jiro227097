@@ -289,7 +289,12 @@ html:lang(ja) #heroTitle{font-family:"Yu Mincho","Noto Serif CJK JP",serif;font-
 #paths a{display:block;position:relative;min-width:0;padding:0 12px 5px 0}
 #paths a span{display:block;color:var(--aqua);font-size:.83rem;font-weight:570;margin-bottom:7px}
 #paths a b{font-size:1.05rem;line-height:1.48;font-weight:600;display:block}
-#paths a b:after{content:' ↗';color:#8edac6}
+#paths a b{display:flex;align-items:baseline;gap:5px;text-wrap:pretty}
+#paths a b:after{content:'↗';color:#8edac6;flex:none}
+html:lang(ja) #paths a b,html:lang(ja) .pitch #intro{word-break:auto-phrase}
+html:lang(ja) #feature h2{text-wrap:wrap}
+@media(max-width:820px){.bio .contacts{margin-bottom:20px}}
+@media(max-width:355px){html:lang(ja) #feature h2{font-size:5.7vw}}
 #topicsTitle{font-size:.94rem;font-weight:500;color:#c2d2dd;letter-spacing:.01em;margin-bottom:21px}
 .work{background:#0c2130;border-block:1px solid #243e4f;padding:41px 0}
 .work h2,.bio h2{font-size:1.75rem}
@@ -316,7 +321,7 @@ html:lang(ja) #heroTitle{font-family:"Yu Mincho","Noto Serif CJK JP",serif;font-
 @media(max-width:850px){
  .hero{grid-template-columns:1fr;padding:33px 0;gap:27px}
  .pitch #intro{max-width:none}.wrap{width:min(91%,700px)}
- #heroTitle br{display:none}#heroTitle br:after{content:' '}
+ html:lang(en) #heroTitle br{display:none}
  html:lang(ja) #heroTitle{font-size:clamp(1.73rem,5vw,2.68rem)}
  #heroTitle{font-size:clamp(2rem,6vw,3.05rem);margin-block:16px}
  .caseLink{margin-top:16px}.social{display:none}
@@ -1301,7 +1306,7 @@ function feature(){
  const requests=[45,25,25,25],covered=help?requests:[31,25,25,25];
  const reached=covered.reduce((a,b)=>a+b,0),remaining=100-20-24*.75-reached*.5;
  txt('caseLabel',l('蒼岬ファーマ　/　架空の製薬会社','AOMISAKI PHARMA  /  FICTIONAL CASE'));
- txt('challenge',help?l('他地域の応援で、120施設すべてに対応。','Shared calls reach all 120 sites.') : l('全国で9時間余るのに、なぜ14施設に連絡できない？','Nine hours to spare. Why would 14 sites miss a call?'));
+ el('challenge').innerHTML=help?l('他地域の応援で、<br>120施設すべてに対応。','Shared calls reach all 120 sites.') : l('全国で9時間余るのに、<br>14施設に連絡できない？','Nine hours to spare. Why would 14 sites miss a call?');
  txt('situation',help?l('他の3地域がオンラインで14件を分担。100時間の枠のうち98時間を使います。','The other three regions share 14 calls remotely. Together the teams use 98 of 100 hours.') : l('講演会後のフォロー依頼は120件。地域ごとに営業の時間を割り当てると、地域1だけが足りません。','After a webinar, 120 sites ask for a call. Each region has the same time budget. Only Region 1 runs out.'));
  el('capacityPlot').innerHTML=covered.map((n,i)=>'<div class="capacity"><span>'+l('地域','Region ')+(i+1)+'</span><div aria-hidden="true"><i style="width:'+100*n/45+'%"></i><i class="unmet" style="width:'+100*(requests[i]-n)/45+'%"></i></div><b>'+n+' / '+requests[i]+'</b></div>').join('');
  txt('capStatus',l('対応 '+reached+'件　残り'+remaining+'時間',reached+' calls · '+remaining+' hours left'));
@@ -1315,12 +1320,12 @@ function shell(){
  for(const k of ['ja','en'])el(k).setAttribute('aria-pressed',document.documentElement.lang===k);
  txt('navwork',l('技術ノート','Engineering'));txt('navabout',l('自己紹介','About'));
  el('heroTitle').innerHTML=l('営業の頃、<br>欲しかった道具。','The tools I wanted <br>in sales.');
- txt('intro',l('藤澤二郎です。MRとして病院を訪ね、やがて営業チームを率いるようになりました。今はAIと統計を使って、営業とマーケティングが時間と予算の使い方を一緒に考えられる道具を作っています。','I’m Jiro Fujisawa. I started as a medical rep and later led sales teams in Japan. Now I build AI and analytics tools to help sales and marketing decide where to spend their time and money.'));
+ txt('intro',l('藤澤二郎です。MRとして病院を訪ね、やがて営業チームを率いるようになりました。今はAIと統計を使い、営業とマーケティングが時間と予算の配分を一緒に考える道具を作っています。','I’m Jiro Fujisawa. I started as a medical rep and later led sales teams in Japan. Now I build AI and analytics tools to help sales and marketing decide where to spend their time and money.'));
  txt('caseLink',l('蒼岬ファーマの営業計画を試す','Try the Aomisaki field plan'));
  feature();
  txt('topicsTitle',l('同じ会社のデータで、もう一歩掘り下げる','Four questions about the same company'));
  const chapters=[
-  ['coverage',l('訪問対象','Coverage'),l('どの施設が訪問から漏れている？','Which sites are we missing?')],
+  ['coverage',l('訪問対象','Coverage'),l('訪問から漏れた施設は？','Which sites are we missing?')],
   ['visits',l('面談回数','Visit frequency'),l('3回目の訪問に意味はある？','Is a third visit worth it?')],
   ['sequence',l('接触の順序 · マルコフ連鎖','Sequence · Markov chain'),l('面談から講演会、その後は？','What follows a webinar?')],
   ['budget',l('予算配分','Marketing mix'),l('講演会にもっと予算を振る？','Would I fund more webinars?')]];
