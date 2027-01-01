@@ -6,6 +6,12 @@ Taking 20% out of a ¥30m webinar budget frees ¥6m. Moving from 24 to 29 reps a
 
 This is a fictional launch of AM-01. I generated all records and assumptions. The board freezes information at week 156 to plan weeks 157–169. It needs no employer data, patient records or private repositories.
 
+## A decision rule that failed
+
+I found a false positive in my first version. Holding spend, headcount and demand fixed, I capped incentives at target and flattened the pay curve. The simulator saved about ¥1.71m. Expected order volume did not change. A positive total alone had triggered a marketing pilot.
+
+The board now shows each objection, including concurrent ones. Pay changes go to a separate review. Marketing spend must change and the expected gain must be positive both before and after payroll. The plan must also meet the constraints below. The tests include the original failure and a feasible mix that still qualifies for a limited trial.
+
 ## Try three decisions
 
 | Question | What to check |
@@ -16,7 +22,7 @@ This is a fictional launch of AM-01. I generated all records and assumptions. Th
 
 The board values the projected change in units at an assumed price and gross margin, adds unspent marketing cash and deducts incremental salary, mean incentives and any assumed cost of displaced campaign visits. Downside risk holds payroll at its mean. Extra routine visits have a separate sensitivity calculation. Counting their value requires an effect independent of the marketing forecast.
 
-A limited pilot requires at least five first visits per region, all requests served, spending within historical support, savings covering any expansion payroll, bonus overrun probability at most 50% and positive modeled contribution after costs. I also hold the decision if routine visits fall or a performance response is assumed, because those sales effects have not been estimated. These are decision rules for the exercise.
+A marketing pilot also requires at least five first visits per region, all requests served, spending within historical support, savings covering any expansion payroll, bonus overrun probability at most 50% and positive modeled contribution after costs. I also hold the decision if routine visits fall or a performance response is assumed, because those sales effects have not been estimated. These are decision rules for the exercise.
 
 ## Field operations and incentives
 
@@ -60,6 +66,19 @@ The original study uses paired posterior draws. The board uses analytic Student-
 
 Before reallocating I would randomize an extra follow-up offer within region, serve existing requests in both arms, compare first orders by assignment at 13 weeks and track displaced visits against a prespecified break-even point.
 
+## A test on fresh simulations
+
+I chose a rule after inspecting the first 20 seeds. Use two weeks of history only if the latest week has no contact. I fixed that rule before generating 20 more panels with seeds 3101–3120. The fit and scoring weeks stayed the same. Each panel gets equal weight. A win means two weeks beat one on next-week log loss. Lower scores are better.
+
+| Cohort | Transitions | One week | Two weeks | Switch | Wins |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| All transitions | 235,490 | 0.71652 | 0.67111 | 0.67221 | 20/20 |
+| Visit → webinar | 4,697 | 1.23209 | 1.24239 | 1.23209 | 4/20 |
+
+The median reduction in log loss was +0.04562 overall (interquartile range +0.04445 to +0.04783) and −0.01025 after a visit followed by a webinar (−0.01835 to −0.00166). The five-state Brier score gave the same win counts. The switch lost to the two-week model overall on every fresh panel. In the subgroup, it equals one week by construction.
+
+[Replication code](replication.py) independently fits from transition counts and checks its aggregate metrics against event-level scoring. It also reports the gap between predicted and observed first-order incidence next week. These results describe finalized records under one generator. They leave prospective performance and real-world lift open.
+
 ## Reproduce from the repository root
 
 Use a fresh Python 3.11 environment and Node.js 20+.
@@ -69,6 +88,7 @@ python -m pip install numpy==2.3.5
 python -m unittest discover -s commercial
 python commercial/report.py
 python commercial/board.py
+python commercial/replication.py --check
 node commercial/check.mjs
 node commercial/pai.mjs --test
 ```
@@ -80,6 +100,8 @@ Export into a new or empty directory. The snapshot includes facilities, 1,440 pr
 ```sh
 python commercial/report.py --export out/w156
 ```
+
+The fresh-seed experiment has its own `replication` constant in the board. The Node checks rerun the experiment and compare the complete payload and the table above. Review changes to this experiment independently of the W156 snapshot.
 
 To intentionally refresh embedded results, run `python commercial/report.py --write` and `python commercial/board.py --write`, review both diffs and repeat the checks.
 
