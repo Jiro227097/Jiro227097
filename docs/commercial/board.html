@@ -305,6 +305,7 @@ const defaults=()=>({staff:24,align:false,mode:'fixed',travel:1,freq:1,fair:1,va
  budget:[30,25,20,5,20],policy:0,pool:true,skew:true,slow:false,opportunity:0,
  world:'base',kind:'all',region:'all',phase:'all',floor:[16,13,10,1,10],reserve:0});
 const total=a=>a.reduce((s,v)=>s+v,0);
+const replication={"seeds":[3101,3120],"models":["one","two","switch"],"all":{"n":235490,"range":[10536,12602],"log":{"means":[0.7165222,0.6711127,0.67221017],"two_vs_one":{"mean":0.0454095,"q":[0.044446,0.04562042,0.04783167],"wins":20,"ties":0},"switch_vs_one":{"mean":0.04431202,"q":[0.04331688,0.04446853,0.0471434],"wins":20,"ties":0},"switch_vs_two":{"mean":-0.00109747,"q":[-0.00149029,-0.00091686,-0.00076377],"wins":0,"ties":0}},"brier":{"means":[0.36349518,0.35272339,0.35337795],"two_vs_one":{"mean":0.0107718,"q":[0.01042175,0.01074716,0.01117049],"wins":20,"ties":0},"switch_vs_one":{"mean":0.01011724,"q":[0.0097693,0.01018548,0.01059177],"wins":20,"ties":0},"switch_vs_two":{"mean":-0.00065456,"q":[-0.0008469,-0.0006036,-0.00047613],"wins":0,"ties":0}},"orderGap":{"mean":[0.00262854,0.00244092,0.00251684],"meanAbsolute":[0.00262854,0.00244092,0.00251684]}},"VW":{"n":4697,"range":[195,270],"log":{"means":[1.2320927,1.2423906,1.2320927],"two_vs_one":{"mean":-0.0102979,"q":[-0.01835254,-0.01025469,-0.00166471],"wins":4,"ties":0},"switch_vs_one":{"mean":0.0,"q":[0.0,0.0,0.0],"wins":0,"ties":20},"switch_vs_two":{"mean":0.0102979,"q":[0.00166471,0.01025469,0.01835254],"wins":16,"ties":0}},"brier":{"means":[0.67258296,0.67833757,0.67258296],"two_vs_one":{"mean":-0.00575462,"q":[-0.00932813,-0.00591981,-0.00090268],"wins":4,"ties":0},"switch_vs_one":{"mean":0.0,"q":[0.0,0.0,0.0],"wins":0,"ties":20},"switch_vs_two":{"mean":0.00575462,"q":[0.00090268,0.00591981,0.00932813],"wins":16,"ties":0}},"orderGap":{"mean":[0.00130264,0.00386149,0.00130264],"meanAbsolute":[0.00548033,0.00666511,0.00548033]}}};
 const gapConfig={budget:[40,20,15,5,20],policy:3,pool:false};
 const expandConfig={staff:29,align:true,mode:'opt',budget:[24,25,20,5,20]};
 const trimConfig={budget:[24,28,23,5,20]};
@@ -362,9 +363,30 @@ function calculate(input={}){
  const conditional=afterCost+visitAssumption;
  const costRisk=marketLoss(DATA.market,m,(payroll+displacementCost-saved)/unit);
  const mediaRisk=marketLoss(DATA.market,m,-saved/unit);
- const verdict=!c.floor||c.left?'capacity':!m.supported?'outside':(payroll>saved+.00001&&s.staff>24)?'funding':ic.over>.5?'incentive':s.response!==0?'behavior':plan.deltaCalls<0?'service':afterCost<=0?'hold':'pilot';
+ // Hold contact plans fixed when isolating the operational effect of sharing.
+ const local=campaign({...s,pool:false}),pooled=campaign({...s,pool:true});
+ const helpGain=pooled.done-local.done;
+ const marketingChanged=s.budget.some((v,i)=>v!==DATA.market.base[i]);
+ const termsChanged=['entry','slope','cap','bias'].some(k=>s[k]!==defaults()[k]);
+ const staffingChanged=s.staff!==24||s.align||s.mode!=='fixed';
+ // Pay cuts must never turn a weak campaign into a positive test case.
+ const campaignNet=media-displacementCost;
+ const fundingGap=s.staff>24?Math.max(0,payroll-saved):0;
+ const reasons=[];
+ if(c.left)reasons.push('capacity');
+ if(!c.floor)reasons.push('floor');
+ if(!m.supported)reasons.push('outside');
+ if(fundingGap>.000001)reasons.push('funding');
+ if(ic.over>.5)reasons.push('incentive');
+ if(s.response!==0)reasons.push('behavior');
+ if(plan.deltaCalls<0)reasons.push('service');
+ if(termsChanged)reasons.push('terms');
+ if(!marketingChanged&&staffingChanged)reasons.push('allocation');
+ if(marketingChanged&&campaignNet<=0)reasons.push('campaign');
+ if(marketingChanged&&afterCost<=0&&campaignNet>0)reasons.push('net');
+ const verdict=reasons[0]|| (marketingChanged?'pilot':'hold');
  return {s,m,ic,refIC,c,baseC,plan,ref,saved,extraPay,unit,deltaRevenue,media,payroll,visitAssumption,
-   displaced,displacementCost,afterCost,conditional,costRisk,mediaRisk,verdict};
+   displaced,displacementCost,afterCost,conditional,costRisk,mediaRisk,verdict,reasons,helpGain,local,pooled,campaignNet,fundingGap,marketingChanged};
 }
 function runDecision(input={}){
  const z=calculate(input),{s,m,c,plan,ic,refIC}=z;
@@ -379,11 +401,12 @@ function runDecision(input={}){
    field:{sites:plan.sites,staff:plan.staff,routineDemand:plan.need,routineVisits:plan.done,
     extraRoutineVisits:plan.deltaCalls,loadCV:plan.loadCV,extraSalary:plan.deltaCost,
     repAllocation:plan.zones.map(r=>r.staff),hoursReserved:100,followupAsked:c.need,followupDone:c.done,
+    localOnly:z.local.done,withRemoteHelp:z.pooled.done,remoteGain:z.helpGain,displacedCampaignVisits:z.displaced,
     spareHours:c.spare,firstVisits:c.initial,thirdVisits:c.third,firstVisitFloorMet:c.floor},
    incentive:{draws:ic.n,mean:ic.mean,baselineMean:refIC.mean,interval90:[ic.p05,ic.p95],overBudget:ic.over},
-   finance:{savings:z.saved,compensationDelta:z.payroll,displacedCostAssumption:z.displacementCost,
+   finance:{fundingGap:z.fundingGap,campaignBeforePayroll:z.campaignNet,savings:z.saved,compensationDelta:z.payroll,displacedCostAssumption:z.displacementCost,
     changeBeforeExtraRoutineVisits:z.afterCost,modelRiskAtMeanPay:z.costRisk,optionalNonoverlapSensitivity:z.conditional},
-   decision:z.verdict,
+   decision:z.verdict,reasons:z.reasons,marketingChanged:z.marketingChanged,
    limits:['Synthetic exercise. No automatic action.','Marketing contrasts do not identify causal lift. Amounts use assumed prices.',
     'Visit or performance changes do not update sales. Do not combine overlapping effects.',
     'Downside probability conditions on the fixed response model and mean payroll.'],
@@ -391,6 +414,17 @@ function runDecision(input={}){
 }
 // Deterministic bilingual intents. Only explicit templates are supported.
 // The MCP client can also pass validated, structured arguments to runDecision.
+function reasonText(code,lang){
+ const words={
+   capacity:['未対応の依頼','uncovered requests'],floor:['初回面談の不足','first-visit minimum'],
+   outside:['過去の配分範囲外','spend beyond past experience'],funding:['増員原資の不足','insufficient hiring funds'],
+   incentive:['報酬の予算超過リスク','bonus overrun risk'],behavior:['成果変化の仮定','assumed behavior change'],
+   service:['通常面談の減少','lost routine visits'],terms:['報酬条件の変更','changed incentive terms'],
+   allocation:['人員配置の変更','staffing changes'],campaign:['施策単体での採算','campaign economics'],
+   net:['給与等を含む採算','contribution after payroll']
+ };
+ return words[code][lang==='ja'?0:1];
+}
 function askPlan(question,input={},lang='en'){
  const L=(a,b)=>lang==='ja'?a:b, n=x=>Number(x.toFixed(2)).toLocaleString('en-US'),p=x=>n(100*x)+'%';
  const unknown=()=>({ok:false,answer:L('この質問は計算できません。下の例を選ぶか、各画面で条件を指定してください。','I cannot calculate this request. Try a listed question or set the controls directly.')});
@@ -407,7 +441,8 @@ function askPlan(question,input={},lang='en'){
    args={...args,...expandConfig};tool='field';intro=L('現行の講演会費を30から24へ減らし、差額6を増員原資にして29人へ。','Save 6 from webinars and move to 29 reps.');
  }else if(/^(?:面談と講演会|visit then webinar|面談の翌週に講演会|接触の順序)$/.test(q)){
    const a=DATA.journey.audit.find(x=>x.key==='VW');
-   return {ok:true,tool:'activity',source,answer:L('評価対象'+a.n+'件。面談の翌週が講演会の場合、二次モデルが改善したのは20設定中'+a.wins+'回。全体の改善をこの順序には当てはめません。',a.n+' test rows. After a visit then a webinar, the second-order model improved in '+a.wins+' of 20 simulations. The overall gain does not carry over.'),method:'commercial/journey.py'};
+   const b=replication.VW;
+   return {ok:true,tool:'activity',source,answer:L('面談の翌週が講演会の場合、二次モデルが改善したのは最初の20系列中'+a.wins+'回、別の20系列中'+b.log.two_vs_one.wins+'回です。追試では平均対数損失が'+b.log.means[0].toFixed(4)+'から'+b.log.means[1].toFixed(4)+'へ悪化しました。','Visit → webinar. The original panel has '+a.n+' test rows. Two weeks improved log loss in '+a.wins+' of 20 simulations and '+b.log.two_vs_one.wins+' of 20 fresh runs. Mean loss increased from '+b.log.means[0].toFixed(4)+' to '+b.log.means[1].toFixed(4)+'.'),method:['commercial/journey.py','commercial/replication.py']};
  }else if(/^(?:超過確率|報酬の予算超過確率|bonus risk)$/.test(q))tool='ic';
  else if(!/^(?:今の案|現行と比較|compare plans|compare the plans)$/.test(q))return unknown();
  const x=runDecision(args),{marketing:m,field:f,incentive:i,finance:r}=x;
@@ -415,7 +450,8 @@ function askPlan(question,input={},lang='en'){
    L('通常面談は現行比'+n(f.extraRoutineVisits)+'件、給与・平均報酬の差は'+n(r.compensationDelta)+'。予算残は'+n(r.savings)+'。受注数量差 '+n(m.unitDelta)+'（平均差の90%区間 '+m.interval90.map(n).join(' ～ ')+'）。','Routine visit change '+n(f.extraRoutineVisits)+', payroll change '+n(r.compensationDelta)+', marketing savings '+n(r.savings)+'. Volume change '+n(m.unitDelta)+' (90% interval '+m.interval90.map(n).join(' to ')+').')+
    (m.inSupport?'':L(' 過去の範囲外です。',' Outside historical support.'))+
    L(' 訪問増による受注の純増は未推定です。',' The sales effect of extra visits is unknown.');
- return {ok:true,tool,source,answer:intro+' '+reply+L(' 金額は百万円。',' Amounts in ¥m.'),method:x.methods,comparison:x};
+ const caution=x.reasons.map(k=>reasonText(k,lang)).join(L('、',', '));
+ return {ok:true,tool,source,answer:intro+' '+reply+L(' 金額は百万円。',' Amounts in ¥m.')+(caution?L(' 要確認項目は'+caution+'です。',' Review '+caution+'.'):' '),method:x.methods,comparison:x};
 }
 </script>
 <script>
@@ -492,20 +528,27 @@ const headline=z=>{
  capacity:L('営業枠を組み直す','Rework field capacity'),outside:L('全社展開は保留','Hold the rollout'),
  funding:L('増員の原資が不足','Hiring is underfunded'),incentive:L('支給予算を再検討','Review the bonus pool'),
  behavior:L('成果の影響を検証','Validate the response'),service:L('面談の減少を再検討','Review lost visits'),
- hold:L('現行案を維持','Keep the current plan'),pilot:L('小規模試験へ','Run a limited pilot')
+ floor:L('初回面談を確保','Restore first visits'),terms:L('報酬案を別途審議','Review incentive design'),
+ allocation:L('人員配置を別途審議','Review staffing'),campaign:L('施策の採算を再検討','Revisit the mix'),
+ net:L('費用負担を再検討','Revisit total cost'),hold:L('施策配分を維持','Keep the mix'),pilot:L('小規模試験へ','Run a limited pilot')
  };
  return k[v];
 };
 function why(z){
  const {verdict:v,c,afterCost,s,m}=z;
- if(v==='capacity')return c.left?L(c.left+'施設への対応が未確保です。応援と、面談枠の振り替えを別々に試してください。',c.left+' follow-ups are uncovered. Test remote help separately from removing visits.'):L('初回面談が各地域5件の下限を割っています。','First visits fall below five per region.');
+ if(v==='capacity')return L(c.left+'施設への対応が未確保です。応援と、面談枠の振り替えを別々に試してください。',c.left+' follow-ups are uncovered. Test remote help separately from removing visits.');
+ if(v==='floor')return L('初回面談が地域ごとの下限5件を下回ります。','First visits fall below five per region.');
+ if(v==='terms')return L('報酬の変更で生じた差額は、施策の効果を裏づけません。制度変更が営業行動に及ぼす影響を先に確かめます。','Lower bonus expense alone cannot justify a campaign. Check how the new terms affect field behavior.');
+ if(v==='allocation')return L('施策配分は同じです。通常面談の増減と負荷の偏りを人員配置の画面で確認します。','The marketing mix is unchanged. Compare visit capacity and workloads under Territories.');
+ if(v==='campaign')return L('施策費と機会費用を含めると、施策単体の差額がゼロ以下です。','After spending and displaced work, the campaign alone has no positive contribution change.');
+ if(v==='net')return L('施策単体の見込み差益を追加費用が打ち消します。','Additional costs absorb the projected gain from marketing.');
  if(v==='outside')return L('施策費が過去の範囲を外れます。金額差は試算にとどめ、近い配分で小さく試します。','Spending falls outside historical support. Test a smaller change before relying on the forecast.');
  if(v==='funding')return L('施策費の残額だけでは給与と期待報酬の増分を賄えません。','Unspent marketing funds cannot cover extra salaries and expected bonuses.');
  if(v==='incentive')return L('試算の半数超で報酬予算が足りません。達成時単価と傾斜を再確認します。','More than half of the simulated payouts exceed budget. Revisit payout terms.');
  if(v==='behavior')return L('成果変化の仮定は報酬にだけ反映しています。売上への影響を検証するまで採否は保留します。','Performance assumptions affect bonuses only. Estimate the sales impact before deciding.');
  if(v==='service')return L('通常面談が現行より減ります。削った面談の影響を確認するまで判断を保留します。','Routine visits fall below today’s level. Estimate the cost of those lost visits before proceeding.');
  if(v==='pilot')return L('試算に改善余地があります。担当者・検証期限・利益基準を決めて試します。','The model suggests an opportunity. Agree on ownership, timing and a margin hurdle.');
- return L('追加面談の価値を仮定する前の損益差はゼロ以下です。対象を絞って検証します。','There is no gain before assigning a value to extra visits. Test a narrower change.');
+ return L('5施策の配分は現行と同じです。営業計画の変更は、連絡できる件数と確保できる面談枠で判断します。','Marketing spend is unchanged. Judge the field plan on coverage and the visits it preserves.');
 }
 function reviewPage(z){
  const {s,plan:p,ref,m,c,baseC:b,ic,refIC}=z;
@@ -528,13 +571,16 @@ function reviewPage(z){
     note(L('下のボタンで仮定も含めて切り替えます。営業人員、5施策、報酬条件は各タブで調整できます。','Presets reset all assumptions. Edit staffing, the five channels and incentive terms in their tabs.'))+scenarios+
     (s.staff>24?note(L('施策残額 '+money(z.saved)+' に対し、給与と期待報酬の増分は '+money(z.payroll)+'。'+(z.payroll>z.saved?'不足額は '+money(z.payroll-z.saved)+' です。':'差額を賄えます。'),'Released '+money(z.saved)+' against a payroll change of '+money(z.payroll)+'. '+(z.payroll>z.saved?'Funding gap '+money(z.payroll-z.saved)+'.':'The savings cover the change.'))):'')+
     toggle('pool',L('他地域がオンラインで応援','Let other regions cover calls'))+
-    table(L(['AM-01','現行','選択案'],['AM-01','Today','Proposed']),list)+
-    note(L('現行は各区2人、報酬予算1,200万円。通常面談の需要・移動とフォローの地域偏在・応援の条件はそろえて比較します。','Baseline uses two reps per zone and a ¥12m bonus pool. Both plans use the same demand, travel and remote-help assumptions.'))+
+    note(L('選択案で応援だけを切り替えると、対応は'+z.local.done+'件から'+z.pooled.done+'件へ。初回・3回目の面談は計'+(c.initial+c.third)+'件で変わりません。','In this plan, sharing alone moves coverage from '+z.local.done+' to '+z.pooled.done+' calls. First and third visits stay at '+(c.initial+c.third)+'.'))+
+    table(L(['AM-01','現行（同条件）','選択案'],['AM-01','Baseline¹','Proposed']),list)+
+    note(L('現行は各区2人、報酬予算1,200万円。通常面談の需要・移動とフォローの地域偏在・応援の条件はそろえて比較します。','¹ Baseline uses two reps per zone and a ¥12m bonus pool. Both plans use the same demand, travel and remote-help assumptions.'))+
     btns(jump('field',L('配置を試す','Shift the team')),jump('mix',L('予算を移す','Move budget')),jump('ic',L('報酬を調整','Adjust payouts'))));
  const ledger=card(L('差額をどう読むか','Where the money goes'),
     advice(headline(z),why(z),!['pilot','hold'].includes(z.verdict))+
+    (z.reasons.length>1?'<div class="risks"><strong>'+L('同時に確認すること','Also check')+'</strong><ul>'+z.reasons.slice(1).map(k=>'<li>'+reasonText(k,lang)+'</li>').join('')+'</ul></div>':'')+
     pair(L('受注数量差 × 単位粗利','Volume change × unit margin'),money(m.delta*z.unit))+
     pair(L('使わずに残した施策費','Marketing funds released'),money(z.saved))+
+    pair(L('施策単体の差額（機会費用込み）','Marketing after displaced visits'),money(z.campaignNet))+
     pair(L('給与の増減','Salary change'),money(p.deltaCost))+
     pair(L('期待報酬の増減','Expected bonus change'),money(z.extraPay))+
     pair(L('削った面談の機会費用（仮定）','Displaced visit cost (assumed)'),money(z.displacementCost))+
@@ -544,7 +590,8 @@ function reviewPage(z){
     pair(L('通常面談増減の価値を仮に足すと','Sensitivity including routine visits'),money(z.conditional))+
     note(L('通常面談の差 '+num(p.deltaCalls)+'件 × '+s.value+'千円。施策による受注と重ならない場合だけの仮定です。合算を推奨の判定には使いません。',num(p.deltaCalls)+' visits × ¥'+s.value+'k. Valid only if incremental and separate from the media effect. Excluded from the decision rule.'))+
     btns(jump('ops',L('振り替える面談を見る','Review displaced visits')),jump('methods',L('採否の基準','Decision rules'))));
- const pilot=card(L('次の会議で決めること','A decision for the next meeting'),
+ const pilot=card(L('追加案内を試す場合の検証計画','How I would test an extra invitation'),
+   note(L('以下は追加案内の効果を調べるための独立した試験例です。増員・報酬制度や施策配分全体の効果は測れません。','This separate protocol isolates an extra invitation. It cannot evaluate a hiring decision, a pay plan or the entire marketing mix.'))+
    table(L(['責任者案','期限','確認すること'],['Owner','When','Action']),[
     [L('営業企画','Field lead'),L('開始前','Before launch'),L('営業枠と連絡可否を確認。既存の依頼は両群で守る。','Check permissions and capacity. Serve all existing requests.')],
     [L('マーケティング','Marketing'),L('第1〜2週','Weeks 1–2'),L('各地域内で施設を無作為に割り付け、追加案内を試す。','Randomize by site within regions and test an additional offer.')],
@@ -554,7 +601,7 @@ function reviewPage(z){
  return '<div class="score">'+mini(L('通常面談の充足率','Visit coverage'),pct(p.coverage),num(p.done)+' / '+num(p.need))+
  mini(L('講演後フォロー','Follow-up'),calls(c),L('残り'+num(c.spare,1)+'時間',num(c.spare,1)+' hours left'))+
  mini(L('給与・期待報酬の増減','Payroll change'),money(z.payroll),L('現行24人比','vs 24 reps'))+
- mini(L('判断案','Proposal'),headline(z),L('全社展開前の検討','Before any rollout'))+'</div>'+double(summary,ledger)+pilot;
+ mini(L('判断案','Proposal'),headline(z),z.reasons.length?L('要確認 '+z.reasons.length+'項目',z.reasons.length+' item'+(z.reasons.length===1?'':'s')+' to review'):L('全社展開前の検討','Before any rollout'))+'</div>'+double(summary,ledger)+pilot;
 }
 function opsPage(z){
  const {s,c}=z;
@@ -807,8 +854,22 @@ function activityPage(z){
   const more=(label,content)=>'<details><summary>'+label+'</summary>'+content+'</details>';
   const links=content=>'<div class="actions">'+content+'</div>';
   const wins=r=>rail(names[r.key],r.wins/20,r.wins+' / 20');
+  const followUp=replication.VW,allRows=replication.all;
+  const repRow=(name,r)=>[name,num(r.n),...r.log.means.map(v=>num(v,4)),r.log.two_vs_one.wins+'/20'];
+  const spread=(name,r)=>[name,...r.log.two_vs_one.q.map(x=>num(x,5)),r.brier.two_vs_one.wins+'/20'];
+  const repeat=card(L('別の20系列でも、同じ判断になる？','Does it hold on 20 new simulations?'),
+    note(L('最初の検証を見た後、今週の接触がない場合だけ前週も使う規則を固定し、合成データを新しく生成しました。','After the first study I fixed one rule before generating new data. Use two weeks only when there was no contact this week.'))+
+    table(L(['対象','遷移数','一次','二次','切替','二次の勝ち'],['Cohort','Rows','One','Two','Switch','Two wins']),[repRow(names.All,allRows),repRow(names.VW,followUp)])+
+    note(L('平均対数損失。小さいほど良好です。二次の勝ちは一次より誤差が小さかった系列数。各系列を同じ重みで集計しました。','Lower mean log loss is better. Wins compare two weeks against one, weighting each simulated panel equally.'))+
+    advice(L('面談の翌週が講演会なら、一次を出発点に。','For a visit then a webinar, I’d start with one week.'),
+       L('切替案は全体で二次に一度も勝てませんでした。面談→講演会では規則上、切替案と一次は同じ予測になります。','The switch lost to two weeks overall on every new panel. For visit → webinar it matches one week by design.'))+
+    more(L('ばらつき・Brierスコア・再現条件','Spread, Brier scores and replication'),
+      table(L(['対象','第1四分位','中央値','第3四分位','Brier勝ち'],['Cohort','Q1','Median','Q3','Brier wins']),[spread(names.All,allRows),spread(names.VW,followUp)])+
+      note(L('対数損失差は一次 − 二次。四分位は乱数系列間のばらつきです。右端は翌週の5状態でBrierスコアも改善した回数です。','Gain equals one-week loss minus two-week loss. Quartiles describe variation across seeds. The final column counts wins on the five-state Brier score for next week.'))+
+      note(L('初回は2027〜2046、追試は3101〜3120。第3〜109週を学習、第114〜152週の確定記録で評価。同じ合成規則のもとでの再現性を確認しています。','Original seeds 2027–2046. Replication seeds 3101–3120. Fit on weeks 3–109, score finalized weeks 114–152. This checks repeatability within one simulator.'))+
+      '<a href="'+git+'/blob/main/commercial/replication.py">replication.py ↗</a>'));
   const history=card(L('先週の面談を覚えておく価値は？','When does a second week help?'),
-    big(vw.wins+' / 20',L('面談 → 講演会で予測が改善した回数','Runs improved after a visit → webinar'))+
+    big(vw.wins+' / 20',L('初回検証で面談 → 講演会の予測が改善した回数','Original runs improved after a visit → webinar'))+
     note(L('翌週の状態を予測します。今週だけ使う一次モデルに先週の履歴を加え、誤差が減った回数を比べました。','We predicted next week’s state. How often did adding last week to this week reduce the error?'))+
     [all,vw,wn].map(wins).join('')+
     advice(L('前の週が効いたのは、接触が途切れた場面。','The gap week mattered most.'),
@@ -819,7 +880,7 @@ function activityPage(z){
       table(L(['履歴','施設・週','一次','二次'],['History','Site-weeks','1 wk','2 wk']),
         d.audit.map(r=>[names[r.key],num(r.n),num(r.first,4),num(r.second,4)]))+
       note(L('面談 → 講演会の改善幅（一次 − 二次）の95%区間は '+num(vw.lo,4)+' 〜 '+num(vw.hi,4)+'。同じ施設の履歴をまとめて2,000回再標本化。事後的な層別で、当てはめたモデルと期間は固定です。','Visit → webinar gain (one minus two weeks), 95% interval '+num(vw.lo,4)+' to '+num(vw.hi,4)+'. The 2,000 bootstrap replicates resample whole sites. Subgroups were chosen after inspection, holding dates and model fits fixed.')))+
-    links(study('sequence',L('マルコフ連鎖で経路を試す','Try the Markov models'))));
+    links(study('sequence',L('マルコフ連鎖で経路を試す','Try the Markov models'))))+repeat;
 
   const rows=d.dose[s.world][s.kind][s.region][s.phase];
   const rate=i=>rows[i][0]?rows[i][1]/rows[i][0]:null;
@@ -989,13 +1050,14 @@ function askPage(z){
 }
 function methodsPage(z){
  const line=(file,text)=>'<a href="'+git+'/blob/main/commercial/'+file+'">'+text+' ↗</a>';
- return double(card(L('判断の順序','How I decide'),note(L('次の順に該当した最初の理由を表示します。経営会議での検討用で、自動承認はありません。','The first matching check sets the headline. This is a discussion aid. Nothing is approved automatically.'))+
-  '<ol>'+L(['依頼未対応または地域の初回面談が5件未満なら、枠を見直す。','過去の配分を外れたら、予測値で展開を決めない。','増員費が施策残額で賄えなければ、原資を再検討。','報酬予算の超過確率が50%を超えたら、制度を再検討。','成果変化を仮定した場合や通常面談が減る場合は、売上への影響を確認するまで保留。','追加通常面談の価値を除く差額が正なら小規模試験、それ以外は現行維持。'],['Rework uncovered requests or fewer than five first visits in a region.','Do not roll out beyond historical support.','Revisit funding if hiring costs exceed released campaign spend.','Review bonus risk above 50%.','Pause for sales evidence if performance assumptions change or routine visits fall.','Test a positive margin change before valuing extra routine visits. Otherwise keep today’s plan.']).map(x=>'<li>'+x+'</li>').join('')+'</ol>'+
+ return double(card(L('判断の順序','How I decide'),note(L('見出しには最初に該当した理由を示し、他の懸念点も併記します。自動承認はありません。','The first concern sets the headline. The board lists the others alongside it. Nothing is approved automatically.'))+
+  '<ol>'+L(['依頼未対応または地域の初回面談が5件未満なら、枠を見直す。','過去の配分を外れたら、予測値で展開を決めない。','増員費が施策残額で賄えなければ、原資を再検討。','報酬予算の超過確率が50%を超えたら、制度を再検討。','成果変化を仮定した場合や通常面談が減る場合は、売上への影響を確認するまで保留。','報酬条件の変更は別途審議。施策配分に変更がなければ施策試験を提案しない。','施策単体と給与・報酬込みの差額がともに正なら小規模試験を検討。追加通常面談の仮定粗利は除外。'],['Rework uncovered requests or fewer than five first visits in a region.','Do not roll out beyond historical support.','Revisit funding if hiring costs exceed released campaign spend.','Review bonus risk above 50%.','Pause for sales evidence if performance assumptions change or routine visits fall.','Review incentive changes separately. A marketing pilot requires a change in the mix.','Require a positive change both before and after payroll, excluding optional routine-visit margin.']).map(x=>'<li>'+x+'</li>').join('')+'</ol>'+
   note(L('市場は4地域、12営業区、720施設、医療者1,440人。製品AM-01の第156週末で凍結。地域座標、報酬条件、利益は説明用の仮定です。','Four regions, twelve zones, 720 sites, 1,440 professionals. Frozen at week 156. Geography, compensation and margins are illustrative.'))+
   btns(study('audit',L('元のデータ設計','Source data')),act('demoCover',L('紹介用図版','Case graphic')),act('codeCover',L('検証図版','Evidence graphic')))),
   card(L('どこまで検証したか','Evidence and code'),
   pair(line('resources.py',L('人員と区割り','Territory plan')),L('整数最適化 × 全探索','DP vs enumeration'))+
   pair(line('journey.py',L('接触履歴','Contact history')),L('20設定・層別検証','20 simulation seeds'))+
+  pair(line('replication.py',L('再現性の追試','Replication')),L('別の20系列','20 fresh seeds'))+
   pair(line('invest.py',L('5施策の回帰','Five-channel model')),'PyMC 5.26.1 · 4 × 1,200')+
   pair('R̂ max · divergences','1.0011 · 0')+pair('Min bulk / tail ESS','7,208 / 2,894')+
   note(L('PyMCで同じモデルを独立に推定し、平均・標準偏差を照合。画面の信用区間は解析的なt分布です。旧11案では標本で近似するため端点がわずかに異なります。','The independent PyMC fit checks posterior means and standard deviations. This board uses exact Student t contrasts. The older 11-plan study uses sampled intervals, so endpoints may vary slightly.'))+

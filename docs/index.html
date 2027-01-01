@@ -1311,9 +1311,9 @@ if(idx<0&&['/pai','/pai.html','/pai/'].includes(location.pathname))idx=10;
 function feature(){
  const requests=[45,25,25,25],covered=help?requests:[31,25,25,25];
  const reached=covered.reduce((a,b)=>a+b,0),remaining=100-20-24*.75-reached*.5;
- txt('caseLabel',l('蒼岬ファーマ　/　架空の製薬会社','AOMISAKI PHARMA  /  FICTIONAL CASE'));
+ txt('caseLabel',l('蒼岬ファーマ　/　架空の製薬会社・合成データ','AOMISAKI PHARMA  /  SYNTHETIC CASE'));
  el('challenge').innerHTML=help?l('他地域の応援で、<br>120施設すべてに対応。','Shared calls reach all 120 sites.') : l('全国で9時間余るのに、<br>14施設に連絡できない？','Nine hours to spare. Why would 14 sites miss a call?');
- txt('situation',help?l('他の3地域がオンラインで14件を分担。100時間の枠のうち98時間を使います。','The other three regions share 14 calls remotely. Together the teams use 98 of 100 hours.') : l('講演会後のフォロー依頼は120件。地域ごとに営業の時間を割り当てると、地域1だけが足りません。','After a webinar, 120 sites ask for a call. Each region has the same time budget. Only Region 1 runs out.'));
+ txt('situation',help?l('他の3地域が14件を分担し、100時間のうち98時間を使います。ただし、初回と3回目の面談は80件から44件に減らしたままです。','Three other regions take 14 calls. That uses 98 of 100 hours. The plan still leaves only 44 first and third visits, down from 80.') : l('講演会後のフォロー依頼は120件。地域ごとに営業の時間を割り当てると、地域1だけが足りません。','After a webinar, 120 sites ask for a call. Each region has the same time budget. Only Region 1 runs out.'));
  el('capacityPlot').innerHTML=covered.map((n,i)=>'<div class="capacity"><span>'+l('地域','Region ')+(i+1)+'</span><div aria-hidden="true"><i style="width:'+100*n/45+'%"></i><i class="unmet" style="width:'+100*(requests[i]-n)/45+'%"></i></div><b>'+n+' / '+requests[i]+'</b></div>').join('');
  txt('capStatus',l('対応 '+reached+'件　残り'+remaining+'時間',reached+' calls · '+remaining+' hours left'));
  txt('helpToggle',help?l('応援をやめる','Use local teams only'):l('他地域から応援する','Share calls across regions'));
@@ -1327,9 +1327,9 @@ function shell(){
  for(const k of ['ja','en'])el(k).setAttribute('aria-pressed',document.documentElement.lang===k);
  txt('navwork',l('技術ノート','Engineering'));txt('navabout',l('自己紹介','About'));
  el('heroTitle').innerHTML=l('営業の頃、<br>欲しかった道具。','The tools I wanted <br>in sales.');
- txt('intro',l('藤澤二郎です。MRとして病院を訪ね、やがて営業チームを率いるようになりました。今はAIと統計を使い、営業とマーケティングが時間と予算の配分を一緒に考える道具を作っています。','I’m Jiro Fujisawa. I started as a medical rep and later led sales teams in Japan. Now I build AI and analytics tools to help sales and marketing decide where to spend their time and money.'));
+ txt('intro',l('藤澤二郎です。製薬の営業とデジタルマーケティングを率いてきました。今は、どこに人を置き、予算をどう使うかを現場と一緒に考えるためのツールを設計し、コードを書いています。','I’m Jiro Fujisawa. I’ve led sales and digital marketing teams in pharma. Now I design and code tools to help teams decide where to put people and how to spend their budget.'));
  txt('roomLink',l('蒼岬ファーマで来期を計画する','Plan a quarter at Aomisaki'));
- txt('caseLink',l('追加100時間の内訳を見る','See the 100-hour plan'));
+ txt('caseLink',l('営業の100時間を配分する','Allocate 100 field hours'));
  feature();
  txt('topicsTitle',l('蒼岬ファーマの経営会議　／　どの立場で参加しますか？','Choose a seat at the Aomisaki planning meeting'));
  const board='./commercial/board.html?lang='+document.documentElement.lang;
@@ -1337,7 +1337,7 @@ function shell(){
  ['&case=gap#ops',l('営業責任者','Sales'),l('どの面談を振り替える？','Which visits can we move?')],
  ['&case=trim#mix',l('マーケティング','Marketing'),l('600万円の振り替え先は？','Where would you move ¥6m?')],
  ['&case=expand#review',l('事業責任者','Commercial leadership'),l('講演会費を削って5人増やせる？','Can a webinar cut fund five hires?')],
- ['#activity',l('エンジニア','Engineering'),l('全体で改善した予測が、なぜ外れる？','When does a better model fail?')]
+ ['#activity',l('エンジニア','Engineering'),l('履歴を増やすと、予測は改善する？','Does a second week improve prediction?')]
  ].map(([path,title,q])=>'<a href="'+board+path+'"><span>'+title+'</span><b>'+q+'</b></a>').join('');
  const chapters=[
   ['coverage',l('訪問対象','Coverage'),l('訪問から漏れた施設は？','Which sites are we missing?')],
@@ -1357,7 +1357,7 @@ function shell(){
  txt('author',l('自己紹介','About'));
  txt('bio',l('製薬業界でMRとしてキャリアを始め、血液領域の営業チームを率いました。デジタルマーケティングや顧客体験の責任者を務め、営業戦略やメディカルプランニングにも携わりました。','I started out as a medical rep in Japan and went on to lead hematology sales teams. I’ve also led digital marketing and customer experience teams and worked in commercial strategy and medical planning.'));
  txt('story',l('営業責任者の立場で新しい施策を考えるとき、いつも気になったのは「その時間をつくるために、どの訪問を減らすのか」でした。','When I led a sales team, every new campaign raised a question for me. Which visits would we give up to make time for it?'));
- txt('call',l('今はヘルスケアのCommercial Operationsで、AIや機械学習を使った分析とツール開発をしています。作ったものを評価するときは、それを見た人が翌週の予定をどう変えられるかを考えます。','Today I work in healthcare Commercial Operations, where I build tools with AI and machine learning. My test for a useful analysis is simple. Could someone use it to plan next week differently?'));
+ txt('call',l('今はヘルスケアのCommercial Operationsで、営業エリアの設計、報酬制度、活動分析に携わっています。モデルを作るときは、数字がよく見えても提案を取り下げるべき条件を先に考えます。','I now work in healthcare Commercial Operations on territory planning, incentives and field analytics. When I build a model, I want to know what would make me withdraw a recommendation even if the headline numbers look good.'));
  txt('aiRole',l('開発でAIに任せること、私が決めること','How I use AI and what I decide'));
  txt('disclosure',l('設計案の比較、実装、テスト、反例探しにAIを使います。このサイトもそうです。私が決めるのは、何を解くか、何と比べるか、どんな結果なら提案を見送るかです。','I use AI to compare designs, write code, run tests and find counterexamples, including on this site. I choose the problem, the baseline and the conditions that would make me hold back a recommendation.'));
  txt('back',l('ページ上部へ','Back to top'));
