@@ -461,6 +461,38 @@ console.log(views,'bilingual view states, landing hand-offs and case metrics che
   eq(changed.marketing.unitDelta,funded.marketing.unitDelta);
   eq(changed.finance.changeBeforeExtraRoutineVisits,changed.finance.optionalNonoverlapSensitivity);
   assert.equal(changed.incentive.overBudget,1);
+  // No marketing pilot for a reduction in pay alone or a staffing-only change.
+  const payCut=checkPlan({slope:0,cap:1});
+  eq(payCut.marketing.unitDelta,0);
+  assert(payCut.finance.changeBeforeExtraRoutineVisits>1.70);
+  assert.equal(payCut.decision,'terms');
+  assert.deepEqual([...payCut.reasons],['terms']);
+  const moving=checkPlan({freq:1.5,mode:'opt',travel:1.2,fair:0});
+  assert(moving.finance.changeBeforeExtraRoutineVisits>0);
+  assert.equal(moving.decision,'allocation');
+  assert.equal(ref.decision,'hold');
+  assert.deepEqual([...local.reasons],['capacity','outside','campaign']);
+  for(const x of [local,shared]){
+    assert.deepEqual([x.field.localOnly,x.field.withRemoteHelp,x.field.remoteGain,
+      x.field.displacedCampaignVisits],[106,120,14,36]);
+  }
+  assert.deepEqual([...funded.reasons],['outside','funding','incentive','campaign']);
+  eq(funded.finance.fundingGap,funded.finance.compensationDelta-6);
+  eq(funded.incentive.overBudget,.6235);
+  const simultaneous=checkPlan({...gap,policy:2});
+  assert(simultaneous.reasons.includes('capacity')&&simultaneous.reasons.includes('floor'));
+  const pass=checkPlan({budget:[...best.budget]});
+  assert(pass.marketing.inSupport && pass.marketingChanged && pass.finance.campaignBeforePayroll>0);
+  assert.equal(pass.decision,'pilot');
+  assert.equal(pass.reasons.length,0);
+  const mixed=checkPlan({budget:[...best.budget],cap:1});
+  assert(mixed.finance.changeBeforeExtraRoutineVisits>0);
+  assert.equal(mixed.decision,'terms');
+  const badMix=checkPlan({budget:[30,26,19,5,20],cap:1,slope:0});
+  assert(badMix.finance.campaignBeforePayroll<0&&badMix.finance.changeBeforeExtraRoutineVisits>0);
+  assert(badMix.reasons.includes('campaign')&&badMix.decision!=='pilot');
+  assert.deepEqual([...askPlan('Fund five hires',{},'en').comparison.reasons],[...funded.reasons]);
+  console.log('Decision regressions passed, including a positive control and overlapping objections.');
   for(const bad of [{staff:41},{policy:4},{pool:1},{skew:'yes'},{price:0},{margin:1},
     {entry:0},{cap:0},{bias:-.21},{response:.16},{opportunity:-1}])
     assert.throws(()=>runDecision(bad));
@@ -481,6 +513,23 @@ console.log(views,'bilingual view states, landing hand-offs and case metrics che
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 const mainFolder=fileURLToPath(new URL('../',import.meta.url));
+// Refit the independent seed panels. Compare the full numeric result used by
+// the UI and MCP against the new computation, including sign and denominator.
+const python=process.platform==='win32'?'python':'python3';
+const replay=JSON.parse(execFileSync(python,['-B','commercial/replication.py','--check'],
+  {cwd:mainFolder,encoding:'utf8',timeout:120000}));
+const published=readFileSync(new URL('../docs/commercial/board.html',import.meta.url),'utf8');
+const reports=[...published.matchAll(/^const replication=(.+);$/gm)];
+assert.equal(reports.length,1);
+assert.deepEqual(JSON.parse(reports[0][1]),replay);
+const brief=readFileSync(new URL('../commercial/README.md',import.meta.url),'utf8');
+for(const [key,label] of [['all','All transitions'],['VW','Visit → webinar']]){
+  const r=replay[key], m=r.log.means.map(v=>v.toFixed(5));
+  const row='| '+[label,r.n.toLocaleString('en-US'),...m,r.log.two_vs_one.wins+'/20'].join(' | ')+' |';
+  assert.equal(brief.split(row).length,2,'Incorrect replication result in the technical README');
+}
+assert(profile.includes('in '+replay.VW.log.two_vs_one.wins+' of 20 new simulations'));
+console.log('Fresh-seed log loss, Brier scores, calibration and displayed study results verified.');
 for (const [command,args] of [
   [process.execPath,['commercial/pai.mjs','--test']],
   [process.platform==='win32'?'python':'python3',['-B','commercial/board.py']]
